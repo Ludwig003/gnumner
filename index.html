@@ -639,15 +639,8 @@ $("resCopy").onclick = async () => {
   try { await navigator.clipboard.writeText(rows.map(r => r.join("\t")).join("\n")); $("resCopied").textContent = "Պատճենված է"; } catch(e) { $("resCopied").textContent = "Չհաջողվեց պատճենել"; }
 };
 function renderUsers() {
-  $("usrList").innerHTML = US.length ? `<table><thead><tr><th>Մասնակից</th><th>Գրանցվել է</th><th>Թեստեր</th><th>Լավագույն</th><th>Դեր</th></tr></thead><tbody>${US.map(u => `<tr><td>${esc(u.full_name)}<br><span class="small mute">${esc(u.username)}</span></td><td>${esc(fmtDate(u.created_at))}</td><td>${u.attempts}</td><td>${u.best === null ? "–" : esc(u.best) + "%"}</td><td>${u.username === ME.username ? "Ադմին (դուք)" : `<button class="btn ghost sm" data-u="${esc(u.username)}" data-a="${u.is_admin ? 0 : 1}">${u.is_admin ? "Հանել ադմինից" : "Դարձնել ադմին"}</button>`}</td></tr>`).join("")}</tbody></table>` : "";
+  $("usrList").innerHTML = US.length ? `<table><thead><tr><th>Մասնակից</th><th>Գրանցվել է</th><th>Թեստեր</th><th>Լավագույն</th><th>Դեր</th></tr></thead><tbody>${US.map(u => `<tr><td>${esc(u.full_name)}<br><span class="small mute">${esc(u.username)}</span></td><td>${esc(fmtDate(u.created_at))}</td><td>${u.attempts}</td><td>${u.best === null ? "–" : esc(u.best) + "%"}</td><td>${u.is_admin ? "Ադմին" : "Մասնակից"}</td></tr>`).join("")}</tbody></table>` : "";
 }
-$("usrList").onclick = async e => {
-  const b = e.target.closest("[data-u]"); if (!b) return;
-  const make = b.dataset.a === "1";
-  if (!(await ask(make ? "Դարձնե՞լ ադմին" : "Հանե՞լ ադմինի իրավունքը", `Մասնակից՝ ${b.dataset.u}`))) return;
-  try { await rpc("admin_set_admin", {p_token:T(), p_username:b.dataset.u, p_admin:make}); US = await rpc("admin_users", {p_token:T()}); renderUsers(); }
-  catch(x) { toast(x.message); }
-};
 $("fSet").onsubmit = async e => {
   e.preventDefault(); $("stErr").textContent = "";
   try { await rpc("admin_settings", {p_token:T(), p_per_exam:Number($("stN").value), p_minutes:Number($("stM").value), p_pass:Number($("stP").value)}); ME = await rpc("me", {p_token:T()}); toast("Կարգավորումները պահպանվեցին"); }
