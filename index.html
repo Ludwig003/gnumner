@@ -252,7 +252,12 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
         <div><b id="rT"></b><span data-i="total">ընդամենը</span></div>
       </div>
       <p class="small mute" id="rWhen"></p>
-      <button class="btn" id="rHome" data-i="back">Վերադառնալ</button>
+      <div class="tools" style="margin:0">
+        <button class="btn" id="rHome" data-i="back">Վերադառնալ</button>
+        <button class="btn ghost" id="rPrint" data-i="print">Տպել</button>
+        <button class="btn ghost" id="rPdf" data-i="pdf">Ներբեռնել PDF</button>
+        <button class="btn ghost" id="rShare" data-i="share">Ուղարկել</button>
+      </div>
     </div>
   </div>
   <p class="small mute" style="margin-top:20px" data-i="whyHint"></p>
@@ -301,6 +306,10 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
         <label><span data-i="options"></span> <span class="mute small" data-i="markCorrect"></span></label>
         <div id="qOpts"></div>
         <div class="tools"><button type="button" class="btn ghost sm" id="qAddOpt" data-i="addOpt">+ Տարբերակ</button></div>
+        <details id="qTr" style="margin-top:14px"><summary style="font-weight:600;cursor:pointer" data-i="trH">Թարգմանություններ</summary>
+          <p class="small mute" data-i="trHint"></p>
+          <div id="qTrBody"></div>
+        </details>
         <label for="qExpl"><span data-i="explanation"></span> <span class="mute small" data-i="explHint"></span></label><textarea id="qExpl" rows="3"></textarea>
         <div class="err" id="qErr"></div>
         <div class="tools"><button class="btn" data-i="saveQ">Պահպանել հարցը</button><button type="button" class="btn ghost hidden" id="qCancel" data-i="cancel">Չեղարկել</button></div>
@@ -327,6 +336,13 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
 գ) Դատախազությունը
 դ) Գնումների աջակցման կենտրոնը
 Բացատրություն: Բողոքները քննում է մասնագիտացված անկախ մարմինը։
+[ru]
+Какой орган рассматривает жалобы по закупкам?
+а) Заказчик
+б) Совет по обжалованию закупок
+в) Прокуратура
+г) Центр поддержки закупок
+Объяснение: Жалобы рассматривает специализированный независимый орган.
 
 2. Հարցի տեքստը…
 ա) …
@@ -378,6 +394,24 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0b1210;color:#fff;padding:10px 18px;border-radius:10px;z-index:10;font-size:15px;max-width:calc(100vw - 32px)}
 #boot{padding:80px 16px;text-align:center}
 </style>
+<style>
+#report{display:none;font:12px/1.45 "Noto Sans Armenian","Noto Sans",Arial,sans-serif;color:#000;background:#fff;width:190mm;padding:0}
+#report h1{font-size:19px;margin:0 0 2px}
+#report .sub{color:#444;margin-bottom:12px}
+#report table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:14px}
+#report th,#report td{border:1px solid #999;padding:5px 6px;vertical-align:top;text-align:start}
+#report th{background:#e9eeec;color:#000;font-size:11px}
+#report .kv th{width:38%;background:#f3f5f4}
+#report .big{font-size:22px;font-weight:700}
+#report .ok{color:#00704a;font-weight:700}#report .no{color:#b71c1c;font-weight:700}
+#report tr.w td{background:#fdf1f1}#report tr.s td{background:#fff6e8}
+#report td.pts{text-align:center;font-weight:700;white-space:nowrap}
+#report tr.tot td{font-weight:700;background:#e9eeec}
+#report .kv th::first-letter{text-transform:uppercase}
+#report .foot{color:#555;font-size:10.5px}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}body>*:not(#report){display:none!important}#report{display:block!important;width:auto}#report tr{break-inside:avoid}}
+</style>
+<div id="report"></div>
 <div id="boot" class="mute">…</div>
 <div class="modal hidden" id="modal"><div class="card"><h3 id="mT"></h3><p id="mB" class="mute"></p><div class="tools" style="justify-content:flex-end"><button class="btn ghost" id="mNo" data-i="no">Ոչ</button><button class="btn" id="mYes" data-i="yes">Այո</button></div></div></div>
 <div class="toast hidden" id="toast"></div>
@@ -390,7 +424,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const L = {
-hy:{title:"Գնումների մասնագետի քննական թեստ",subtitle:"Նախապատրաստական համակարգ",navHome:"Գլխավոր",navAdmin:"Ադմին",navOut:"Ելք",
+hy:{print:"Տպել",pdf:"Ներբեռնել PDF",share:"Ուղարկել",pdfMaking:"PDF-ը պատրաստվում է…",pdfFail:"Չհաջողվեց ստեղծել PDF",reportTitle:"Թեստի արդյունքների հաշվետվություն",rName:"Անուն, ազգանուն",rUser:"Մուտքանուն",rEmail:"Էլ. հասցե",rStart:"Սկիզբ",rEnd:"Ավարտ",rDur:"Տևողություն",rMin:"{m} րոպե",rQs:"Հարցերի քանակ",rWeight:"Մեկ հարցի կշիռը",rScore:"Ընդհանուր միավոր",rPass:"Անցողիկ շեմ",rResult:"Արդյունք",rPassed:"Հանձնված է",rFailed:"Չի հանձնված",colNo:"№",colQ:"Հարց",colChosen:"Մասնակցի պատասխանը",colCorrect:"Ճիշտ պատասխանը",colPts:"Միավոր",noAnswer:"Պատասխան չկա",generated:"Ձևավորվել է՝ {d}",trH:"Թարգմանություններ",trHint:"Լրացրեք, որ մասնակիցը հարցը տեսնի ռուսերեն կամ անգլերեն։ Տարբերակները համապատասխանում են հայերենին նույն հերթականությամբ, ճիշտ պատասխանը նույնն է։ Չլրացված դեպքում կցուցադրվի հայերենը։",trText:"Հարցի տեքստ",trOpts:"Տարբերակներ",trExpl:"Բացատրություն",trMismatch:"{n} հարցի թարգմանության տարբերակների քանակը չի համընկնում հիմնականին. այդ տարբերակները չեն պահպանվի։",title:"Գնումների մասնագետի քննական թեստ",subtitle:"Նախապատրաստական համակարգ",navHome:"Գլխավոր",navAdmin:"Ադմին",navOut:"Ելք",
 heroH:"Ստուգեք ձեր պատրաստվածությունը գնումների մասնագետի քննությանը",heroP:"Գրանցվեք, մուտք գործեք և լրացրեք թեստը։ Ամեն մասնակցի համար հարցերն ընտրվում են պատահականությամբ ամբողջ հարցաշարից, իսկ վերջում տեսնում եք ճիշտ պատասխանների քանակը, տոկոսը և սխալների բացատրությունները։",factQ:"հարց ամեն թեստում",factR:"արդյունք վերջում",
 login:"Մուտք",register:"Գրանցում",username:"Մուտքանուն",password:"Գաղտնաբառ",doLogin:"Մուտք գործել",fullName:"Անուն, ազգանուն",email:"Էլ. հասցե",unameHint:"(լատինատառ, թվեր, _ . -, 3–30 նիշ)",pwHint:"(առնվազն 6 նիշ)",password2:"Կրկնեք գաղտնաբառը",newsOk:"Համաձայն եմ էլ. փոստով ստանալ նորություններ",doRegister:"Գրանցվել",pwMismatch:"Գաղտնաբառերը չեն համընկնում։",
 emailNeedH:"Լրացրեք ձեր էլ. հասցեն",emailNeedP:"Էլ. հասցեն պետք է, որպեսզի բաց չթողնեք քննության և հարցաշարի նորությունները։",myContact:"Իմ էլ. հասցեն",save:"Պահպանել",saved:"Պահպանված է",changePw:"Փոխել գաղտնաբառը",pwCurrent:"Ընթացիկ գաղտնաբառ",pwNew:"Նոր գաղտնաբառ",pwChanged:"Գաղտնաբառը փոխվեց",
@@ -401,12 +435,12 @@ resultTitle:"Թեստի արդյունքը",passed:"Անցողիկ շեմը ({p}
 adminH:"Ադմինի վահանակ",stQ:"հարց բանկում",stU:"մասնակից",stA:"հանձնված թեստ",stAvg:"միջին արդյունք",tabQ:"Հարցաշար",tabImp:"Զանգվածային ներմուծում",tabRes:"Արդյունքներ",tabUsers:"Մասնակիցներ",tabSet:"Կարգավորումներ",
 newQ:"Նոր հարց",editQ:"Խմբագրել հարց #{n}",qText:"Հարցի տեքստ",topic:"Թեմա",optional:"(ոչ պարտադիր)",options:"Պատասխանի տարբերակներ",markCorrect:"(նշեք ճիշտը շրջանակով)",addOpt:"+ Տարբերակ",optPh:"Տարբերակ",remove:"Հեռացնել",explanation:"Բացատրություն",explHint:"(ինչու է պատասխանը ճիշտ, օրինակ՝ օրենքի հոդվածը. մասնակիցը կտեսնի վերջում «?»-ի վրա)",saveQ:"Պահպանել հարցը",cancel:"Չեղարկել",qAdded:"Հարցն ավելացվեց",qUpdated:"Հարցը թարմացվեց",
 search:"Որոնել հարցերում…",delSel:"Ջնջել նշվածները",selAll:"Նշել բոլորը",edit:"Խմբագրել",select:"Նշել",nothing:"Ոչինչ չի գտնվել։",bankEmptyAdmin:"Հարցաշարը դատարկ է։ Ավելացրեք հարցեր վերևի ձևով կամ «Զանգվածային ներմուծում» բաժնից։",pickFirst:"Նշեք ջնջվողները",delQT:"Ջնջե՞լ հարցերը",delQB:"Կջնջվի {n} հարց։ Այս գործողությունը հետ բերել հնարավոր չէ։",deleted:"Ջնջված է",
-impH:"Տեղադրել հարցաշարը տեքստով",impP:"Պատճենեք հարցերը Word-ից կամ PDF-ից և տեղադրեք ներքևում, կամ բեռնեք .txt ֆայլ։ Հարցը սկսվում է համարով, տարբերակները՝ տառով։ Ճիշտ տարբերակը նշեք * նշանով վերջում կամ առանձին տողով՝ «Պատասխան: բ»։ «Բացատրություն:» տողով ավելացրեք պատճառաբանությունը։ # նշանով սկսվող տողը սահմանում է թեման հաջորդ հարցերի համար։",sampleNote:"Օրինակի հարցերը պայմանական են։",impFile:"Բեռնել .txt ֆայլ",impText:"Կամ տեղադրեք տեքստը",check:"Ստուգել",import:"Ներմուծել",impReady:"{n} հարց պատրաստ է ներմուծման։",impBad:"{n} հարց չի ճանաչվել (չկա ճիշտ պատասխան կամ քիչ տարբերակներ)։",noCorrect:"ճիշտը նշված չէ",nOpts:"{n} տարբերակ",preview:"Նախադիտում (առաջին 5)",importing:"Ներմուծվում է… {a} / {t}",imported:"{n} հարց հաջողությամբ ավելացվեց։",
+impH:"Տեղադրել հարցաշարը տեքստով",impP:"Պատճենեք հարցերը Word-ից կամ PDF-ից և տեղադրեք ներքևում, կամ բեռնեք .txt ֆայլ։ Հարցը սկսվում է համարով, տարբերակները՝ տառով։ Ճիշտ տարբերակը նշեք * նշանով վերջում կամ առանձին տողով՝ «Պատասխան: բ»։ «Բացատրություն:» տողով ավելացրեք պատճառաբանությունը։ # նշանով սկսվող տողը սահմանում է թեման հաջորդ հարցերի համար։ Թարգմանությունն ավելացրեք նույն հարցի տակ՝ [ru] կամ [en] տողից հետո՝ նույն կառուցվածքով։",sampleNote:"Օրինակի հարցերը պայմանական են։",impFile:"Բեռնել .txt ֆայլ",impText:"Կամ տեղադրեք տեքստը",check:"Ստուգել",import:"Ներմուծել",impReady:"{n} հարց պատրաստ է ներմուծման։",impBad:"{n} հարց չի ճանաչվել (չկա ճիշտ պատասխան կամ քիչ տարբերակներ)։",noCorrect:"ճիշտը նշված չէ",nOpts:"{n} տարբերակ",preview:"Նախադիտում (առաջին 5)",importing:"Ներմուծվում է… {a} / {t}",imported:"{n} հարց հաջողությամբ ավելացվեց։",
 searchUser:"Որոնել մասնակցին…",copyTable:"Պատճենել աղյուսակը (Excel)",copied:"Պատճենված է",copyFail:"Չհաջողվեց պատճենել",participant:"Մասնակից",noRes:"Դեռ արդյունքներ չկան։",delResT:"Ջնջե՞լ արդյունքները",delResB:"Կջնջվի {n} արդյունք։ Այս գործողությունը հետ բերել հնարավոր չէ։",
 copyEmails:"Պատճենել բաժանորդների էլ. հասցեները",registered:"Գրանցվել է",tests:"Թեստեր",best:"Լավագույն",news:"Նորություններ",role:"Դեր",admin:"Ադմին",member:"Մասնակից",yes:"Այո",no:"Ոչ",noEmails:"Բաժանորդներ դեռ չկան",
 setN:"Հարցերի քանակը մեկ թեստում",setM:"Ժամանակի սահմանափակում (րոպե, 0՝ առանց սահմանափակման)",setP:"Անցողիկ շեմ (%)",setSaved:"Կարգավորումները պահպանվեցին",
 e_bad_login:"Սխալ մուտքանուն կամ գաղտնաբառ։",e_username_taken:"Այս մուտքանունն արդեն զբաղված է։",e_bad_username:"Մուտքանունը պետք է լինի 3–30 նիշ՝ լատինատառ, թվեր, _ . -",e_short_password:"Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։",e_bad_name:"Նշեք անունը և ազգանունը։",e_bad_email:"Նշեք ճիշտ էլ. հասցե։",e_no_session:"Աշխատաշրջանն ավարտվել է, մուտք գործեք կրկին։",e_not_admin:"Միայն ադմինի համար։",e_empty_bank:"Հարցաշարը դեռ դատարկ է։",e_bad_options:"Պետք է լինի առնվազն 2 տարբերակ։",e_bad_correct:"Նշեք ճիշտ տարբերակը։",e_bad_question:"Լրացրեք հարցի տեքստը։",e_bad_settings:"Ստուգեք արժեքները։",e_other:"Սխալ՝ {n}",letters:"ԱԲԳԴԵԶԷԸ",loc:"hy-AM"},
-ru:{title:"Тест для специалистов по закупкам",subtitle:"Система подготовки к экзамену",navHome:"Главная",navAdmin:"Админ",navOut:"Выход",
+ru:{print:"Печать",pdf:"Скачать PDF",share:"Отправить",pdfMaking:"Готовим PDF…",pdfFail:"Не удалось создать PDF",reportTitle:"Отчёт о результатах теста",rName:"Имя и фамилия",rUser:"Логин",rEmail:"Эл. почта",rStart:"Начало",rEnd:"Окончание",rDur:"Длительность",rMin:"{m} мин.",rQs:"Количество вопросов",rWeight:"Вес одного вопроса",rScore:"Итоговый балл",rPass:"Проходной балл",rResult:"Итог",rPassed:"Сдан",rFailed:"Не сдан",colNo:"№",colQ:"Вопрос",colChosen:"Ответ участника",colCorrect:"Правильный ответ",colPts:"Балл",noAnswer:"Нет ответа",generated:"Сформирован: {d}",trH:"Переводы",trHint:"Заполните, чтобы участник видел вопрос на русском или английском. Варианты соответствуют армянским в том же порядке, правильный ответ тот же. Если не заполнено, показывается армянский текст.",trText:"Текст вопроса",trOpts:"Варианты",trExpl:"Объяснение",trMismatch:"У {n} вопр. число вариантов в переводе не совпадает с основным — эти варианты не сохранятся.",title:"Тест для специалистов по закупкам",subtitle:"Система подготовки к экзамену",navHome:"Главная",navAdmin:"Админ",navOut:"Выход",
 heroH:"Проверьте свою готовность к экзамену специалиста по закупкам",heroP:"Зарегистрируйтесь, войдите и пройдите тест. Каждому участнику вопросы выбираются случайно из всего банка, а в конце вы видите число правильных ответов, процент и объяснения ошибок.",factQ:"вопросов в тесте",factR:"результат в конце",
 login:"Вход",register:"Регистрация",username:"Логин",password:"Пароль",doLogin:"Войти",fullName:"Имя и фамилия",email:"Эл. почта",unameHint:"(латиница, цифры, _ . -, 3–30 символов)",pwHint:"(не менее 6 символов)",password2:"Повторите пароль",newsOk:"Согласен получать новости по эл. почте",doRegister:"Зарегистрироваться",pwMismatch:"Пароли не совпадают.",
 emailNeedH:"Укажите вашу эл. почту",emailNeedP:"Эл. почта нужна, чтобы вы не пропустили новости об экзамене и банке вопросов.",myContact:"Моя эл. почта",save:"Сохранить",saved:"Сохранено",changePw:"Сменить пароль",pwCurrent:"Текущий пароль",pwNew:"Новый пароль",pwChanged:"Пароль изменён",
@@ -417,12 +451,12 @@ resultTitle:"Результат теста",passed:"Проходной балл 
 adminH:"Панель администратора",stQ:"вопросов в банке",stU:"участников",stA:"пройденных тестов",stAvg:"средний результат",tabQ:"Вопросы",tabImp:"Массовый импорт",tabRes:"Результаты",tabUsers:"Участники",tabSet:"Настройки",
 newQ:"Новый вопрос",editQ:"Редактировать вопрос #{n}",qText:"Текст вопроса",topic:"Тема",optional:"(необязательно)",options:"Варианты ответа",markCorrect:"(отметьте правильный кружком)",addOpt:"+ Вариант",optPh:"Вариант",remove:"Удалить",explanation:"Объяснение",explHint:"(почему ответ верный, напр. статья закона; участник увидит в конце при наведении на «?»)",saveQ:"Сохранить вопрос",cancel:"Отмена",qAdded:"Вопрос добавлен",qUpdated:"Вопрос обновлён",
 search:"Поиск по вопросам…",delSel:"Удалить отмеченные",selAll:"Отметить все",edit:"Изменить",select:"Отметить",nothing:"Ничего не найдено.",bankEmptyAdmin:"Банк вопросов пуст. Добавьте вопросы через форму выше или раздел «Массовый импорт».",pickFirst:"Отметьте, что удалить",delQT:"Удалить вопросы?",delQB:"Будет удалено вопросов: {n}. Отменить нельзя.",deleted:"Удалено",
-impH:"Загрузить банк вопросов текстом",impP:"Скопируйте вопросы из Word или PDF и вставьте ниже, или загрузите .txt файл. Вопрос начинается с номера, варианты — с буквы. Правильный вариант отметьте * в конце или отдельной строкой «Ответ: б». Строкой «Объяснение:» добавьте обоснование. Строка, начинающаяся с #, задаёт тему для следующих вопросов.",sampleNote:"Вопросы в примере условные.",impFile:"Загрузить .txt файл",impText:"Или вставьте текст",check:"Проверить",import:"Импортировать",impReady:"Готово к импорту: {n} вопр.",impBad:"Не распознано: {n} (нет правильного ответа или мало вариантов).",noCorrect:"правильный не отмечен",nOpts:"вариантов: {n}",preview:"Предпросмотр (первые 5)",importing:"Импорт… {a} / {t}",imported:"Добавлено вопросов: {n}.",
+impH:"Загрузить банк вопросов текстом",impP:"Скопируйте вопросы из Word или PDF и вставьте ниже, или загрузите .txt файл. Вопрос начинается с номера, варианты — с буквы. Правильный вариант отметьте * в конце или отдельной строкой «Ответ: б». Строкой «Объяснение:» добавьте обоснование. Строка, начинающаяся с #, задаёт тему для следующих вопросов. Перевод добавьте под тем же вопросом после строки [ru] или [en] в той же структуре.",sampleNote:"Вопросы в примере условные.",impFile:"Загрузить .txt файл",impText:"Или вставьте текст",check:"Проверить",import:"Импортировать",impReady:"Готово к импорту: {n} вопр.",impBad:"Не распознано: {n} (нет правильного ответа или мало вариантов).",noCorrect:"правильный не отмечен",nOpts:"вариантов: {n}",preview:"Предпросмотр (первые 5)",importing:"Импорт… {a} / {t}",imported:"Добавлено вопросов: {n}.",
 searchUser:"Поиск участника…",copyTable:"Копировать таблицу (Excel)",copied:"Скопировано",copyFail:"Не удалось скопировать",participant:"Участник",noRes:"Результатов пока нет.",delResT:"Удалить результаты?",delResB:"Будет удалено результатов: {n}. Отменить нельзя.",
 copyEmails:"Копировать адреса подписчиков",registered:"Регистрация",tests:"Тесты",best:"Лучший",news:"Новости",role:"Роль",admin:"Админ",member:"Участник",yes:"Да",no:"Нет",noEmails:"Подписчиков пока нет",
 setN:"Количество вопросов в тесте",setM:"Ограничение времени (мин., 0 — без ограничения)",setP:"Проходной балл (%)",setSaved:"Настройки сохранены",
 e_bad_login:"Неверный логин или пароль.",e_username_taken:"Этот логин уже занят.",e_bad_username:"Логин: 3–30 символов — латиница, цифры, _ . -",e_short_password:"Пароль должен быть не менее 6 символов.",e_bad_name:"Укажите имя и фамилию.",e_bad_email:"Укажите корректный адрес эл. почты.",e_no_session:"Сессия истекла, войдите снова.",e_not_admin:"Только для администратора.",e_empty_bank:"Банк вопросов пока пуст.",e_bad_options:"Нужно не менее 2 вариантов.",e_bad_correct:"Отметьте правильный вариант.",e_bad_question:"Заполните текст вопроса.",e_bad_settings:"Проверьте значения.",e_other:"Ошибка: {n}",letters:"АБВГДЕЖЗ",loc:"ru-RU"},
-en:{title:"Procurement Specialist Exam Test",subtitle:"Exam preparation system",navHome:"Home",navAdmin:"Admin",navOut:"Log out",
+en:{print:"Print",pdf:"Download PDF",share:"Share",pdfMaking:"Preparing PDF…",pdfFail:"Could not create the PDF",reportTitle:"Test result report",rName:"Full name",rUser:"Username",rEmail:"Email",rStart:"Started",rEnd:"Finished",rDur:"Duration",rMin:"{m} min",rQs:"Number of questions",rWeight:"Weight per question",rScore:"Total score",rPass:"Pass mark",rResult:"Outcome",rPassed:"Passed",rFailed:"Not passed",colNo:"#",colQ:"Question",colChosen:"Participant answer",colCorrect:"Correct answer",colPts:"Points",noAnswer:"No answer",generated:"Generated: {d}",trH:"Translations",trHint:"Fill these in so participants see the question in Russian or English. Options match the Armenian ones in the same order; the correct answer is the same. If empty, the Armenian text is shown.",trText:"Question text",trOpts:"Options",trExpl:"Explanation",trMismatch:"{n} question(s) have a different number of translated options than the original; those options won’t be saved.",title:"Procurement Specialist Exam Test",subtitle:"Exam preparation system",navHome:"Home",navAdmin:"Admin",navOut:"Log out",
 heroH:"Check how ready you are for the procurement specialist exam",heroP:"Register, log in and take the test. Each participant gets questions picked at random from the whole bank, and at the end you see how many you got right, your percentage and explanations for your mistakes.",factQ:"questions per test",factR:"score at the end",
 login:"Log in",register:"Register",username:"Username",password:"Password",doLogin:"Log in",fullName:"Full name",email:"Email",unameHint:"(Latin letters, digits, _ . -, 3–30 chars)",pwHint:"(at least 6 characters)",password2:"Repeat password",newsOk:"I agree to receive news by email",doRegister:"Register",pwMismatch:"Passwords do not match.",
 emailNeedH:"Add your email address",emailNeedP:"We need your email so you don't miss news about the exam and the question bank.",myContact:"My email",save:"Save",saved:"Saved",changePw:"Change password",pwCurrent:"Current password",pwNew:"New password",pwChanged:"Password changed",
@@ -433,7 +467,7 @@ resultTitle:"Test result",passed:"Pass mark ({p}%) reached",failed:"Pass mark ({
 adminH:"Admin panel",stQ:"questions in bank",stU:"participants",stA:"tests taken",stAvg:"average score",tabQ:"Questions",tabImp:"Bulk import",tabRes:"Results",tabUsers:"Participants",tabSet:"Settings",
 newQ:"New question",editQ:"Edit question #{n}",qText:"Question text",topic:"Topic",optional:"(optional)",options:"Answer options",markCorrect:"(mark the correct one)",addOpt:"+ Option",optPh:"Option",remove:"Remove",explanation:"Explanation",explHint:"(why the answer is correct, e.g. the article of law; shown at the end on the “?”)",saveQ:"Save question",cancel:"Cancel",qAdded:"Question added",qUpdated:"Question updated",
 search:"Search questions…",delSel:"Delete selected",selAll:"Select all",edit:"Edit",select:"Select",nothing:"Nothing found.",bankEmptyAdmin:"The bank is empty. Add questions with the form above or in Bulk import.",pickFirst:"Select items to delete",delQT:"Delete questions?",delQB:"{n} question(s) will be deleted. This can't be undone.",deleted:"Deleted",
-impH:"Paste the question bank as text",impP:"Copy questions from Word or PDF and paste below, or upload a .txt file. Each question starts with a number, options with a letter. Mark the correct option with * at the end or a separate line “Answer: b”. Add a reason with an “Explanation:” line. A line starting with # sets the topic for the following questions.",sampleNote:"The sample questions are illustrative.",impFile:"Upload .txt file",impText:"Or paste text",check:"Check",import:"Import",impReady:"{n} question(s) ready to import.",impBad:"{n} not recognised (no correct answer or too few options).",noCorrect:"correct not marked",nOpts:"{n} options",preview:"Preview (first 5)",importing:"Importing… {a} / {t}",imported:"{n} question(s) added.",
+impH:"Paste the question bank as text",impP:"Copy questions from Word or PDF and paste below, or upload a .txt file. Each question starts with a number, options with a letter. Mark the correct option with * at the end or a separate line “Answer: b”. Add a reason with an “Explanation:” line. A line starting with # sets the topic for the following questions. Add translations under the same question after a [ru] or [en] line, in the same structure.",sampleNote:"The sample questions are illustrative.",impFile:"Upload .txt file",impText:"Or paste text",check:"Check",import:"Import",impReady:"{n} question(s) ready to import.",impBad:"{n} not recognised (no correct answer or too few options).",noCorrect:"correct not marked",nOpts:"{n} options",preview:"Preview (first 5)",importing:"Importing… {a} / {t}",imported:"{n} question(s) added.",
 searchUser:"Search participant…",copyTable:"Copy table (Excel)",copied:"Copied",copyFail:"Could not copy",participant:"Participant",noRes:"No results yet.",delResT:"Delete results?",delResB:"{n} result(s) will be deleted. This can't be undone.",
 copyEmails:"Copy subscriber emails",registered:"Registered",tests:"Tests",best:"Best",news:"News",role:"Role",admin:"Admin",member:"Participant",yes:"Yes",no:"No",noEmails:"No subscribers yet",
 setN:"Questions per test",setM:"Time limit (minutes, 0 = none)",setP:"Pass mark (%)",setSaved:"Settings saved",
@@ -458,6 +492,7 @@ async function rpc(fn, args = {}) {
   return j;
 }
 const T = () => S && S.token;
+const loc = q => { const r = (q.tr || {})[LANG] || {}; return {text:r.text || q.text, options:r.options && r.options.length === q.options.length ? r.options : q.options, explanation:r.explanation || q.explanation || ""}; };
 
 function toast(m) { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add("hidden"), 3200); }
 function ask(title, body) {
@@ -478,6 +513,7 @@ function applyLang() {
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
   document.querySelectorAll(".qo").forEach(i => i.placeholder = t("optPh"));
   $("qfTitle").textContent = editId ? t("editQ", {n:editId}) : t("newQ");
+  if ($("qTrBody").children.length) syncTrKeep();
   rerender();
 }
 $("lang").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; LANG = b.dataset.l; try { localStorage.setItem("gnum_lang", LANG); } catch(x) {} applyLang(); };
@@ -490,7 +526,7 @@ function rerender() {
 }
 
 function show(v) {
-  VIEW = v; $("boot").classList.add("hidden");
+  VIEW = v; $("boot").classList.add("hidden"); $("toast").classList.add("hidden");
   for (const s of ["auth","home","exam","result","admin"]) $(s).classList.toggle("hidden", s !== v);
   $("who").classList.toggle("hidden", v === "auth");
   if (ME) { $("whoName").textContent = ME.full_name + " (" + ME.username + ")"; $("navAdmin").classList.toggle("hidden", !ME.is_admin); }
@@ -583,9 +619,9 @@ function renderQ() {
   $("eCount").textContent = t("answered", {a:done, t:qs.length});
   $("eProg").style.width = (100 * done / qs.length) + "%";
   $("eNum").textContent = t("qOf", {i:cur + 1, t:qs.length}) + (q.topic ? " · " + q.topic : "");
-  $("eText").textContent = q.text;
+  const lq = loc(q); $("eText").textContent = lq.text;
   const lt = t("letters");
-  $("eOpts").innerHTML = order[q.id].map((oi, k) => `<button class="opt${ans[q.id] === oi ? " on" : ""}" data-o="${oi}"><span class="l">${esc(lt[k] || k + 1)}</span><span>${esc(q.options[oi])}</span></button>`).join("");
+  $("eOpts").innerHTML = order[q.id].map((oi, k) => `<button class="opt${ans[q.id] === oi ? " on" : ""}" data-o="${oi}"><span class="l">${esc(lt[k] || k + 1)}</span><span>${esc(lq.options[oi])}</span></button>`).join("");
   $("ePrev").textContent = t("prev"); $("ePrev").disabled = cur === 0;
   $("eNext").textContent = cur === qs.length - 1 ? t("finish") : t("next");
   $("eDots").innerHTML = qs.map((x, i) => `<button data-i="${i}" class="${ans[x.id] !== undefined ? "a" : (tried ? "miss" : "")}${i === cur ? " cur" : ""}" aria-label="${esc(t("qOf", {i:i + 1, t:qs.length}))}">${i + 1}</button>`).join("");
@@ -645,10 +681,60 @@ function renderReview(f) {
   document.querySelectorAll(".filt button").forEach(b => b.classList.toggle("ghost", b.dataset.f !== f));
   const items = RES.items.map((it, i) => ({...it, n:i + 1, st: it.chosen === null || it.chosen === undefined ? "skip" : (it.chosen === it.correct ? "ok" : "bad")}))
     .filter(it => f === "all" || it.st === f);
-  $("rList").innerHTML = items.length ? items.map(it => `<div class="card rv ${it.st}"><div class="qnum">${esc(t("qOf", {i:it.n, t:RES.total}))} · ${esc(t(it.st === "ok" ? "stOk" : it.st === "bad" ? "stBad" : "stSkip"))}</div><div class="rvq"><div>${esc(it.text)}</div>${it.explanation ? `<span class="why"><button type="button" aria-label="${esc(t("whyCorrect"))}">?</button><span class="tip" role="tooltip"><b>${esc(t("whyCorrect"))}</b>${esc(it.explanation)}</span></span>` : ""}</div>${it.options.map((o, k) => `<div class="o ${k === it.correct ? "c" : (k === it.chosen ? "w" : "")}">${k === it.correct ? "✓ " : (k === it.chosen ? "✗ " : "")}${esc(o)}</div>`).join("")}</div>`).join("") : `<p class="mute">${esc(t("emptyGroup"))}</p>`;
+  $("rList").innerHTML = items.length ? items.map(it => ({...it, ...loc(it)})).map(it => `<div class="card rv ${it.st}"><div class="qnum">${esc(t("qOf", {i:it.n, t:RES.total}))} · ${esc(t(it.st === "ok" ? "stOk" : it.st === "bad" ? "stBad" : "stSkip"))}</div><div class="rvq"><div>${esc(it.text)}</div>${it.explanation ? `<span class="why"><button type="button" aria-label="${esc(t("whyCorrect"))}">?</button><span class="tip" role="tooltip"><b>${esc(t("whyCorrect"))}</b>${esc(it.explanation)}</span></span>` : ""}</div>${it.options.map((o, k) => `<div class="o ${k === it.correct ? "c" : (k === it.chosen ? "w" : "")}">${k === it.correct ? "✓ " : (k === it.chosen ? "✗ " : "")}${esc(o)}</div>`).join("")}</div>`).join("") : `<p class="mute">${esc(t("emptyGroup"))}</p>`;
 }
 document.querySelector(".filt").onclick = e => { const b = e.target.closest("[data-f]"); if (b) renderReview(b.dataset.f); };
 $("rList").onclick = e => { const w = e.target.closest(".why"); document.querySelectorAll(".why.open").forEach(x => x !== w && x.classList.remove("open")); if (w) w.classList.toggle("open"); };
+function buildReport() {
+  const r = RES, n = r.total || 1, w = 100 / n, fw = x => (Math.round(x * 100) / 100).toString().replace(".", ",") + "%";
+  const skip = r.items.filter(i => i.chosen === null || i.chosen === undefined).length;
+  const pass = Number(r.percent) >= Number(r.pass_percent);
+  const mins = Math.max(1, Math.round((new Date(r.finished_at) - new Date(r.started_at)) / 60000));
+  const lt = t("letters");
+  const row = (k, v) => `<tr><th>${esc(t(k))}</th><td>${v}</td></tr>`;
+  $("report").innerHTML = `<h1>${esc(t("reportTitle"))}</h1><div class="sub">${esc(t("title"))} · gnumner.online</div>
+  <table class="kv"><tbody>
+    ${row("rName", `<b>${esc(r.full_name)}</b>`)}${row("rUser", esc(r.username))}${row("rEmail", esc(r.email || "–"))}
+    ${row("rStart", esc(fmtDate(r.started_at)))}${row("rEnd", esc(fmtDate(r.finished_at)))}${row("rDur", esc(t("rMin", {m:mins})))}
+    ${row("rQs", n)}${row("rWeight", fw(w))}
+    ${row("correct", `<span class="ok">${r.correct}</span>`)}${row("wrong", `<span class="no">${n - r.correct - skip}</span>`)}${row("skipped", String(skip))}
+    ${row("rScore", `<span class="big">${esc(r.percent)}%</span> (${r.correct} × ${fw(w)})`)}${row("rPass", esc(r.pass_percent) + "%")}
+    ${row("rResult", `<span class="${pass ? "ok" : "no"}">${esc(t(pass ? "rPassed" : "rFailed"))}</span>`)}
+  </tbody></table>
+  <table><thead><tr><th style="width:5%">${esc(t("colNo"))}</th><th style="width:37%">${esc(t("colQ"))}</th><th style="width:23%">${esc(t("colChosen"))}</th><th style="width:23%">${esc(t("colCorrect"))}</th><th style="width:12%">${esc(t("colPts"))}</th></tr></thead><tbody>
+  ${r.items.map((it, i) => { const q = loc(it), none = it.chosen === null || it.chosen === undefined, ok = !none && it.chosen === it.correct;
+    return `<tr class="${ok ? "" : none ? "s" : "w"}"><td>${i + 1}</td><td>${esc(q.text)}</td><td>${none ? `<i>${esc(t("noAnswer"))}</i>` : esc(q.options[it.chosen])}</td><td>${esc(q.options[it.correct])}</td><td class="pts ${ok ? "ok" : "no"}">${ok ? fw(w) : "0%"}</td></tr>`; }).join("")}
+  <tr class="tot"><td colspan="4">${esc(t("rScore"))}</td><td class="pts">${esc(r.percent)}%</td></tr></tbody></table>
+  <div class="foot">${esc(t("generated", {d:fmtDate(new Date())}))}</div>`;
+}
+let H2P = null;
+function loadH2P() {
+  if (window.html2pdf) return Promise.resolve();
+  if (!H2P) H2P = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+  return H2P;
+}
+async function makePdf() {
+  buildReport(); await loadH2P();
+  const el = $("report"); el.style.display = "block";
+  const name = `result-${RES.username}-${(RES.finished_at || "").slice(0, 10)}.pdf`;
+  const w = html2pdf().set({margin:[10,10,12,10], filename:name, image:{type:"jpeg", quality:0.95}, html2canvas:{scale:2, backgroundColor:"#ffffff"}, jsPDF:{unit:"mm", format:"a4", orientation:"portrait"}, pagebreak:{mode:["css","legacy"], avoid:["tr"]}}).from(el);
+  return {w, name, done:() => el.style.display = ""};
+}
+$("rPrint").onclick = () => { buildReport(); window.print(); };
+$("rPdf").onclick = async () => {
+  toast(t("pdfMaking"));
+  try { const {w, done} = await makePdf(); await w.save(); done(); } catch(e) { $("report").style.display = ""; toast(t("pdfFail")); }
+};
+$("rShare").onclick = async () => {
+  toast(t("pdfMaking"));
+  try {
+    const {w, name, done} = await makePdf();
+    const blob = await w.outputPdf("blob"); done();
+    const file = new File([blob], name, {type:"application/pdf"});
+    if (navigator.canShare && navigator.canShare({files:[file]})) { await navigator.share({files:[file], title:t("reportTitle"), text:`${RES.full_name} — ${RES.percent}%`}); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+  } catch(e) { $("report").style.display = ""; if (e && e.name !== "AbortError") toast(t("pdfFail")); }
+};
 $("rHome").onclick = () => ME && ME.is_admin && RES && RES.username !== ME.username ? goAdmin("aRes") : goHome();
 
 /* ---------- admin ---------- */
@@ -676,7 +762,7 @@ function renderStats() {
 function renderQs() {
   const q = $("qSearch").value.trim().toLowerCase();
   const list = QS.filter(x => !q || (x.text + " " + x.options.join(" ") + " " + x.topic + " " + x.explanation).toLowerCase().includes(q));
-  $("qList").innerHTML = list.length ? list.map(x => `<div class="qrow"><input type="checkbox" class="qsel" value="${x.id}" aria-label="${esc(t("select"))}" style="margin-top:3px"><div class="t"><b>#${x.id}</b>${x.topic ? ` <span class="pill pass">${esc(x.topic)}</span>` : ""} <span style="white-space:pre-wrap">${esc(x.text)}</span><ol>${x.options.map((o, k) => `<li class="${k === x.correct ? "c" : ""}">${esc(o)}</li>`).join("")}</ol>${x.explanation ? `<div class="ex">? ${esc(x.explanation)}</div>` : ""}</div><button class="btn ghost sm" data-e="${x.id}">${esc(t("edit"))}</button></div>`).join("") : `<p class="mute">${esc(QS.length ? t("nothing") : t("bankEmptyAdmin"))}</p>`;
+  $("qList").innerHTML = list.length ? list.map(x => `<div class="qrow"><input type="checkbox" class="qsel" value="${x.id}" aria-label="${esc(t("select"))}" style="margin-top:3px"><div class="t"><b>#${x.id}</b>${x.topic ? ` <span class="pill pass">${esc(x.topic)}</span>` : ""} ${["ru","en"].filter(l => x.tr && x.tr[l]).map(l => ` <span class="pill" style="background:#e8eefc;color:var(--blue)">${l.toUpperCase()}</span>`).join("")} <span style="white-space:pre-wrap">${esc(x.text)}</span><ol>${x.options.map((o, k) => `<li class="${k === x.correct ? "c" : ""}">${esc(o)}</li>`).join("")}</ol>${x.explanation ? `<div class="ex">? ${esc(x.explanation)}</div>` : ""}</div><button class="btn ghost sm" data-e="${x.id}">${esc(t("edit"))}</button></div>`).join("") : `<p class="mute">${esc(QS.length ? t("nothing") : t("bankEmptyAdmin"))}</p>`;
   $("qAll").checked = false;
 }
 $("qSearch").oninput = renderQs;
@@ -685,26 +771,63 @@ $("qList").onclick = e => {
   const b = e.target.closest("[data-e]"); if (!b) return;
   const x = QS.find(q => q.id == b.dataset.e); editId = x.id;
   $("qfTitle").textContent = t("editQ", {n:x.id}); $("qText").value = x.text; $("qTopic").value = x.topic; $("qExpl").value = x.explanation || "";
+  $("qTrBody").innerHTML = ""; TRV = {ru:{text:"",options:[],explanation:""}, en:{text:"",options:[],explanation:""}};
   $("qOpts").innerHTML = ""; x.options.forEach((o, k) => addOpt(o, k === x.correct));
+  for (const l of ["ru","en"]) { const v = (x.tr || {})[l] || {}; TRV[l] = {text:v.text || "", options:v.options || [], explanation:v.explanation || ""}; }
+  syncTrKeep(); $("qTr").open = !!(x.tr && (x.tr.ru || x.tr.en));
   $("qCancel").classList.remove("hidden"); $("qText").focus(); window.scrollTo({top:$("aQ").offsetTop - 20});
 };
 function addOpt(v = "", on = false) {
   const d = document.createElement("div"); d.className = "optrow";
   d.innerHTML = `<input type="radio" name="qc" aria-label="${esc(t("markCorrect"))}"${on ? " checked" : ""}><input class="qo"><button type="button" class="btn ghost sm" aria-label="${esc(t("remove"))}">✕</button>`;
-  d.querySelector(".qo").value = v; d.querySelector(".qo").placeholder = t("optPh"); d.querySelector("button").onclick = () => d.remove();
-  $("qOpts").append(d);
+  d.querySelector(".qo").value = v; d.querySelector(".qo").placeholder = t("optPh"); d.querySelector("button").onclick = () => { readTr(); const k = [...$("qOpts").children].indexOf(d); for (const l of ["ru","en"]) TRV[l].options.splice(k, 1); d.remove(); $("qTrBody").innerHTML = ""; syncTrKeep(); };
+  $("qOpts").append(d); if ($("qTrBody").children.length) syncTr();
 }
-function resetQForm() { editId = null; $("qfTitle").textContent = t("newQ"); $("fQ").reset(); $("qOpts").innerHTML = ""; for (let i = 0; i < 4; i++) addOpt(); $("qCancel").classList.add("hidden"); $("qErr").textContent = ""; }
+const TRL = {ru:"Русский", en:"English"};
+let TRV = {ru:{text:"",options:[],explanation:""}, en:{text:"",options:[],explanation:""}};
+function readTr() {
+  for (const l of ["ru","en"]) {
+    const box = document.querySelector(`#qTrBody [data-tl="${l}"]`); if (!box) continue;
+    TRV[l] = {text:box.querySelector(".trt").value, options:[...box.querySelectorAll(".tro")].map(i => i.value), explanation:box.querySelector(".tre").value};
+  }
+}
+function syncTrKeep() { const keep = JSON.parse(JSON.stringify(TRV)); syncTr(); TRV = keep; syncTrFill(); }
+function syncTrFill() { for (const l of ["ru","en"]) { const box = document.querySelector(`#qTrBody [data-tl="${l}"]`); if (!box) continue; box.querySelector(".trt").value = TRV[l].text || ""; box.querySelector(".tre").value = TRV[l].explanation || ""; box.querySelectorAll(".tro").forEach((i, k) => i.value = (TRV[l].options || [])[k] || ""); } }
+function syncTr() {
+  readTr();
+  const base = [...$("qOpts").querySelectorAll(".qo")].map(i => i.value);
+  $("qTrBody").innerHTML = ["ru","en"].map(l => `<div data-tl="${l}" style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><b>${TRL[l]}</b><label>${esc(t("trText"))}</label><textarea class="trt" rows="2"></textarea><label>${esc(t("trOpts"))}</label>${base.map((b, k) => `<input class="tro" style="margin-bottom:6px">`).join("")}<label>${esc(t("trExpl"))}</label><textarea class="tre" rows="2"></textarea></div>`).join("");
+  for (const l of ["ru","en"]) {
+    const box = document.querySelector(`#qTrBody [data-tl="${l}"]`);
+    box.querySelector(".trt").value = TRV[l].text || ""; box.querySelector(".tre").value = TRV[l].explanation || "";
+    box.querySelectorAll(".tro").forEach((i, k) => { i.value = (TRV[l].options || [])[k] || ""; i.placeholder = base[k] || t("optPh"); });
+  }
+}
+function collectTr(baseIdx) {
+  readTr(); const out = {};
+  for (const l of ["ru","en"]) {
+    const v = TRV[l], o = {};
+    if (v.text.trim()) o.text = v.text.trim();
+    if (v.explanation.trim()) o.explanation = v.explanation.trim();
+    const opts = baseIdx.map(k => (v.options[k] || "").trim());
+    if (opts.every(s => s)) o.options = opts;
+    if (Object.keys(o).length) out[l] = o;
+  }
+  return out;
+}
+$("qOpts").addEventListener("input", e => { if (e.target.classList.contains("qo")) { readTr(); document.querySelectorAll("#qTrBody [data-tl]").forEach(box => box.querySelectorAll(".tro").forEach((i, k) => i.placeholder = $("qOpts").querySelectorAll(".qo")[k]?.value || t("optPh"))); } });
+function resetQForm() { editId = null; TRV = {ru:{text:"",options:[],explanation:""}, en:{text:"",options:[],explanation:""}}; $("qfTitle").textContent = t("newQ"); $("fQ").reset(); $("qOpts").innerHTML = ""; $("qTrBody").innerHTML = ""; for (let i = 0; i < 4; i++) addOpt(); syncTr(); $("qTr").open = false; $("qCancel").classList.add("hidden"); $("qErr").textContent = ""; }
 $("qAddOpt").onclick = () => addOpt();
 $("qCancel").onclick = resetQForm;
 $("fQ").onsubmit = async e => {
   e.preventDefault(); $("qErr").textContent = "";
-  const rows = [...$("qOpts").children].map(r => ({v:r.querySelector(".qo").value.trim(), c:r.querySelector("[type=radio]").checked})).filter(r => r.v);
+  const all = [...$("qOpts").children].map((r, k) => ({k, v:r.querySelector(".qo").value.trim(), c:r.querySelector("[type=radio]").checked}));
+  const rows = all.filter(r => r.v);
   const correct = rows.findIndex(r => r.c);
   if (rows.length < 2) { $("qErr").textContent = t("e_bad_options"); return; }
   if (correct < 0) { $("qErr").textContent = t("e_bad_correct"); return; }
   try {
-    await rpc("admin_save_question", {p_token:T(), p_id:editId, p_text:$("qText").value, p_options:rows.map(r => r.v), p_correct:correct, p_topic:$("qTopic").value, p_explanation:$("qExpl").value});
+    await rpc("admin_save_question", {p_token:T(), p_id:editId, p_text:$("qText").value, p_options:rows.map(r => r.v), p_correct:correct, p_topic:$("qTopic").value, p_explanation:$("qExpl").value, p_tr:collectTr(rows.map(r => r.k))});
     toast(editId ? t("qUpdated") : t("qAdded")); resetQForm();
     QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats();
   } catch(x) { $("qErr").textContent = x.message; }
@@ -725,47 +848,60 @@ const EXP_RE = /^\s*(բացատրություն|պատճառաբանությու
 const Q_RE = /^\s*(?:հարց\s*)?\d{1,4}\s*[\).:]\s*(.+)$/i;
 function letIdx(tok) { tok = tok.trim().replace(/[\).]$/, ""); if (/^\d+$/.test(tok)) return Number(tok) - 1; const c = tok[0]; return c in LETMAP ? LETMAP[c] : -1; }
 function parseBank(txt) {
-  const out = [], bad = []; let topic = "", cur = null;
+  const out = [], bad = []; let topic = "", cur = null, tg = null, mism = 0;
+  const blank = () => ({text:"", options:[], explanation:"", inExp:false});
   const close = () => {
     if (!cur) return;
     if (cur.ans !== null && cur.correct < 0) cur.correct = letIdx(cur.ans);
     cur.explanation = cur.explanation.trim();
+    const tr = {};
+    for (const [l, v] of Object.entries(cur.trs)) {
+      const o = {};
+      if (v.text.trim()) o.text = v.text.trim();
+      if (v.explanation.trim()) o.explanation = v.explanation.trim();
+      if (v.options.length === cur.options.length) o.options = v.options; else if (v.options.length) mism++;
+      if (Object.keys(o).length) tr[l] = o;
+    }
+    cur.tr = tr;
     const ok = cur.text && cur.options.length >= 2 && cur.correct >= 0 && cur.correct < cur.options.length;
-    (ok ? out : bad).push(cur); cur = null;
+    (ok ? out : bad).push(cur); cur = null; tg = null;
   };
   for (const raw of txt.replace(/\r/g, "").split("\n")) {
     const line = raw.trim();
-    if (!line) { if (cur && cur.options.length >= 2) close(); continue; }
+    if (!line) { if (cur && cur.options.length >= 2 && tg === cur) close(); continue; }
+    const lm = line.match(/^\[(hy|ru|en)\]$/i);
+    if (lm && cur) { const l = lm[1].toLowerCase(); if (l === "hy") tg = cur; else { cur.trs[l] = cur.trs[l] || blank(); tg = cur.trs[l]; } continue; }
     if (line.startsWith("#")) { close(); topic = line.replace(/^#+\s*/, ""); continue; }
     const a = line.match(ANS_RE);
-    if (a && cur) { cur.ans = a[2]; cur.inExp = false; continue; }
+    if (a && cur) { if (tg === cur) cur.ans = a[2]; tg.inExp = false; continue; }
     const x = line.match(EXP_RE);
-    if (x && cur) { cur.explanation = x[2]; cur.inExp = true; continue; }
+    if (x && cur) { tg.explanation = x[2]; tg.inExp = true; continue; }
     const o = line.match(OPT_RE), qm = line.match(Q_RE);
     const isDigitOpt = o && /^\d/.test(o[1]);
-    if (cur && cur.options.length >= 2 && qm && (!isDigitOpt || !cur.digit || cur.ans !== null || cur.inExp || Number(o[1]) !== cur.options.length + 1)) close();
-    if (cur && cur.inExp) { cur.explanation += "\n" + line; continue; }
-    if (!cur) { cur = {text:(qm ? qm[1] : line).trim(), options:[], correct:-1, ans:null, topic, digit:false, explanation:"", inExp:false}; continue; }
-    if (o && !(isDigitOpt && cur.options.length === 0 && o[1] !== "1")) {
-      if (cur.options.length === 0) cur.digit = isDigitOpt;
+    if (cur && tg.text && tg.options.length >= 2 && qm && (tg !== cur || !isDigitOpt || !cur.digit || cur.ans !== null || tg.inExp || Number(o[1]) !== tg.options.length + 1)) close();
+    if (cur && tg.inExp) { tg.explanation += "\n" + line; continue; }
+    if (!cur) { cur = {text:(qm ? qm[1] : line).trim(), options:[], correct:-1, ans:null, topic, digit:false, explanation:"", inExp:false, trs:{}}; tg = cur; continue; }
+    if (tg !== cur && !tg.text) { tg.text = (qm ? qm[1] : line).trim(); continue; }
+    if (o && !(isDigitOpt && tg.options.length === 0 && o[1] !== "1")) {
+      if (tg === cur && cur.options.length === 0) cur.digit = isDigitOpt;
       let s = o[2].trim(), star = false;
       if (/\*\s*$/.test(s)) { star = true; s = s.replace(/\s*\*+\s*$/, ""); }
       if (/^\*/.test(s)) { star = true; s = s.replace(/^\*+\s*/, ""); }
-      if (star) cur.correct = cur.options.length;
-      cur.options.push(s);
-    } else if (cur.options.length) cur.options[cur.options.length - 1] += " " + line;
-    else cur.text += "\n" + line;
+      if (star && tg === cur) cur.correct = cur.options.length;
+      tg.options.push(s);
+    } else if (tg.options.length) tg.options[tg.options.length - 1] += " " + line;
+    else tg.text += "\n" + line;
   }
   close();
-  return {out, bad};
+  return {out, bad, mism};
 }
 let PARSED = [];
 $("impFile").onchange = async () => { const f = $("impFile").files[0]; if (f) { $("impText").value = await f.text(); $("impParse").click(); } };
 $("impParse").onclick = () => {
-  const {out, bad} = parseBank($("impText").value); PARSED = out;
+  const {out, bad, mism} = parseBank($("impText").value); PARSED = out;
   $("impGo").disabled = !out.length;
-  $("impOut").innerHTML = `<p><b class="ok">${esc(t("impReady", {n:out.length}))}</b>` + (bad.length ? ` <b style="color:var(--red)">${esc(t("impBad", {n:bad.length}))}</b></p><ul>${bad.slice(0, 20).map(b => `<li>${esc(b.text.slice(0, 120))} <span class="mute">— ${esc(t("nOpts", {n:b.options.length}))}${b.correct < 0 ? ", " + esc(t("noCorrect")) : ""}</span></li>`).join("")}</ul>` : "</p>") +
-    (out.length ? `<details><summary>${esc(t("preview"))}</summary>${out.slice(0, 5).map(q => `<div class="qrow"><div class="t">${q.topic ? `<span class="pill pass">${esc(q.topic)}</span> ` : ""}${esc(q.text)}<ol>${q.options.map((o, k) => `<li class="${k === q.correct ? "c" : ""}">${esc(o)}</li>`).join("")}</ol>${q.explanation ? `<div class="ex">? ${esc(q.explanation)}</div>` : ""}</div></div>`).join("")}</details>` : "");
+  $("impOut").innerHTML = `<p><b class="ok">${esc(t("impReady", {n:out.length}))}</b>` + (bad.length ? ` <b style="color:var(--red)">${esc(t("impBad", {n:bad.length}))}</b></p><ul>${bad.slice(0, 20).map(b => `<li>${esc(b.text.slice(0, 120))} <span class="mute">— ${esc(t("nOpts", {n:b.options.length}))}${b.correct < 0 ? ", " + esc(t("noCorrect")) : ""}</span></li>`).join("")}</ul>` : "</p>") + (mism ? `<p style="color:var(--org)">${esc(t("trMismatch", {n:mism}))}</p>` : "") +
+    (out.length ? `<details><summary>${esc(t("preview"))}</summary>${out.slice(0, 5).map(q => `<div class="qrow"><div class="t">${q.topic ? `<span class="pill pass">${esc(q.topic)}</span> ` : ""}${Object.keys(q.tr).map(l => `<span class="pill" style="background:#e8eefc;color:var(--blue)">${l.toUpperCase()}</span> `).join("")}${esc(q.text)}<ol>${q.options.map((o, k) => `<li class="${k === q.correct ? "c" : ""}">${esc(o)}</li>`).join("")}</ol>${q.explanation ? `<div class="ex">? ${esc(q.explanation)}</div>` : ""}</div></div>`).join("")}</details>` : "");
 };
 $("impGo").onclick = async () => {
   if (!PARSED.length) return;
@@ -773,7 +909,7 @@ $("impGo").onclick = async () => {
   try {
     let done = 0;
     for (let i = 0; i < PARSED.length; i += 200) {
-      done += await rpc("admin_import", {p_token:T(), p_items:PARSED.slice(i, i + 200).map(q => ({text:q.text, options:q.options, correct:q.correct, topic:q.topic, explanation:q.explanation}))});
+      done += await rpc("admin_import", {p_token:T(), p_items:PARSED.slice(i, i + 200).map(q => ({text:q.text, options:q.options, correct:q.correct, topic:q.topic, explanation:q.explanation, tr:q.tr}))});
       $("impOut").textContent = t("importing", {a:done, t:PARSED.length});
     }
     $("impOut").innerHTML = `<p class="ok"><b>${esc(t("imported", {n:done}))}</b></p>`;
