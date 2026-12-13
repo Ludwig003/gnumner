@@ -125,6 +125,15 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
 .pill.pass{background:var(--acc2);color:var(--acc)}.pill.fail{background:var(--red2);color:var(--red)}
 .need{border:2px solid var(--org);background:var(--org2)}
 .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+.quota{background:#ffffff22;border-radius:10px;padding:10px 12px;margin:8px 0 4px;font-weight:600;font-size:15px}
+.qbar{height:8px;background:#ffffff40;border-radius:99px;overflow:hidden;margin-top:6px}.qbar i{display:block;height:100%;background:#fff;width:0}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:10px}
+.plan{border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.plan.pop{border-color:var(--acc);background:var(--acc2)}
+.plan h3{margin:0;font-size:20px}.plan .pr{font-size:34px;font-weight:700;line-height:1.1}.plan .pd{color:var(--mute);font-size:14px}
+.plan .btn{margin-top:10px}
+.paybox{background:var(--bg);border-radius:10px;padding:12px;white-space:pre-wrap;margin:8px 0;font-size:15px}
+.paybox:empty{display:none}
 @media(max-width:780px){.homegrid{grid-template-columns:1fr}}
 </style>
 <section id="home" class="hidden"><div class="wrap">
@@ -136,12 +145,18 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
     <div class="card start">
       <h2 id="hHello"></h2>
       <p id="hInfo"></p>
+      <div id="hQuota" class="quota hidden"><span id="hQuotaT"></span><div class="qbar"><i id="hQuotaB"></i></div></div>
       <button class="btn" id="hStart"></button>
     </div>
     <div class="card">
       <h3 data-i="myResults">Իմ արդյունքները</h3>
       <div id="hHist" class="mute"></div>
     </div>
+  </div>
+  <div class="card hidden" id="plansCard" style="margin-top:20px">
+    <h2 data-i="plansH">Փաթեթներ</h2>
+    <p class="mute" id="plansP"></p>
+    <div class="plans" id="plansList"></div>
   </div>
   <div class="twocol">
     <div class="card" id="emailCard">
@@ -296,6 +311,7 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
     <button data-t="aImp" data-i="tabImp">Զանգվածային ներմուծում</button>
     <button data-t="aRes" data-i="tabRes">Արդյունքներ</button>
     <button data-t="aUsers" data-i="tabUsers">Մասնակիցներ</button>
+    <button data-t="aSales" data-i="tabSales">Վճարումներ</button>
     <button data-t="aSet" data-i="tabSet">Կարգավորումներ</button>
   </div>
 
@@ -382,6 +398,21 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
     </div>
   </div>
 
+  <div id="aSales" class="apane hidden">
+    <div class="stat"><div><b id="slTot">0</b><span data-i="salesTotal"></span></div><div><b id="slCnt">0</b><span data-i="salesCount"></span></div><div><b id="slAct">0</b><span data-i="salesActive"></span></div></div>
+    <div class="card" style="margin-bottom:16px"><div class="scroll" id="slList"></div></div>
+    <div class="card" style="max-width:640px">
+      <h3 data-i="paySetH">Վճարման կարգավորումներ</h3>
+      <form id="fPay">
+        <label for="pyFree" data-i="freeLimit"></label><input id="pyFree" type="number" min="0" max="1000" required>
+        <div id="pyPlans"></div>
+        <label for="pyContact" data-i="payContact"></label><textarea id="pyContact" rows="3" data-ip="payContactPh"></textarea>
+        <div class="err" id="pyErr"></div>
+        <button class="btn" data-i="save">Պահպանել</button>
+      </form>
+    </div>
+  </div>
+
   <div id="aSet" class="apane hidden">
     <div class="card" style="max-width:520px">
       <form id="fSet">
@@ -421,6 +452,7 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
 <div id="report"></div>
 <div id="boot" class="mute">…</div>
 <div class="modal hidden" id="modal"><div class="card"><h3 id="mT"></h3><p id="mB" class="mute"></p><div class="tools" style="justify-content:flex-end"><button class="btn ghost" id="mNo" data-i="no">Ոչ</button><button class="btn" id="mYes" data-i="yes">Այո</button></div></div></div>
+<div class="modal hidden" id="payM"><div class="card"><h3 data-i="payH">Վճարում</h3><p id="payPlan" style="font-weight:600"></p><p class="small mute" id="payMsg"></p><div class="paybox" id="payContact"></div><p class="small" id="payUser"></p><div class="tools" style="justify-content:flex-end"><button class="btn" id="payClose" data-i="close">Փակել</button></div></div></div>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -431,7 +463,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const L = {
-hy:{usrSearch:"Որոնել անունով, մուտքանունով կամ էլ. հասցեով…",fAllU:"Բոլորը",fActive:"Ակտիվ",fBlocked:"Կասեցված",status:"Կարգավիճակ",activeS:"Ակտիվ",blockedS:"Կասեցված",block:"Կասեցնել",unblock:"Վերականգնել",delUser:"Ջնջել",showRes:"Արդյունքներ",blockT:"Կասեցնե՞լ մասնակցին",blockB:"{n}-ը չի կարողանա մուտք գործել և թեստ հանձնել, մինչև չվերականգնեք։ Նրա արդյունքները կպահպանվեն։",unblockT:"Վերականգնե՞լ մասնակցին",unblockB:"{n}-ը կրկին կկարողանա մուտք գործել։",delUserT:"Ջնջե՞լ մասնակցին",delUserB:"{n}-ի հաշիվը և նրա բոլոր արդյունքները կջնջվեն ընդմիշտ։ Այս գործողությունը հետ բերել հնարավոր չէ։",blockedOk:"Մասնակիցը կասեցված է",unblockedOk:"Մասնակիցը վերականգնված է",lastTest:"Վերջին թեստ",usersCount:"Ցուցադրված է {a} / {t}",e_blocked:"Ձեր հաշիվը կասեցված է։ Դիմեք ադմինին։",e_no_user:"Մասնակիցը չի գտնվել։",print:"Տպել",pdf:"Ներբեռնել PDF",share:"Ուղարկել",pdfMaking:"PDF-ը պատրաստվում է…",pdfFail:"Չհաջողվեց ստեղծել PDF",reportTitle:"Թեստի արդյունքների հաշվետվություն",rName:"Անուն, ազգանուն",rUser:"Մուտքանուն",rEmail:"Էլ. հասցե",rStart:"Սկիզբ",rEnd:"Ավարտ",rDur:"Տևողություն",rMin:"{m} րոպե",rQs:"Հարցերի քանակ",rWeight:"Մեկ հարցի կշիռը",rScore:"Ընդհանուր միավոր",rPass:"Անցողիկ շեմ",rResult:"Արդյունք",rPassed:"Հանձնված է",rFailed:"Չի հանձնված",colNo:"№",colQ:"Հարց",colChosen:"Մասնակցի պատասխանը",colCorrect:"Ճիշտ պատասխանը",colPts:"Միավոր",noAnswer:"Պատասխան չկա",generated:"Ձևավորվել է՝ {d}",trH:"Թարգմանություններ",trHint:"Լրացրեք, որ մասնակիցը հարցը տեսնի ռուսերեն կամ անգլերեն։ Տարբերակները համապատասխանում են հայերենին նույն հերթականությամբ, ճիշտ պատասխանը նույնն է։ Չլրացված դեպքում կցուցադրվի հայերենը։",trText:"Հարցի տեքստ",trOpts:"Տարբերակներ",trExpl:"Բացատրություն",trMismatch:"{n} հարցի թարգմանության տարբերակների քանակը չի համընկնում հիմնականին. այդ տարբերակները չեն պահպանվի։",title:"Գնումների մասնագետի քննական թեստ",subtitle:"Նախապատրաստական համակարգ",navHome:"Գլխավոր",navAdmin:"Ադմին",navOut:"Ելք",
+hy:{freeLeft:"Անվճար թեստեր՝ օգտագործված է {u} / {l}",subActive:"Փաթեթն ակտիվ է մինչև {d}․ թեստերն անսահմանափակ են։",needPay:"Անվճար թեստերը սպառվել են։ Շարունակելու համար ընտրեք փաթեթ։",choosePlan:"Ընտրել փաթեթ",plansH:"Փաթեթներ",plansP:"Առաջին {l} թեստն անվճար է։ Դրանից հետո ընտրեք փաթեթ՝ անսահմանափակ թեստեր հանձնելու համար։",planDays:"{d} օր",planUnl:"Անսահմանափակ թեստեր {d} օրվա ընթացքում",buy:"Գնել",extend:"Երկարաձգել",payH:"Վճարում",payPlan:"Փաթեթ՝ {p}, գինը՝ {a}",payManual:"Առցանց վճարումը շուտով հասանելի կլինի։ Մինչ այդ փաթեթը կարող եք ակտիվացնել ադմինի միջոցով՝",payNoContact:"Կապվեք ադմինի հետ փաթեթն ակտիվացնելու համար։",payUser:"Վճարման նշումում գրեք ձեր մուտքանունը՝ {u}",close:"Փակել",tabSales:"Վճարումներ",pkg:"Փաթեթ",freeUsed:"Անվճար՝ {u}/{l}",until:"մինչև {d}",grant:"+{d} օր",revoke:"Չեղարկել փաթեթը",resetFree:"Զրոյացնել անվճարը",grantT:"Ակտիվացնե՞լ փաթեթը",grantB:"{n}-ին կտրվի {d} օր անսահմանափակ թեստ ({a})։",granted:"Փաթեթն ակտիվացված է",revokeT:"Չեղարկե՞լ փաթեթը",revokeB:"{n}-ի ակտիվ փաթեթը կդադարեցվի հիմա։",revoked:"Փաթեթը չեղարկված է",resetT:"Զրոյացնե՞լ անվճար թեստերը",resetB:"{n}-ը կրկին կունենա անվճար թեստեր։",resetOk:"Զրոյացված է",salesTotal:"Ընդհանուր եկամուտ",salesCount:"Վաճառված փաթեթներ",salesActive:"Ակտիվ փաթեթներ",amount:"Գումար",period:"Ժամկետ",source:"Աղբյուր",srcAdmin:"Ադմին",srcOnline:"Առցանց",noSales:"Դեռ վաճառքներ չկան։",paySetH:"Վճարման կարգավորումներ",freeLimit:"Անվճար թեստերի քանակը",planN:"Փաթեթ {n}",days:"Օր",price:"Գին (դրամ)",payContact:"Վճարման հրահանգ մասնակիցների համար",payContactPh:"Օրինակ՝ փոխանցեք գումարը Idram-ով կամ բանկային քարտով և գրեք ինձ…",e_need_payment:"Անվճար թեստերը սպառվել են։ Ընտրեք փաթեթ։",usrSearch:"Որոնել անունով, մուտքանունով կամ էլ. հասցեով…",fAllU:"Բոլորը",fActive:"Ակտիվ",fBlocked:"Կասեցված",status:"Կարգավիճակ",activeS:"Ակտիվ",blockedS:"Կասեցված",block:"Կասեցնել",unblock:"Վերականգնել",delUser:"Ջնջել",showRes:"Արդյունքներ",blockT:"Կասեցնե՞լ մասնակցին",blockB:"{n}-ը չի կարողանա մուտք գործել և թեստ հանձնել, մինչև չվերականգնեք։ Նրա արդյունքները կպահպանվեն։",unblockT:"Վերականգնե՞լ մասնակցին",unblockB:"{n}-ը կրկին կկարողանա մուտք գործել։",delUserT:"Ջնջե՞լ մասնակցին",delUserB:"{n}-ի հաշիվը և նրա բոլոր արդյունքները կջնջվեն ընդմիշտ։ Այս գործողությունը հետ բերել հնարավոր չէ։",blockedOk:"Մասնակիցը կասեցված է",unblockedOk:"Մասնակիցը վերականգնված է",lastTest:"Վերջին թեստ",usersCount:"Ցուցադրված է {a} / {t}",e_blocked:"Ձեր հաշիվը կասեցված է։ Դիմեք ադմինին։",e_no_user:"Մասնակիցը չի գտնվել։",print:"Տպել",pdf:"Ներբեռնել PDF",share:"Ուղարկել",pdfMaking:"PDF-ը պատրաստվում է…",pdfFail:"Չհաջողվեց ստեղծել PDF",reportTitle:"Թեստի արդյունքների հաշվետվություն",rName:"Անուն, ազգանուն",rUser:"Մուտքանուն",rEmail:"Էլ. հասցե",rStart:"Սկիզբ",rEnd:"Ավարտ",rDur:"Տևողություն",rMin:"{m} րոպե",rQs:"Հարցերի քանակ",rWeight:"Մեկ հարցի կշիռը",rScore:"Ընդհանուր միավոր",rPass:"Անցողիկ շեմ",rResult:"Արդյունք",rPassed:"Հանձնված է",rFailed:"Չի հանձնված",colNo:"№",colQ:"Հարց",colChosen:"Մասնակցի պատասխանը",colCorrect:"Ճիշտ պատասխանը",colPts:"Միավոր",noAnswer:"Պատասխան չկա",generated:"Ձևավորվել է՝ {d}",trH:"Թարգմանություններ",trHint:"Լրացրեք, որ մասնակիցը հարցը տեսնի ռուսերեն կամ անգլերեն։ Տարբերակները համապատասխանում են հայերենին նույն հերթականությամբ, ճիշտ պատասխանը նույնն է։ Չլրացված դեպքում կցուցադրվի հայերենը։",trText:"Հարցի տեքստ",trOpts:"Տարբերակներ",trExpl:"Բացատրություն",trMismatch:"{n} հարցի թարգմանության տարբերակների քանակը չի համընկնում հիմնականին. այդ տարբերակները չեն պահպանվի։",title:"Գնումների մասնագետի քննական թեստ",subtitle:"Նախապատրաստական համակարգ",navHome:"Գլխավոր",navAdmin:"Ադմին",navOut:"Ելք",
 heroH:"Ստուգեք ձեր պատրաստվածությունը գնումների մասնագետի քննությանը",heroP:"Գրանցվեք, մուտք գործեք և լրացրեք թեստը։ Ամեն մասնակցի համար հարցերն ընտրվում են պատահականությամբ ամբողջ հարցաշարից, իսկ վերջում տեսնում եք ճիշտ պատասխանների քանակը, տոկոսը և սխալների բացատրությունները։",factQ:"հարց ամեն թեստում",factR:"արդյունք վերջում",
 login:"Մուտք",register:"Գրանցում",username:"Մուտքանուն",password:"Գաղտնաբառ",doLogin:"Մուտք գործել",fullName:"Անուն, ազգանուն",email:"Էլ. հասցե",unameHint:"(լատինատառ, թվեր, _ . -, 3–30 նիշ)",pwHint:"(առնվազն 6 նիշ)",password2:"Կրկնեք գաղտնաբառը",newsOk:"Համաձայն եմ էլ. փոստով ստանալ նորություններ",doRegister:"Գրանցվել",pwMismatch:"Գաղտնաբառերը չեն համընկնում։",
 emailNeedH:"Լրացրեք ձեր էլ. հասցեն",emailNeedP:"Էլ. հասցեն պետք է, որպեսզի բաց չթողնեք քննության և հարցաշարի նորությունները։",myContact:"Իմ էլ. հասցեն",save:"Պահպանել",saved:"Պահպանված է",changePw:"Փոխել գաղտնաբառը",pwCurrent:"Ընթացիկ գաղտնաբառ",pwNew:"Նոր գաղտնաբառ",pwChanged:"Գաղտնաբառը փոխվեց",
@@ -447,7 +479,7 @@ searchUser:"Որոնել մասնակցին…",copyTable:"Պատճենել աղ
 copyEmails:"Պատճենել բաժանորդների էլ. հասցեները",registered:"Գրանցվել է",tests:"Թեստեր",best:"Լավագույն",news:"Նորություններ",role:"Դեր",admin:"Ադմին",member:"Մասնակից",yes:"Այո",no:"Ոչ",noEmails:"Բաժանորդներ դեռ չկան",
 setN:"Հարցերի քանակը մեկ թեստում",setM:"Ժամանակի սահմանափակում (րոպե, 0՝ առանց սահմանափակման)",setP:"Անցողիկ շեմ (%)",setSaved:"Կարգավորումները պահպանվեցին",
 e_bad_login:"Սխալ մուտքանուն կամ գաղտնաբառ։",e_username_taken:"Այս մուտքանունն արդեն զբաղված է։",e_bad_username:"Մուտքանունը պետք է լինի 3–30 նիշ՝ լատինատառ, թվեր, _ . -",e_short_password:"Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։",e_bad_name:"Նշեք անունը և ազգանունը։",e_bad_email:"Նշեք ճիշտ էլ. հասցե։",e_no_session:"Աշխատաշրջանն ավարտվել է, մուտք գործեք կրկին։",e_not_admin:"Միայն ադմինի համար։",e_empty_bank:"Հարցաշարը դեռ դատարկ է։",e_bad_options:"Պետք է լինի առնվազն 2 տարբերակ։",e_bad_correct:"Նշեք ճիշտ տարբերակը։",e_bad_question:"Լրացրեք հարցի տեքստը։",e_bad_settings:"Ստուգեք արժեքները։",e_other:"Սխալ՝ {n}",letters:"ԱԲԳԴԵԶԷԸ",loc:"hy-AM"},
-ru:{usrSearch:"Поиск по имени, логину или почте…",fAllU:"Все",fActive:"Активные",fBlocked:"Заблокированные",status:"Статус",activeS:"Активен",blockedS:"Заблокирован",block:"Заблокировать",unblock:"Разблокировать",delUser:"Удалить",showRes:"Результаты",blockT:"Заблокировать участника?",blockB:"{n} не сможет войти и проходить тест, пока вы не разблокируете. Результаты сохранятся.",unblockT:"Разблокировать участника?",unblockB:"{n} снова сможет войти.",delUserT:"Удалить участника?",delUserB:"Аккаунт {n} и все его результаты будут удалены навсегда. Отменить нельзя.",blockedOk:"Участник заблокирован",unblockedOk:"Участник разблокирован",lastTest:"Последний тест",usersCount:"Показано {a} / {t}",e_blocked:"Ваш аккаунт заблокирован. Обратитесь к администратору.",e_no_user:"Участник не найден.",print:"Печать",pdf:"Скачать PDF",share:"Отправить",pdfMaking:"Готовим PDF…",pdfFail:"Не удалось создать PDF",reportTitle:"Отчёт о результатах теста",rName:"Имя и фамилия",rUser:"Логин",rEmail:"Эл. почта",rStart:"Начало",rEnd:"Окончание",rDur:"Длительность",rMin:"{m} мин.",rQs:"Количество вопросов",rWeight:"Вес одного вопроса",rScore:"Итоговый балл",rPass:"Проходной балл",rResult:"Итог",rPassed:"Сдан",rFailed:"Не сдан",colNo:"№",colQ:"Вопрос",colChosen:"Ответ участника",colCorrect:"Правильный ответ",colPts:"Балл",noAnswer:"Нет ответа",generated:"Сформирован: {d}",trH:"Переводы",trHint:"Заполните, чтобы участник видел вопрос на русском или английском. Варианты соответствуют армянским в том же порядке, правильный ответ тот же. Если не заполнено, показывается армянский текст.",trText:"Текст вопроса",trOpts:"Варианты",trExpl:"Объяснение",trMismatch:"У {n} вопр. число вариантов в переводе не совпадает с основным — эти варианты не сохранятся.",title:"Тест для специалистов по закупкам",subtitle:"Система подготовки к экзамену",navHome:"Главная",navAdmin:"Админ",navOut:"Выход",
+ru:{freeLeft:"Бесплатные тесты: использовано {u} / {l}",subActive:"Пакет активен до {d}: тесты без ограничений.",needPay:"Бесплатные тесты закончились. Выберите пакет, чтобы продолжить.",choosePlan:"Выбрать пакет",plansH:"Пакеты",plansP:"Первые {l} тестов бесплатно. Затем выберите пакет для неограниченного прохождения тестов.",planDays:"{d} дней",planUnl:"Неограниченные тесты в течение {d} дней",buy:"Купить",extend:"Продлить",payH:"Оплата",payPlan:"Пакет: {p}, цена: {a}",payManual:"Онлайн-оплата скоро будет доступна. Пока пакет можно активировать через администратора:",payNoContact:"Свяжитесь с администратором для активации пакета.",payUser:"В назначении платежа укажите ваш логин: {u}",close:"Закрыть",tabSales:"Платежи",pkg:"Пакет",freeUsed:"Бесплатно: {u}/{l}",until:"до {d}",grant:"+{d} дн.",revoke:"Отменить пакет",resetFree:"Сбросить бесплатные",grantT:"Активировать пакет?",grantB:"{n} получит {d} дней неограниченных тестов ({a}).",granted:"Пакет активирован",revokeT:"Отменить пакет?",revokeB:"Активный пакет {n} будет остановлен сейчас.",revoked:"Пакет отменён",resetT:"Сбросить бесплатные тесты?",resetB:"У {n} снова появятся бесплатные тесты.",resetOk:"Сброшено",salesTotal:"Общий доход",salesCount:"Продано пакетов",salesActive:"Активные пакеты",amount:"Сумма",period:"Период",source:"Источник",srcAdmin:"Админ",srcOnline:"Онлайн",noSales:"Продаж пока нет.",paySetH:"Настройки оплаты",freeLimit:"Количество бесплатных тестов",planN:"Пакет {n}",days:"Дней",price:"Цена (драм)",payContact:"Инструкция по оплате для участников",payContactPh:"Например: переведите сумму через Idram или на карту и напишите мне…",e_need_payment:"Бесплатные тесты закончились. Выберите пакет.",usrSearch:"Поиск по имени, логину или почте…",fAllU:"Все",fActive:"Активные",fBlocked:"Заблокированные",status:"Статус",activeS:"Активен",blockedS:"Заблокирован",block:"Заблокировать",unblock:"Разблокировать",delUser:"Удалить",showRes:"Результаты",blockT:"Заблокировать участника?",blockB:"{n} не сможет войти и проходить тест, пока вы не разблокируете. Результаты сохранятся.",unblockT:"Разблокировать участника?",unblockB:"{n} снова сможет войти.",delUserT:"Удалить участника?",delUserB:"Аккаунт {n} и все его результаты будут удалены навсегда. Отменить нельзя.",blockedOk:"Участник заблокирован",unblockedOk:"Участник разблокирован",lastTest:"Последний тест",usersCount:"Показано {a} / {t}",e_blocked:"Ваш аккаунт заблокирован. Обратитесь к администратору.",e_no_user:"Участник не найден.",print:"Печать",pdf:"Скачать PDF",share:"Отправить",pdfMaking:"Готовим PDF…",pdfFail:"Не удалось создать PDF",reportTitle:"Отчёт о результатах теста",rName:"Имя и фамилия",rUser:"Логин",rEmail:"Эл. почта",rStart:"Начало",rEnd:"Окончание",rDur:"Длительность",rMin:"{m} мин.",rQs:"Количество вопросов",rWeight:"Вес одного вопроса",rScore:"Итоговый балл",rPass:"Проходной балл",rResult:"Итог",rPassed:"Сдан",rFailed:"Не сдан",colNo:"№",colQ:"Вопрос",colChosen:"Ответ участника",colCorrect:"Правильный ответ",colPts:"Балл",noAnswer:"Нет ответа",generated:"Сформирован: {d}",trH:"Переводы",trHint:"Заполните, чтобы участник видел вопрос на русском или английском. Варианты соответствуют армянским в том же порядке, правильный ответ тот же. Если не заполнено, показывается армянский текст.",trText:"Текст вопроса",trOpts:"Варианты",trExpl:"Объяснение",trMismatch:"У {n} вопр. число вариантов в переводе не совпадает с основным — эти варианты не сохранятся.",title:"Тест для специалистов по закупкам",subtitle:"Система подготовки к экзамену",navHome:"Главная",navAdmin:"Админ",navOut:"Выход",
 heroH:"Проверьте свою готовность к экзамену специалиста по закупкам",heroP:"Зарегистрируйтесь, войдите и пройдите тест. Каждому участнику вопросы выбираются случайно из всего банка, а в конце вы видите число правильных ответов, процент и объяснения ошибок.",factQ:"вопросов в тесте",factR:"результат в конце",
 login:"Вход",register:"Регистрация",username:"Логин",password:"Пароль",doLogin:"Войти",fullName:"Имя и фамилия",email:"Эл. почта",unameHint:"(латиница, цифры, _ . -, 3–30 символов)",pwHint:"(не менее 6 символов)",password2:"Повторите пароль",newsOk:"Согласен получать новости по эл. почте",doRegister:"Зарегистрироваться",pwMismatch:"Пароли не совпадают.",
 emailNeedH:"Укажите вашу эл. почту",emailNeedP:"Эл. почта нужна, чтобы вы не пропустили новости об экзамене и банке вопросов.",myContact:"Моя эл. почта",save:"Сохранить",saved:"Сохранено",changePw:"Сменить пароль",pwCurrent:"Текущий пароль",pwNew:"Новый пароль",pwChanged:"Пароль изменён",
@@ -463,7 +495,7 @@ searchUser:"Поиск участника…",copyTable:"Копировать т
 copyEmails:"Копировать адреса подписчиков",registered:"Регистрация",tests:"Тесты",best:"Лучший",news:"Новости",role:"Роль",admin:"Админ",member:"Участник",yes:"Да",no:"Нет",noEmails:"Подписчиков пока нет",
 setN:"Количество вопросов в тесте",setM:"Ограничение времени (мин., 0 — без ограничения)",setP:"Проходной балл (%)",setSaved:"Настройки сохранены",
 e_bad_login:"Неверный логин или пароль.",e_username_taken:"Этот логин уже занят.",e_bad_username:"Логин: 3–30 символов — латиница, цифры, _ . -",e_short_password:"Пароль должен быть не менее 6 символов.",e_bad_name:"Укажите имя и фамилию.",e_bad_email:"Укажите корректный адрес эл. почты.",e_no_session:"Сессия истекла, войдите снова.",e_not_admin:"Только для администратора.",e_empty_bank:"Банк вопросов пока пуст.",e_bad_options:"Нужно не менее 2 вариантов.",e_bad_correct:"Отметьте правильный вариант.",e_bad_question:"Заполните текст вопроса.",e_bad_settings:"Проверьте значения.",e_other:"Ошибка: {n}",letters:"АБВГДЕЖЗ",loc:"ru-RU"},
-en:{usrSearch:"Search by name, username or email…",fAllU:"All",fActive:"Active",fBlocked:"Suspended",status:"Status",activeS:"Active",blockedS:"Suspended",block:"Suspend",unblock:"Restore",delUser:"Delete",showRes:"Results",blockT:"Suspend participant?",blockB:"{n} won’t be able to log in or take the test until you restore them. Their results are kept.",unblockT:"Restore participant?",unblockB:"{n} will be able to log in again.",delUserT:"Delete participant?",delUserB:"{n}’s account and all their results will be deleted permanently. This can’t be undone.",blockedOk:"Participant suspended",unblockedOk:"Participant restored",lastTest:"Last test",usersCount:"Showing {a} / {t}",e_blocked:"Your account is suspended. Please contact the admin.",e_no_user:"Participant not found.",print:"Print",pdf:"Download PDF",share:"Share",pdfMaking:"Preparing PDF…",pdfFail:"Could not create the PDF",reportTitle:"Test result report",rName:"Full name",rUser:"Username",rEmail:"Email",rStart:"Started",rEnd:"Finished",rDur:"Duration",rMin:"{m} min",rQs:"Number of questions",rWeight:"Weight per question",rScore:"Total score",rPass:"Pass mark",rResult:"Outcome",rPassed:"Passed",rFailed:"Not passed",colNo:"#",colQ:"Question",colChosen:"Participant answer",colCorrect:"Correct answer",colPts:"Points",noAnswer:"No answer",generated:"Generated: {d}",trH:"Translations",trHint:"Fill these in so participants see the question in Russian or English. Options match the Armenian ones in the same order; the correct answer is the same. If empty, the Armenian text is shown.",trText:"Question text",trOpts:"Options",trExpl:"Explanation",trMismatch:"{n} question(s) have a different number of translated options than the original; those options won’t be saved.",title:"Procurement Specialist Exam Test",subtitle:"Exam preparation system",navHome:"Home",navAdmin:"Admin",navOut:"Log out",
+en:{freeLeft:"Free tests: {u} / {l} used",subActive:"Package active until {d}: unlimited tests.",needPay:"You have used all free tests. Choose a package to continue.",choosePlan:"Choose a package",plansH:"Packages",plansP:"The first {l} tests are free. After that, choose a package for unlimited tests.",planDays:"{d} days",planUnl:"Unlimited tests for {d} days",buy:"Buy",extend:"Extend",payH:"Payment",payPlan:"Package: {p}, price: {a}",payManual:"Online payment is coming soon. Until then, the admin can activate your package:",payNoContact:"Contact the admin to activate a package.",payUser:"Put your username in the payment note: {u}",close:"Close",tabSales:"Payments",pkg:"Package",freeUsed:"Free: {u}/{l}",until:"until {d}",grant:"+{d} days",revoke:"Cancel package",resetFree:"Reset free tests",grantT:"Activate package?",grantB:"{n} will get {d} days of unlimited tests ({a}).",granted:"Package activated",revokeT:"Cancel package?",revokeB:"{n}’s active package will stop now.",revoked:"Package cancelled",resetT:"Reset free tests?",resetB:"{n} will have free tests again.",resetOk:"Reset done",salesTotal:"Total revenue",salesCount:"Packages sold",salesActive:"Active packages",amount:"Amount",period:"Period",source:"Source",srcAdmin:"Admin",srcOnline:"Online",noSales:"No sales yet.",paySetH:"Payment settings",freeLimit:"Number of free tests",planN:"Package {n}",days:"Days",price:"Price (AMD)",payContact:"Payment instructions for participants",payContactPh:"E.g.: transfer the amount via Idram or card and message me…",e_need_payment:"Free tests used up. Please choose a package.",usrSearch:"Search by name, username or email…",fAllU:"All",fActive:"Active",fBlocked:"Suspended",status:"Status",activeS:"Active",blockedS:"Suspended",block:"Suspend",unblock:"Restore",delUser:"Delete",showRes:"Results",blockT:"Suspend participant?",blockB:"{n} won’t be able to log in or take the test until you restore them. Their results are kept.",unblockT:"Restore participant?",unblockB:"{n} will be able to log in again.",delUserT:"Delete participant?",delUserB:"{n}’s account and all their results will be deleted permanently. This can’t be undone.",blockedOk:"Participant suspended",unblockedOk:"Participant restored",lastTest:"Last test",usersCount:"Showing {a} / {t}",e_blocked:"Your account is suspended. Please contact the admin.",e_no_user:"Participant not found.",print:"Print",pdf:"Download PDF",share:"Share",pdfMaking:"Preparing PDF…",pdfFail:"Could not create the PDF",reportTitle:"Test result report",rName:"Full name",rUser:"Username",rEmail:"Email",rStart:"Started",rEnd:"Finished",rDur:"Duration",rMin:"{m} min",rQs:"Number of questions",rWeight:"Weight per question",rScore:"Total score",rPass:"Pass mark",rResult:"Outcome",rPassed:"Passed",rFailed:"Not passed",colNo:"#",colQ:"Question",colChosen:"Participant answer",colCorrect:"Correct answer",colPts:"Points",noAnswer:"No answer",generated:"Generated: {d}",trH:"Translations",trHint:"Fill these in so participants see the question in Russian or English. Options match the Armenian ones in the same order; the correct answer is the same. If empty, the Armenian text is shown.",trText:"Question text",trOpts:"Options",trExpl:"Explanation",trMismatch:"{n} question(s) have a different number of translated options than the original; those options won’t be saved.",title:"Procurement Specialist Exam Test",subtitle:"Exam preparation system",navHome:"Home",navAdmin:"Admin",navOut:"Log out",
 heroH:"Check how ready you are for the procurement specialist exam",heroP:"Register, log in and take the test. Each participant gets questions picked at random from the whole bank, and at the end you see how many you got right, your percentage and explanations for your mistakes.",factQ:"questions per test",factR:"score at the end",
 login:"Log in",register:"Register",username:"Username",password:"Password",doLogin:"Log in",fullName:"Full name",email:"Email",unameHint:"(Latin letters, digits, _ . -, 3–30 chars)",pwHint:"(at least 6 characters)",password2:"Repeat password",newsOk:"I agree to receive news by email",doRegister:"Register",pwMismatch:"Passwords do not match.",
 emailNeedH:"Add your email address",emailNeedP:"We need your email so you don't miss news about the exam and the question bank.",myContact:"My email",save:"Save",saved:"Saved",changePw:"Change password",pwCurrent:"Current password",pwNew:"New password",pwChanged:"Password changed",
@@ -509,6 +541,8 @@ function ask(title, body) {
     $("mYes").onclick = () => done(true); $("mNo").onclick = () => done(false); $("mYes").focus();
   });
 }
+const fmtAmd = a => Number(a).toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " ֏";
+const fmtDay = d => d ? new Date(d).toLocaleDateString(t("loc"), {year:"numeric",month:"2-digit",day:"2-digit"}) : "";
 const fmtDate = d => d ? new Date(d).toLocaleString(t("loc"), {year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
 
 /* ---------- language ---------- */
@@ -529,7 +563,7 @@ function rerender() {
   if (VIEW === "home" && ME) renderHome();
   if (VIEW === "exam" && EX) renderQ();
   if (VIEW === "result" && RES) renderResult(RES, true);
-  if (VIEW === "admin") { renderQs(); renderRes(); renderUsers(); }
+  if (VIEW === "admin") { renderQs(); renderRes(); renderUsers(); renderSales(); fillPaySet(); }
 }
 
 function show(v) {
@@ -570,14 +604,34 @@ function renderHome() {
   $("hHello").textContent = t("welcome", {n:ME.full_name});
   const n = Math.min(ME.per_exam, ME.bank);
   $("hInfo").textContent = ME.bank === 0 ? t("bankEmpty") : t("info", {n, b:ME.bank}) + (ME.minutes > 0 ? t("infoTime", {m:ME.minutes}) : t("infoNoTime")) + t("infoPass", {p:ME.pass_percent});
-  $("hStart").textContent = ME.open_attempt ? t("resume") : t("start");
-  $("hStart").disabled = ME.bank === 0;
+  const lim = Number(ME.free_limit), used = Number(ME.used), sub = ME.sub_until, locked = !ME.is_admin && !sub && used >= lim && !ME.open_attempt;
+  $("hQuota").classList.toggle("hidden", !!ME.is_admin);
+  $("hQuotaT").textContent = sub ? t("subActive", {d:fmtDay(sub)}) : locked ? t("needPay") : t("freeLeft", {u:Math.min(used, lim), l:lim});
+  $("hQuotaB").style.width = sub ? "100%" : Math.min(100, lim ? 100 * used / lim : 100) + "%";
+  $("hStart").textContent = ME.open_attempt ? t("resume") : locked ? t("choosePlan") : t("start");
+  $("hStart").disabled = ME.bank === 0 && !locked;
+  $("hStart").dataset.locked = locked ? "1" : "";
+  $("plansCard").classList.toggle("hidden", !!ME.is_admin);
+  $("plansP").textContent = t("plansP", {l:lim});
+  const plans = Array.isArray(ME.plans) ? ME.plans : [];
+  $("plansList").innerHTML = plans.map((p, i) => `<div class="plan${i === plans.length - 1 ? " pop" : ""}"><h3>${esc(t("planDays", {d:p.days}))}</h3><div class="pr">${esc(fmtAmd(p.price))}</div><div class="pd">${esc(t("planUnl", {d:p.days}))}</div><button class="btn${i === plans.length - 1 ? "" : " ghost"}" data-plan="${i}">${esc(t(sub ? "extend" : "buy"))}</button></div>`).join("");
   $("emailNeed").classList.toggle("hidden", !!ME.email);
   $("emailCard").classList.toggle("need", !ME.email);
   $("hHist").innerHTML = HIST.length ? `<div class="scroll"><table><thead><tr><th>${esc(t("date"))}</th><th>${esc(t("correct"))}</th><th>%</th><th></th></tr></thead><tbody>${HIST.map(a => `<tr><td>${esc(fmtDate(a.finished_at))}</td><td>${a.correct}/${a.total}</td><td><span class="pill ${Number(a.percent) >= ME.pass_percent ? "pass" : "fail"}">${esc(a.percent)}%</span></td><td><button class="btn ghost sm" data-r="${esc(a.id)}">${esc(t("view"))}</button></td></tr>`).join("")}</tbody></table></div>` : esc(t("noResults"));
 }
 $("hHist").onclick = e => { const b = e.target.closest("[data-r]"); if (b) openResult(b.dataset.r); };
-$("hStart").onclick = () => startExam();
+$("hStart").onclick = () => { if ($("hStart").dataset.locked) $("plansCard").scrollIntoView({behavior:"smooth"}); else startExam(); };
+$("plansList").onclick = e => {
+  const b = e.target.closest("[data-plan]"); if (!b) return;
+  const p = ME.plans[Number(b.dataset.plan)];
+  $("payPlan").textContent = t("payPlan", {p:t("planDays", {d:p.days}), a:fmtAmd(p.price)});
+  const c = (ME.pay_contact || "").trim();
+  $("payMsg").textContent = c ? t("payManual") : t("payNoContact");
+  $("payContact").textContent = c;
+  $("payUser").textContent = t("payUser", {u:ME.username});
+  $("payM").classList.remove("hidden"); $("payClose").focus();
+};
+$("payClose").onclick = () => $("payM").classList.add("hidden");
 $("fEmail").onsubmit = async e => {
   e.preventDefault(); $("emErr").textContent = "";
   try { await rpc("set_email", {p_token:T(), p_email:$("me1").value, p_news:$("meNews").checked}); ME.email = $("me1").value.trim().toLowerCase(); ME.news_ok = $("meNews").checked; renderHome(); toast(t("saved")); }
@@ -603,7 +657,7 @@ async function startExam() {
     const first = EX.questions.findIndex(q => ans[q.id] === undefined); cur = first < 0 ? 0 : first;
     $("eWarn").classList.add("hidden");
     show("exam"); renderQ(); startTimer();
-  } catch(x) { toast(x.message); }
+  } catch(x) { toast(x.message); if (x.message === t("e_need_payment")) { await goHome(); $("plansCard").scrollIntoView({behavior:"smooth"}); } }
   $("hStart").disabled = false;
 }
 function startTimer() {
@@ -758,8 +812,9 @@ async function goAdmin(x) {
     show("admin"); tab(x || "aQ");
     $("stN").value = ME.per_exam; $("stM").value = ME.minutes; $("stP").value = ME.pass_percent;
     if (!$("qOpts").children.length) resetQForm();
-    [QS, RS, US] = await Promise.all([rpc("admin_questions", {p_token:T()}), rpc("admin_results", {p_token:T()}), rpc("admin_users", {p_token:T()})]);
-    renderQs(); renderRes(); renderUsers(); renderStats();
+    fillPaySet();
+    [QS, RS, US, SL] = await Promise.all([rpc("admin_questions", {p_token:T()}), rpc("admin_results", {p_token:T()}), rpc("admin_users", {p_token:T()}), rpc("admin_sales", {p_token:T()})]);
+    renderQs(); renderRes(); renderUsers(); renderStats(); renderSales();
   } catch(x) { toast(x.message); }
 }
 function renderStats() {
@@ -956,15 +1011,50 @@ function renderUsers() {
   const q = $("usrSearch").value.trim().toLowerCase(), f = $("usrFilt").value;
   const list = US.filter(u => (!q || (u.full_name + " " + u.username + " " + (u.email || "")).toLowerCase().includes(q)) && (f === "all" || (f === "blocked") === !!u.blocked));
   $("usrCount").textContent = t("usersCount", {a:list.length, t:US.length});
-  $("usrList").innerHTML = list.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("email"))}</th><th>${esc(t("registered"))}</th><th>${esc(t("tests"))}</th><th>${esc(t("best"))}</th><th>${esc(t("status"))}</th><th></th></tr></thead><tbody>${list.map(u => `<tr style="${u.blocked ? "background:var(--red2)" : ""}"><td><b>${esc(u.full_name)}</b><br><span class="small mute">${esc(u.username)}</span></td><td>${esc(u.email || "–")}<br><span class="small mute">${esc(t("news"))}: ${esc(t(u.news_ok ? "yes" : "no"))}</span></td><td>${esc(fmtDate(u.created_at))}</td><td>${u.attempts}${u.last ? `<br><span class="small mute">${esc(fmtDate(u.last))}</span>` : ""}</td><td>${u.best === null ? "–" : esc(u.best) + "%"}</td><td>${u.is_admin ? `<span class="pill pass">${esc(t("admin"))}</span>` : u.blocked ? `<span class="pill fail">${esc(t("blockedS"))}</span>` : `<span class="pill pass">${esc(t("activeS"))}</span>`}</td><td><div class="tools" style="margin:0">${u.attempts ? `<button class="btn ghost sm" data-ures="${esc(u.username)}">${esc(t("showRes"))}</button>` : ""}${u.is_admin ? "" : `<button class="btn ghost sm" data-ublk="${esc(u.username)}" data-v="${u.blocked ? 0 : 1}">${esc(t(u.blocked ? "unblock" : "block"))}</button><button class="btn danger sm" data-udel="${esc(u.username)}">${esc(t("delUser"))}</button>`}</div></td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("nothing"))}</p>`;
+  $("usrList").innerHTML = list.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("email"))}</th><th>${esc(t("registered"))}</th><th>${esc(t("tests"))}</th><th>${esc(t("best"))}</th><th>${esc(t("pkg"))}</th><th>${esc(t("status"))}</th><th></th></tr></thead><tbody>${list.map(u => `<tr style="${u.blocked ? "background:var(--red2)" : ""}"><td><b>${esc(u.full_name)}</b><br><span class="small mute">${esc(u.username)}</span></td><td>${esc(u.email || "–")}<br><span class="small mute">${esc(t("news"))}: ${esc(t(u.news_ok ? "yes" : "no"))}</span></td><td>${esc(fmtDate(u.created_at))}</td><td>${u.attempts}${u.last ? `<br><span class="small mute">${esc(fmtDate(u.last))}</span>` : ""}</td><td>${u.best === null ? "–" : esc(u.best) + "%"}</td><td>${u.is_admin ? "–" : u.sub_until ? `<span class="pill pass">${esc(t("until", {d:fmtDay(u.sub_until)}))}</span>` : esc(t("freeUsed", {u:u.used, l:ME.free_limit}))}</td><td>${u.is_admin ? `<span class="pill pass">${esc(t("admin"))}</span>` : u.blocked ? `<span class="pill fail">${esc(t("blockedS"))}</span>` : `<span class="pill pass">${esc(t("activeS"))}</span>`}</td><td><div class="tools" style="margin:0">${u.attempts ? `<button class="btn ghost sm" data-ures="${esc(u.username)}">${esc(t("showRes"))}</button>` : ""}${u.is_admin ? "" : (ME.plans || []).map((p, i) => `<button class="btn sm" data-ugr="${esc(u.username)}" data-p="${i}">${esc(t("grant", {d:p.days}))}</button>`).join("") + (u.sub_until ? `<button class="btn ghost sm" data-urev="${esc(u.username)}">${esc(t("revoke"))}</button>` : "") + (!u.sub_until && u.used > 0 ? `<button class="btn ghost sm" data-ufree="${esc(u.username)}">${esc(t("resetFree"))}</button>` : "")}${u.is_admin ? "" : `<button class="btn ghost sm" data-ublk="${esc(u.username)}" data-v="${u.blocked ? 0 : 1}">${esc(t(u.blocked ? "unblock" : "block"))}</button><button class="btn danger sm" data-udel="${esc(u.username)}">${esc(t("delUser"))}</button>`}</div></td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("nothing"))}</p>`;
 }
+let SL = [];
+function renderSales() {
+  if (!ME) return;
+  const now = Date.now();
+  $("slTot").textContent = fmtAmd(SL.reduce((s, x) => s + Number(x.amount), 0));
+  $("slCnt").textContent = SL.length;
+  $("slAct").textContent = SL.filter(x => new Date(x.ends_at) > now && new Date(x.starts_at) <= now).length;
+  $("slList").innerHTML = SL.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("pkg"))}</th><th>${esc(t("amount"))}</th><th>${esc(t("period"))}</th><th>${esc(t("source"))}</th><th>${esc(t("date"))}</th></tr></thead><tbody>${SL.map(x => `<tr><td><b>${esc(x.full_name)}</b><br><span class="small mute">${esc(x.username)}</span></td><td>${esc(t("planDays", {d:x.days}))}</td><td>${esc(fmtAmd(x.amount))}</td><td>${esc(fmtDay(x.starts_at))} – ${esc(fmtDay(x.ends_at))}</td><td>${esc(t(x.source === "admin" ? "srcAdmin" : "srcOnline"))}</td><td>${esc(fmtDate(x.created_at))}</td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("noSales"))}</p>`;
+}
+function fillPaySet() {
+  $("pyFree").value = ME.free_limit;
+  const plans = Array.isArray(ME.plans) ? ME.plans : [];
+  $("pyPlans").innerHTML = plans.map((p, i) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div><label>${esc(t("planN", {n:i + 1}))} — ${esc(t("days"))}</label><input type="number" min="1" max="3660" class="pyD" value="${Number(p.days)}" required></div><div><label>${esc(t("price"))}</label><input type="number" min="0" max="10000000" class="pyP" value="${Number(p.price)}" required></div></div>`).join("");
+  $("pyContact").value = ME.pay_contact || "";
+}
+$("fPay").onsubmit = async e => {
+  e.preventDefault(); $("pyErr").textContent = "";
+  const ds = [...document.querySelectorAll(".pyD")], ps = [...document.querySelectorAll(".pyP")];
+  const plans = ds.map((d, i) => ({code:(ME.plans[i] && ME.plans[i].code) || ("p" + i), days:Number(d.value), price:Number(ps[i].value)}));
+  try { await rpc("admin_pay_settings", {p_token:T(), p_free:Number($("pyFree").value), p_plans:plans, p_contact:$("pyContact").value}); ME = await rpc("me", {p_token:T()}); fillPaySet(); renderUsers(); toast(t("setSaved")); }
+  catch(x) { $("pyErr").textContent = x.message; }
+};
 $("usrSearch").oninput = renderUsers;
 $("usrFilt").onchange = renderUsers;
 $("usrList").onclick = async e => {
-  const r = e.target.closest("[data-ures]"), bl = e.target.closest("[data-ublk]"), dl = e.target.closest("[data-udel]");
+  const r = e.target.closest("[data-ures]"), bl = e.target.closest("[data-ublk]"), dl = e.target.closest("[data-udel]"), gr = e.target.closest("[data-ugr]"), rv = e.target.closest("[data-urev]"), fr = e.target.closest("[data-ufree]");
   if (r) { $("resSearch").value = r.dataset.ures; renderRes(); tab("aRes"); return; }
   try {
-    if (bl) {
+    if (gr) {
+      const p = ME.plans[Number(gr.dataset.p)], n = gr.dataset.ugr;
+      if (!(await ask(t("grantT"), t("grantB", {n, d:p.days, a:fmtAmd(p.price)})))) return;
+      await rpc("admin_grant", {p_token:T(), p_username:n, p_days:p.days, p_plan:p.code || ("d" + p.days), p_amount:p.price});
+      toast(t("granted")); SL = await rpc("admin_sales", {p_token:T()}); renderSales();
+    } else if (rv) {
+      const n = rv.dataset.urev;
+      if (!(await ask(t("revokeT"), t("revokeB", {n})))) return;
+      await rpc("admin_revoke", {p_token:T(), p_username:n}); toast(t("revoked")); SL = await rpc("admin_sales", {p_token:T()}); renderSales();
+    } else if (fr) {
+      const n = fr.dataset.ufree;
+      if (!(await ask(t("resetT"), t("resetB", {n})))) return;
+      await rpc("admin_reset_free", {p_token:T(), p_username:n}); toast(t("resetOk"));
+    } else if (bl) {
       const on = bl.dataset.v === "1", n = bl.dataset.ublk;
       if (!(await ask(t(on ? "blockT" : "unblockT"), t(on ? "blockB" : "unblockB", {n})))) return;
       await rpc("admin_set_blocked", {p_token:T(), p_username:n, p_blocked:on});
