@@ -52,6 +52,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hr .btn.ghost{color:#fff;border-color:#33403c}
 .who span{color:#cfd8d5;font-size:14px}
+.tgb{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#229ed9!important;border-color:#229ed9!important;color:#fff!important}
 .lang{display:flex;border:1.5px solid #33403c;border-radius:10px;overflow:hidden}
 .lang button{background:transparent;color:#cfd8d5;border:0;padding:6px 10px;min-height:36px;cursor:pointer;font-weight:600;font-size:13px}
 .lang button.on{background:#fff;color:#0b1210}
@@ -60,6 +61,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
   <div class="flag"><i></i><i></i><i></i></div>
   <div class="brand"><span data-i="title">Գնումների մասնագետի քննական թեստ</span><small data-i="subtitle">Նախապատրաստական համակարգ</small></div>
   <div class="hr">
+    <a class="btn ghost sm tgb" id="tgLink" href="https://t.me/lutdavtian" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.2 1.8 11.7c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg><span data-i="contactAdmin">Կապ ադմինի հետ</span></a>
     <div class="lang" id="lang"><button data-l="hy">ՀԱՅ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
     <div class="who hidden" id="who">
       <span id="whoName"></span>
@@ -153,6 +155,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
       <div id="hHist" class="mute"></div>
     </div>
   </div>
+  <div class="card need hidden" id="payNote" style="margin-top:20px"></div>
   <div class="card hidden" id="plansCard" style="margin-top:20px">
     <h2 data-i="plansH">Փաթեթներ</h2>
     <p class="mute" id="plansP"></p>
@@ -170,6 +173,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
     </div>
     <div class="card">
       <h3 data-i="changePw">Փոխել գաղտնաբառը</h3>
+      <!--pw-->
       <form id="fPw">
         <label for="pwo" data-i="pwCurrent">Ընթացիկ</label><input id="pwo" type="password" autocomplete="current-password" required>
         <label for="pwn" data-i="pwNew">Նոր</label><input id="pwn" type="password" autocomplete="new-password" required>
@@ -177,6 +181,19 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
         <button class="btn ghost" data-i="save">Պահպանել</button>
       </form>
     </div>
+  </div>
+  <div class="card" style="margin-top:20px">
+    <h3 data-i="fbH">Առաջարկներ և բողոքներ</h3>
+    <p class="small mute" data-i="fbP"></p>
+    <form id="fFb">
+      <div class="tools" style="margin:8px 0">
+        <label class="check" style="margin:0"><input type="radio" name="fbk" value="suggestion" checked><span data-i="fbSugg"></span></label>
+        <label class="check" style="margin:0"><input type="radio" name="fbk" value="complaint"><span data-i="fbComp"></span></label>
+      </div>
+      <label for="fbMsg" data-i="fbMsg">Ձեր հաղորդագրությունը</label><textarea id="fbMsg" rows="4" maxlength="3000" required></textarea>
+      <div class="err" id="fbErr"></div>
+      <button class="btn" data-i="fbSend">Ուղարկել</button>
+    </form>
   </div>
 </div></section>
 
@@ -298,6 +315,10 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:
 .qrow .t{flex:1}
 .qrow ol{margin:6px 0 0;padding-inline-start:22px;font-size:14px;color:var(--mute)}
 .qrow li.c{color:var(--acc);font-weight:600}
+.rcrow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rcrow .t{flex:1;min-width:220px}
+.rcrow .msgq{background:var(--bg);border-radius:8px;padding:6px 10px;margin-top:6px;white-space:pre-wrap;font-size:14px}
+.pill.pend{background:var(--org2);color:#a65f00}
 .qrow .ex{font-size:14px;color:var(--blue);margin-top:6px;white-space:pre-wrap}
 .optrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .optrow input[type=radio]{width:22px;height:22px}
@@ -312,6 +333,7 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
     <button data-t="aRes" data-i="tabRes">Արդյունքներ</button>
     <button data-t="aUsers" data-i="tabUsers">Մասնակիցներ</button>
     <button data-t="aSales" data-i="tabSales">Վճարումներ</button>
+    <button data-t="aFb" data-i="tabFb">Առաջարկներ/բողոքներ</button>
     <button data-t="aSet" data-i="tabSet">Կարգավորումներ</button>
   </div>
 
@@ -400,17 +422,28 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
 
   <div id="aSales" class="apane hidden">
     <div class="stat"><div><b id="slTot">0</b><span data-i="salesTotal"></span></div><div><b id="slCnt">0</b><span data-i="salesCount"></span></div><div><b id="slAct">0</b><span data-i="salesActive"></span></div></div>
+    <div class="card" style="margin-bottom:16px"><h3 data-i="receipts">Անդորրագրեր</h3><div id="rcList"></div></div>
     <div class="card" style="margin-bottom:16px"><div class="scroll" id="slList"></div></div>
     <div class="card" style="max-width:640px">
       <h3 data-i="paySetH">Վճարման կարգավորումներ</h3>
       <form id="fPay">
         <label for="pyFree" data-i="freeLimit"></label><input id="pyFree" type="number" min="0" max="1000" required>
         <div id="pyPlans"></div>
+        <h3 style="margin-top:18px" data-i="contactSetH"></h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px">
+          <div><label for="pyIdram" data-i="idramLabel"></label><input id="pyIdram"></div>
+          <div><label for="pyCard" data-i="cardLabel"></label><input id="pyCard"></div>
+          <div><label for="pyTg" data-i="tgLabel"></label><input id="pyTg"></div>
+        </div>
         <label for="pyContact" data-i="payContact"></label><textarea id="pyContact" rows="3" data-ip="payContactPh"></textarea>
         <div class="err" id="pyErr"></div>
         <button class="btn" data-i="save">Պահպանել</button>
       </form>
     </div>
+  </div>
+
+  <div id="aFb" class="apane hidden">
+    <div class="card"><div id="fbList"></div></div>
   </div>
 
   <div id="aSet" class="apane hidden">
@@ -452,7 +485,54 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
 <div id="report"></div>
 <div id="boot" class="mute">…</div>
 <div class="modal hidden" id="modal"><div class="card"><h3 id="mT"></h3><p id="mB" class="mute"></p><div class="tools" style="justify-content:flex-end"><button class="btn ghost" id="mNo" data-i="no">Ոչ</button><button class="btn" id="mYes" data-i="yes">Այո</button></div></div></div>
-<div class="modal hidden" id="payM"><div class="card"><h3 data-i="payH">Վճարում</h3><p id="payPlan" style="font-weight:600"></p><p class="small mute" id="payMsg"></p><div class="paybox" id="payContact"></div><p class="small" id="payUser"></p><div class="tools" style="justify-content:flex-end"><button class="btn" id="payClose" data-i="close">Փակել</button></div></div></div>
+<style>
+#payM .card{max-width:640px;max-height:calc(100dvh - 32px);overflow-y:auto}
+.paysum{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--acc2);border-radius:12px;padding:12px 16px;margin:6px 0 14px}
+.paysum b{font-size:26px;color:var(--acc)}
+.pm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px}
+.pmi{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.pmi img{width:150px;height:150px;image-rendering:pixelated}
+.pmi .lbl{font-weight:700;color:#f26c21}
+.idnum{font-size:22px;font-weight:700;letter-spacing:1px;color:#f26c21;font-variant-numeric:tabular-nums}
+.bcard{position:relative;border-radius:16px;padding:18px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,#0d3b2e 0%,#00875a 55%,#25b07e 100%);box-shadow:0 8px 24px #00875a40;overflow:hidden}
+.bcard::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#ffffff14;right:-70px;top:-90px}
+.bcard .chip{width:42px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f6d77a,#c9a13b)}
+.bcard .num{font-size:clamp(18px,4.4vw,23px);font-weight:600;letter-spacing:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bcard .btn{background:#ffffff26;color:#fff;border:0}
+.step{font-weight:700;margin:16px 0 6px}
+#rcPrev{max-width:100%;max-height:180px;border-radius:10px;margin-top:8px;display:none}
+.ok-box{background:var(--acc2);border-radius:12px;padding:16px;text-align:center}
+@media(max-width:600px){.pm{grid-template-columns:1fr}}
+</style>
+<div class="modal hidden" id="payM"><div class="card" role="dialog" aria-modal="true">
+  <div class="tools" style="justify-content:space-between;margin:0"><h3 style="margin:0" data-i="payH">Վճարում</h3><button class="btn ghost sm" id="payClose" aria-label="close">✕</button></div>
+  <div class="paysum"><span id="payPlan"></span><b id="payAmt"></b></div>
+  <div id="payForm">
+    <div class="step" data-i="payStep1"></div>
+    <div class="pm">
+      <div class="pmi"><span class="lbl">Idram</span><img id="qrImg" alt="Idram QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQ4AAAEOAQAAAABQysQIAAACIUlEQVR42u2aQW7bMBBF/1gGaCAF5EX37U2kHKUn0eQmuUnpmyS7dqfsaITq74KyJVlUXQS2spmBFob8IAJ/PJzPkYW4Et0GV8OQhaA/fyxIUgG4keRlNOlWTQByCSiYQoGDCIo+TSmmC9WAB7AFAOwsATdHagARmkEOIrIDgIrUTtI3TyKyN+nWRV5FfpL/RJ6BGtk0mrqrIE0wXT4b0WmPSP3o1Gx8QV+QERWJ8tRsLg2B3wIRtam7KtJJiqT74St+fAfe+pu5p/h3Pv8y6W6PbKfVlPN1JV++wJd8+Ta+GcFJBDS8CPPe63hvR5/8dEQTwPOVS0AEAAQogHB1IbUEZBW5QOIy29dG76pHtqEh2Q4H1K2pe2+knu14yTxsgE5qAI6PO8BRHqjpDHsUOLKdLBStSO6FxOU6IEnvqEAVR/bbUaeDnnkp2hDhPnWEUSeZIo6PD1RHKamO/C39rOdKHZm6H0FmP+8t6uV+sgGAKvTXEI56FACyN0Ow2sA0bWctqjbZtYxrjgBQ71DvJuZjaaFgCbgNIsPEugmAGwyBiKQi2eS2Q5Puc5Aw2g5Ddqh92AOd6FHgKHs0LZr24il+1pXU1MVt53U+QPuNTE7zunR69QXV9Wel8+TBhgirI44omI49y0/R6Qu6/zYnloCPIhWH2ngS0aPgTdR0WQn5M+oRCwj7+bWeXoerI0kpydfsUHtu0i0B90TE/otzR+QvPaUwtkAu5mwAAAAASUVORK5CYII="><span class="small mute" data-i="idramId"></span><span class="idnum" id="idramNum"></span><button type="button" class="btn ghost sm" data-copy="idram" data-i="copy">Պատճենել</button></div>
+      <div class="bcard"><div class="row"><span style="font-weight:700" data-i="card"></span><span class="chip"></span></div><div class="num" id="cardNum"></div><div class="row"><span class="small" style="opacity:.85">VISA / MasterCard / ArCa</span><button type="button" class="btn sm" data-copy="card" data-i="copy">Պատճենել</button></div></div>
+    </div>
+    <p class="small mute" id="payExtra" style="white-space:pre-wrap"></p>
+    <div class="step" data-i="payStep2"></div>
+    <form id="fRc">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px">
+        <div><label for="rcName" data-i="fullName"></label><input id="rcName" required></div>
+        <div><label for="rcEmail" data-i="email"></label><input id="rcEmail" type="email"></div>
+      </div>
+      <label data-i="method"></label>
+      <div class="tools" style="margin:0"><label class="check" style="margin:0"><input type="radio" name="rcm" value="idram" checked><span>Idram</span></label><label class="check" style="margin:0"><input type="radio" name="rcm" value="card"><span data-i="card"></span></label></div>
+      <label for="rcFile"><span data-i="receipt"></span> <span class="mute small" data-i="receiptHint"></span></label><input id="rcFile" type="file" accept="image/*" required>
+      <img id="rcPrev" alt="">
+      <label for="rcMsg" data-i="msg"></label><textarea id="rcMsg" rows="2" maxlength="2000" data-ip="msgPh"></textarea>
+      <div class="err" id="rcErr"></div>
+      <button class="btn" id="rcSend" style="width:100%" data-i="sendReceipt">Ուղարկել անդորրագիրը</button>
+    </form>
+  </div>
+  <div id="payDone" class="ok-box hidden"><h3 data-i="receiptSent"></h3><p class="small" data-i="receiptSentP"></p><a class="btn tgb" id="tgLink2" target="_blank" rel="noopener" href="https://t.me/lutdavtian">Telegram</a></div>
+</div></div>
+<div class="modal hidden" id="imgM"><div class="card" style="max-width:720px"><div class="tools" style="justify-content:flex-end;margin:0"><button class="btn ghost sm" id="imgClose">✕</button></div><img id="imgBig" alt="" style="max-width:100%;max-height:75dvh;display:block;margin:auto;border-radius:8px"></div></div>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -463,7 +543,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const L = {
-hy:{freeLeft:"Անվճար թեստեր՝ օգտագործված է {u} / {l}",subActive:"Փաթեթն ակտիվ է մինչև {d}․ թեստերն անսահմանափակ են։",needPay:"Անվճար թեստերը սպառվել են։ Շարունակելու համար ընտրեք փաթեթ։",choosePlan:"Ընտրել փաթեթ",plansH:"Փաթեթներ",plansP:"Առաջին {l} թեստն անվճար է։ Դրանից հետո ընտրեք փաթեթ՝ անսահմանափակ թեստեր հանձնելու համար։",planDays:"{d} օր",planUnl:"Անսահմանափակ թեստեր {d} օրվա ընթացքում",buy:"Գնել",extend:"Երկարաձգել",payH:"Վճարում",payPlan:"Փաթեթ՝ {p}, գինը՝ {a}",payManual:"Առցանց վճարումը շուտով հասանելի կլինի։ Մինչ այդ փաթեթը կարող եք ակտիվացնել ադմինի միջոցով՝",payNoContact:"Կապվեք ադմինի հետ փաթեթն ակտիվացնելու համար։",payUser:"Վճարման նշումում գրեք ձեր մուտքանունը՝ {u}",close:"Փակել",tabSales:"Վճարումներ",pkg:"Փաթեթ",freeUsed:"Անվճար՝ {u}/{l}",until:"մինչև {d}",grant:"+{d} օր",revoke:"Չեղարկել փաթեթը",resetFree:"Զրոյացնել անվճարը",grantT:"Ակտիվացնե՞լ փաթեթը",grantB:"{n}-ին կտրվի {d} օր անսահմանափակ թեստ ({a})։",granted:"Փաթեթն ակտիվացված է",revokeT:"Չեղարկե՞լ փաթեթը",revokeB:"{n}-ի ակտիվ փաթեթը կդադարեցվի հիմա։",revoked:"Փաթեթը չեղարկված է",resetT:"Զրոյացնե՞լ անվճար թեստերը",resetB:"{n}-ը կրկին կունենա անվճար թեստեր։",resetOk:"Զրոյացված է",salesTotal:"Ընդհանուր եկամուտ",salesCount:"Վաճառված փաթեթներ",salesActive:"Ակտիվ փաթեթներ",amount:"Գումար",period:"Ժամկետ",source:"Աղբյուր",srcAdmin:"Ադմին",srcOnline:"Առցանց",noSales:"Դեռ վաճառքներ չկան։",paySetH:"Վճարման կարգավորումներ",freeLimit:"Անվճար թեստերի քանակը",planN:"Փաթեթ {n}",days:"Օր",price:"Գին (դրամ)",payContact:"Վճարման հրահանգ մասնակիցների համար",payContactPh:"Օրինակ՝ փոխանցեք գումարը Idram-ով կամ բանկային քարտով և գրեք ինձ…",e_need_payment:"Անվճար թեստերը սպառվել են։ Ընտրեք փաթեթ։",usrSearch:"Որոնել անունով, մուտքանունով կամ էլ. հասցեով…",fAllU:"Բոլորը",fActive:"Ակտիվ",fBlocked:"Կասեցված",status:"Կարգավիճակ",activeS:"Ակտիվ",blockedS:"Կասեցված",block:"Կասեցնել",unblock:"Վերականգնել",delUser:"Ջնջել",showRes:"Արդյունքներ",blockT:"Կասեցնե՞լ մասնակցին",blockB:"{n}-ը չի կարողանա մուտք գործել և թեստ հանձնել, մինչև չվերականգնեք։ Նրա արդյունքները կպահպանվեն։",unblockT:"Վերականգնե՞լ մասնակցին",unblockB:"{n}-ը կրկին կկարողանա մուտք գործել։",delUserT:"Ջնջե՞լ մասնակցին",delUserB:"{n}-ի հաշիվը և նրա բոլոր արդյունքները կջնջվեն ընդմիշտ։ Այս գործողությունը հետ բերել հնարավոր չէ։",blockedOk:"Մասնակիցը կասեցված է",unblockedOk:"Մասնակիցը վերականգնված է",lastTest:"Վերջին թեստ",usersCount:"Ցուցադրված է {a} / {t}",e_blocked:"Ձեր հաշիվը կասեցված է։ Դիմեք ադմինին։",e_no_user:"Մասնակիցը չի գտնվել։",print:"Տպել",pdf:"Ներբեռնել PDF",share:"Ուղարկել",pdfMaking:"PDF-ը պատրաստվում է…",pdfFail:"Չհաջողվեց ստեղծել PDF",reportTitle:"Թեստի արդյունքների հաշվետվություն",rName:"Անուն, ազգանուն",rUser:"Մուտքանուն",rEmail:"Էլ. հասցե",rStart:"Սկիզբ",rEnd:"Ավարտ",rDur:"Տևողություն",rMin:"{m} րոպե",rQs:"Հարցերի քանակ",rWeight:"Մեկ հարցի կշիռը",rScore:"Ընդհանուր միավոր",rPass:"Անցողիկ շեմ",rResult:"Արդյունք",rPassed:"Հանձնված է",rFailed:"Չի հանձնված",colNo:"№",colQ:"Հարց",colChosen:"Մասնակցի պատասխանը",colCorrect:"Ճիշտ պատասխանը",colPts:"Միավոր",noAnswer:"Պատասխան չկա",generated:"Ձևավորվել է՝ {d}",trH:"Թարգմանություններ",trHint:"Լրացրեք, որ մասնակիցը հարցը տեսնի ռուսերեն կամ անգլերեն։ Տարբերակները համապատասխանում են հայերենին նույն հերթականությամբ, ճիշտ պատասխանը նույնն է։ Չլրացված դեպքում կցուցադրվի հայերենը։",trText:"Հարցի տեքստ",trOpts:"Տարբերակներ",trExpl:"Բացատրություն",trMismatch:"{n} հարցի թարգմանության տարբերակների քանակը չի համընկնում հիմնականին. այդ տարբերակները չեն պահպանվի։",title:"Գնումների մասնագետի քննական թեստ",subtitle:"Նախապատրաստական համակարգ",navHome:"Գլխավոր",navAdmin:"Ադմին",navOut:"Ելք",
+hy:{contactAdmin:"Կապ ադմինի հետ",payStep1:"1. Վճարեք հարմար եղանակով",payStep2:"2. Ուղարկեք անդորրագիրը",idram:"Idram",idramId:"Idram ID",card:"Բանկային քարտ",copy:"Պատճենել",copiedS:"Պատճենված է",amountToPay:"Վճարման գումարը",receipt:"Անդորրագրի նկար",receiptHint:"Կցեք վճարման անդորրագրի սքրինշոթը կամ լուսանկարը",msg:"Հաղորդագրություն",msgPh:"Ոչ պարտադիր՝ օրինակ վճարման ժամը կամ մանրամասներ",method:"Վճարման եղանակ",sendReceipt:"Ուղարկել անդորրագիրը",sending:"Ուղարկվում է…",receiptSent:"Անդորրագիրն ուղարկված է",receiptSentP:"Ադմինը կստուգի վճարումը և կակտիվացնի ձեր փաթեթը։ Սովորաբար դա տևում է մի քանի ժամ։ Հարցերի դեպքում գրեք Telegram-ով։",payPending:"Ձեր անդորրագիրը ստուգվում է։ Փաթեթը կակտիվանա ադմինի հաստատումից հետո։",payRejected:"Ձեր վերջին անդորրագիրը չի հաստատվել։ Կապվեք ադմինի հետ։",needImage:"Կցեք անդորրագրի նկարը։",fbH:"Առաջարկներ և բողոքներ",fbP:"Գրեք մեզ՝ ինչ կարելի է բարելավել կամ ինչն է ձեզ դուր չեկել։ Հաղորդագրությունը կտեսնի միայն ադմինը։",fbSugg:"Առաջարկ",fbComp:"Բողոք",fbMsg:"Ձեր հաղորդագրությունը",fbSend:"Ուղարկել",fbSent:"Շնորհակալություն, հաղորդագրությունն ուղարկված է",tabFb:"Առաջարկներ/բողոքներ",receipts:"Անդորրագրեր",pending:"Սպասող",approvedS:"Հաստատված",rejectedS:"Մերժված",approve:"Հաստատել",reject:"Մերժել",viewImg:"Դիտել նկարը",approveT:"Հաստատե՞լ վճարումը",approveB:"{n}-ին կակտիվանա {d} օրվա փաթեթ ({a})։",rejectT:"Մերժե՞լ անդորրագիրը",rejectB:"Փաթեթը չի ակտիվանա։ Մասնակիցը կտեսնի, որ անդորրագիրը չի հաստատվել։",approvedOk:"Վճարումը հաստատված է, փաթեթն ակտիվ է",rejectedOk:"Անդորրագիրը մերժված է",noReceipts:"Անդորրագրեր դեռ չկան։",srcReceipt:"Անդորրագիր",fbNew:"Նոր",fbDone:"Դիտված",markDone:"Նշել դիտված",markNew:"Նշել նոր",noFb:"Հաղորդագրություններ դեռ չկան։",delFbT:"Ջնջե՞լ հաղորդագրությունը",contactSetH:"Վճարման և կապի տվյալներ",tgLabel:"Telegram անուն",idramLabel:"Idram ID",cardLabel:"Քարտի համար",e_bad_image:"Նկարը չի ընդունվել։ Կցեք JPG կամ PNG նկար։",e_too_many:"Չափից շատ հարցումներ։ Սպասեք ադմինի պատասխանին։",e_bad_message:"Գրեք հաղորդագրությունը։",e_no_payment:"Վճարումը չի գտնվել կամ արդեն ստուգված է։",freeLeft:"Անվճար թեստեր՝ օգտագործված է {u} / {l}",subActive:"Փաթեթն ակտիվ է մինչև {d}․ թեստերն անսահմանափակ են։",needPay:"Անվճար թեստերը սպառվել են։ Շարունակելու համար ընտրեք փաթեթ։",choosePlan:"Ընտրել փաթեթ",plansH:"Փաթեթներ",plansP:"Առաջին {l} թեստն անվճար է։ Դրանից հետո ընտրեք փաթեթ՝ անսահմանափակ թեստեր հանձնելու համար։",planDays:"{d} օր",planUnl:"Անսահմանափակ թեստեր {d} օրվա ընթացքում",buy:"Գնել",extend:"Երկարաձգել",payH:"Վճարում",payPlan:"Փաթեթ՝ {p}, գինը՝ {a}",payManual:"Առցանց վճարումը շուտով հասանելի կլինի։ Մինչ այդ փաթեթը կարող եք ակտիվացնել ադմինի միջոցով՝",payNoContact:"Կապվեք ադմինի հետ փաթեթն ակտիվացնելու համար։",payUser:"Վճարման նշումում գրեք ձեր մուտքանունը՝ {u}",close:"Փակել",tabSales:"Վճարումներ",pkg:"Փաթեթ",freeUsed:"Անվճար՝ {u}/{l}",until:"մինչև {d}",grant:"+{d} օր",revoke:"Չեղարկել փաթեթը",resetFree:"Զրոյացնել անվճարը",grantT:"Ակտիվացնե՞լ փաթեթը",grantB:"{n}-ին կտրվի {d} օր անսահմանափակ թեստ ({a})։",granted:"Փաթեթն ակտիվացված է",revokeT:"Չեղարկե՞լ փաթեթը",revokeB:"{n}-ի ակտիվ փաթեթը կդադարեցվի հիմա։",revoked:"Փաթեթը չեղարկված է",resetT:"Զրոյացնե՞լ անվճար թեստերը",resetB:"{n}-ը կրկին կունենա անվճար թեստեր։",resetOk:"Զրոյացված է",salesTotal:"Ընդհանուր եկամուտ",salesCount:"Վաճառված փաթեթներ",salesActive:"Ակտիվ փաթեթներ",amount:"Գումար",period:"Ժամկետ",source:"Աղբյուր",srcAdmin:"Ադմին",srcOnline:"Առցանց",noSales:"Դեռ վաճառքներ չկան։",paySetH:"Վճարման կարգավորումներ",freeLimit:"Անվճար թեստերի քանակը",planN:"Փաթեթ {n}",days:"Օր",price:"Գին (դրամ)",payContact:"Վճարման հրահանգ մասնակիցների համար",payContactPh:"Օրինակ՝ փոխանցեք գումարը Idram-ով կամ բանկային քարտով և գրեք ինձ…",e_need_payment:"Անվճար թեստերը սպառվել են։ Ընտրեք փաթեթ։",usrSearch:"Որոնել անունով, մուտքանունով կամ էլ. հասցեով…",fAllU:"Բոլորը",fActive:"Ակտիվ",fBlocked:"Կասեցված",status:"Կարգավիճակ",activeS:"Ակտիվ",blockedS:"Կասեցված",block:"Կասեցնել",unblock:"Վերականգնել",delUser:"Ջնջել",showRes:"Արդյունքներ",blockT:"Կասեցնե՞լ մասնակցին",blockB:"{n}-ը չի կարողանա մուտք գործել և թեստ հանձնել, մինչև չվերականգնեք։ Նրա արդյունքները կպահպանվեն։",unblockT:"Վերականգնե՞լ մասնակցին",unblockB:"{n}-ը կրկին կկարողանա մուտք գործել։",delUserT:"Ջնջե՞լ մասնակցին",delUserB:"{n}-ի հաշիվը և նրա բոլոր արդյունքները կջնջվեն ընդմիշտ։ Այս գործողությունը հետ բերել հնարավոր չէ։",blockedOk:"Մասնակիցը կասեցված է",unblockedOk:"Մասնակիցը վերականգնված է",lastTest:"Վերջին թեստ",usersCount:"Ցուցադրված է {a} / {t}",e_blocked:"Ձեր հաշիվը կասեցված է։ Դիմեք ադմինին։",e_no_user:"Մասնակիցը չի գտնվել։",print:"Տպել",pdf:"Ներբեռնել PDF",share:"Ուղարկել",pdfMaking:"PDF-ը պատրաստվում է…",pdfFail:"Չհաջողվեց ստեղծել PDF",reportTitle:"Թեստի արդյունքների հաշվետվություն",rName:"Անուն, ազգանուն",rUser:"Մուտքանուն",rEmail:"Էլ. հասցե",rStart:"Սկիզբ",rEnd:"Ավարտ",rDur:"Տևողություն",rMin:"{m} րոպե",rQs:"Հարցերի քանակ",rWeight:"Մեկ հարցի կշիռը",rScore:"Ընդհանուր միավոր",rPass:"Անցողիկ շեմ",rResult:"Արդյունք",rPassed:"Հանձնված է",rFailed:"Չի հանձնված",colNo:"№",colQ:"Հարց",colChosen:"Մասնակցի պատասխանը",colCorrect:"Ճիշտ պատասխանը",colPts:"Միավոր",noAnswer:"Պատասխան չկա",generated:"Ձևավորվել է՝ {d}",trH:"Թարգմանություններ",trHint:"Լրացրեք, որ մասնակիցը հարցը տեսնի ռուսերեն կամ անգլերեն։ Տարբերակները համապատասխանում են հայերենին նույն հերթականությամբ, ճիշտ պատասխանը նույնն է։ Չլրացված դեպքում կցուցադրվի հայերենը։",trText:"Հարցի տեքստ",trOpts:"Տարբերակներ",trExpl:"Բացատրություն",trMismatch:"{n} հարցի թարգմանության տարբերակների քանակը չի համընկնում հիմնականին. այդ տարբերակները չեն պահպանվի։",title:"Գնումների մասնագետի քննական թեստ",subtitle:"Նախապատրաստական համակարգ",navHome:"Գլխավոր",navAdmin:"Ադմին",navOut:"Ելք",
 heroH:"Ստուգեք ձեր պատրաստվածությունը գնումների մասնագետի քննությանը",heroP:"Գրանցվեք, մուտք գործեք և լրացրեք թեստը։ Ամեն մասնակցի համար հարցերն ընտրվում են պատահականությամբ ամբողջ հարցաշարից, իսկ վերջում տեսնում եք ճիշտ պատասխանների քանակը, տոկոսը և սխալների բացատրությունները։",factQ:"հարց ամեն թեստում",factR:"արդյունք վերջում",
 login:"Մուտք",register:"Գրանցում",username:"Մուտքանուն",password:"Գաղտնաբառ",doLogin:"Մուտք գործել",fullName:"Անուն, ազգանուն",email:"Էլ. հասցե",unameHint:"(լատինատառ, թվեր, _ . -, 3–30 նիշ)",pwHint:"(առնվազն 6 նիշ)",password2:"Կրկնեք գաղտնաբառը",newsOk:"Համաձայն եմ էլ. փոստով ստանալ նորություններ",doRegister:"Գրանցվել",pwMismatch:"Գաղտնաբառերը չեն համընկնում։",
 emailNeedH:"Լրացրեք ձեր էլ. հասցեն",emailNeedP:"Էլ. հասցեն պետք է, որպեսզի բաց չթողնեք քննության և հարցաշարի նորությունները։",myContact:"Իմ էլ. հասցեն",save:"Պահպանել",saved:"Պահպանված է",changePw:"Փոխել գաղտնաբառը",pwCurrent:"Ընթացիկ գաղտնաբառ",pwNew:"Նոր գաղտնաբառ",pwChanged:"Գաղտնաբառը փոխվեց",
@@ -479,7 +559,7 @@ searchUser:"Որոնել մասնակցին…",copyTable:"Պատճենել աղ
 copyEmails:"Պատճենել բաժանորդների էլ. հասցեները",registered:"Գրանցվել է",tests:"Թեստեր",best:"Լավագույն",news:"Նորություններ",role:"Դեր",admin:"Ադմին",member:"Մասնակից",yes:"Այո",no:"Ոչ",noEmails:"Բաժանորդներ դեռ չկան",
 setN:"Հարցերի քանակը մեկ թեստում",setM:"Ժամանակի սահմանափակում (րոպե, 0՝ առանց սահմանափակման)",setP:"Անցողիկ շեմ (%)",setSaved:"Կարգավորումները պահպանվեցին",
 e_bad_login:"Սխալ մուտքանուն կամ գաղտնաբառ։",e_username_taken:"Այս մուտքանունն արդեն զբաղված է։",e_bad_username:"Մուտքանունը պետք է լինի 3–30 նիշ՝ լատինատառ, թվեր, _ . -",e_short_password:"Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։",e_bad_name:"Նշեք անունը և ազգանունը։",e_bad_email:"Նշեք ճիշտ էլ. հասցե։",e_no_session:"Աշխատաշրջանն ավարտվել է, մուտք գործեք կրկին։",e_not_admin:"Միայն ադմինի համար։",e_empty_bank:"Հարցաշարը դեռ դատարկ է։",e_bad_options:"Պետք է լինի առնվազն 2 տարբերակ։",e_bad_correct:"Նշեք ճիշտ տարբերակը։",e_bad_question:"Լրացրեք հարցի տեքստը։",e_bad_settings:"Ստուգեք արժեքները։",e_other:"Սխալ՝ {n}",letters:"ԱԲԳԴԵԶԷԸ",loc:"hy-AM"},
-ru:{freeLeft:"Бесплатные тесты: использовано {u} / {l}",subActive:"Пакет активен до {d}: тесты без ограничений.",needPay:"Бесплатные тесты закончились. Выберите пакет, чтобы продолжить.",choosePlan:"Выбрать пакет",plansH:"Пакеты",plansP:"Первые {l} тестов бесплатно. Затем выберите пакет для неограниченного прохождения тестов.",planDays:"{d} дней",planUnl:"Неограниченные тесты в течение {d} дней",buy:"Купить",extend:"Продлить",payH:"Оплата",payPlan:"Пакет: {p}, цена: {a}",payManual:"Онлайн-оплата скоро будет доступна. Пока пакет можно активировать через администратора:",payNoContact:"Свяжитесь с администратором для активации пакета.",payUser:"В назначении платежа укажите ваш логин: {u}",close:"Закрыть",tabSales:"Платежи",pkg:"Пакет",freeUsed:"Бесплатно: {u}/{l}",until:"до {d}",grant:"+{d} дн.",revoke:"Отменить пакет",resetFree:"Сбросить бесплатные",grantT:"Активировать пакет?",grantB:"{n} получит {d} дней неограниченных тестов ({a}).",granted:"Пакет активирован",revokeT:"Отменить пакет?",revokeB:"Активный пакет {n} будет остановлен сейчас.",revoked:"Пакет отменён",resetT:"Сбросить бесплатные тесты?",resetB:"У {n} снова появятся бесплатные тесты.",resetOk:"Сброшено",salesTotal:"Общий доход",salesCount:"Продано пакетов",salesActive:"Активные пакеты",amount:"Сумма",period:"Период",source:"Источник",srcAdmin:"Админ",srcOnline:"Онлайн",noSales:"Продаж пока нет.",paySetH:"Настройки оплаты",freeLimit:"Количество бесплатных тестов",planN:"Пакет {n}",days:"Дней",price:"Цена (драм)",payContact:"Инструкция по оплате для участников",payContactPh:"Например: переведите сумму через Idram или на карту и напишите мне…",e_need_payment:"Бесплатные тесты закончились. Выберите пакет.",usrSearch:"Поиск по имени, логину или почте…",fAllU:"Все",fActive:"Активные",fBlocked:"Заблокированные",status:"Статус",activeS:"Активен",blockedS:"Заблокирован",block:"Заблокировать",unblock:"Разблокировать",delUser:"Удалить",showRes:"Результаты",blockT:"Заблокировать участника?",blockB:"{n} не сможет войти и проходить тест, пока вы не разблокируете. Результаты сохранятся.",unblockT:"Разблокировать участника?",unblockB:"{n} снова сможет войти.",delUserT:"Удалить участника?",delUserB:"Аккаунт {n} и все его результаты будут удалены навсегда. Отменить нельзя.",blockedOk:"Участник заблокирован",unblockedOk:"Участник разблокирован",lastTest:"Последний тест",usersCount:"Показано {a} / {t}",e_blocked:"Ваш аккаунт заблокирован. Обратитесь к администратору.",e_no_user:"Участник не найден.",print:"Печать",pdf:"Скачать PDF",share:"Отправить",pdfMaking:"Готовим PDF…",pdfFail:"Не удалось создать PDF",reportTitle:"Отчёт о результатах теста",rName:"Имя и фамилия",rUser:"Логин",rEmail:"Эл. почта",rStart:"Начало",rEnd:"Окончание",rDur:"Длительность",rMin:"{m} мин.",rQs:"Количество вопросов",rWeight:"Вес одного вопроса",rScore:"Итоговый балл",rPass:"Проходной балл",rResult:"Итог",rPassed:"Сдан",rFailed:"Не сдан",colNo:"№",colQ:"Вопрос",colChosen:"Ответ участника",colCorrect:"Правильный ответ",colPts:"Балл",noAnswer:"Нет ответа",generated:"Сформирован: {d}",trH:"Переводы",trHint:"Заполните, чтобы участник видел вопрос на русском или английском. Варианты соответствуют армянским в том же порядке, правильный ответ тот же. Если не заполнено, показывается армянский текст.",trText:"Текст вопроса",trOpts:"Варианты",trExpl:"Объяснение",trMismatch:"У {n} вопр. число вариантов в переводе не совпадает с основным — эти варианты не сохранятся.",title:"Тест для специалистов по закупкам",subtitle:"Система подготовки к экзамену",navHome:"Главная",navAdmin:"Админ",navOut:"Выход",
+ru:{contactAdmin:"Связаться с админом",payStep1:"1. Оплатите удобным способом",payStep2:"2. Отправьте квитанцию",idram:"Idram",idramId:"Idram ID",card:"Банковская карта",copy:"Копировать",copiedS:"Скопировано",amountToPay:"Сумма к оплате",receipt:"Фото квитанции",receiptHint:"Приложите скриншот или фото квитанции об оплате",msg:"Сообщение",msgPh:"Необязательно: например, время оплаты или детали",method:"Способ оплаты",sendReceipt:"Отправить квитанцию",sending:"Отправка…",receiptSent:"Квитанция отправлена",receiptSentP:"Администратор проверит оплату и активирует пакет. Обычно это занимает несколько часов. По вопросам пишите в Telegram.",payPending:"Ваша квитанция проверяется. Пакет активируется после подтверждения администратором.",payRejected:"Ваша последняя квитанция не подтверждена. Свяжитесь с администратором.",needImage:"Приложите фото квитанции.",fbH:"Предложения и жалобы",fbP:"Напишите, что можно улучшить или что вам не понравилось. Сообщение увидит только администратор.",fbSugg:"Предложение",fbComp:"Жалоба",fbMsg:"Ваше сообщение",fbSend:"Отправить",fbSent:"Спасибо, сообщение отправлено",tabFb:"Предложения/жалобы",receipts:"Квитанции",pending:"Ожидает",approvedS:"Подтверждено",rejectedS:"Отклонено",approve:"Подтвердить",reject:"Отклонить",viewImg:"Посмотреть фото",approveT:"Подтвердить оплату?",approveB:"{n} получит пакет на {d} дней ({a}).",rejectT:"Отклонить квитанцию?",rejectB:"Пакет не активируется. Участник увидит, что квитанция не подтверждена.",approvedOk:"Оплата подтверждена, пакет активен",rejectedOk:"Квитанция отклонена",noReceipts:"Квитанций пока нет.",srcReceipt:"Квитанция",fbNew:"Новое",fbDone:"Просмотрено",markDone:"Отметить просмотренным",markNew:"Отметить новым",noFb:"Сообщений пока нет.",delFbT:"Удалить сообщение?",contactSetH:"Платёжные и контактные данные",tgLabel:"Имя в Telegram",idramLabel:"Idram ID",cardLabel:"Номер карты",e_bad_image:"Фото не принято. Приложите JPG или PNG.",e_too_many:"Слишком много запросов. Дождитесь ответа администратора.",e_bad_message:"Напишите сообщение.",e_no_payment:"Платёж не найден или уже проверен.",freeLeft:"Бесплатные тесты: использовано {u} / {l}",subActive:"Пакет активен до {d}: тесты без ограничений.",needPay:"Бесплатные тесты закончились. Выберите пакет, чтобы продолжить.",choosePlan:"Выбрать пакет",plansH:"Пакеты",plansP:"Первые {l} тестов бесплатно. Затем выберите пакет для неограниченного прохождения тестов.",planDays:"{d} дней",planUnl:"Неограниченные тесты в течение {d} дней",buy:"Купить",extend:"Продлить",payH:"Оплата",payPlan:"Пакет: {p}, цена: {a}",payManual:"Онлайн-оплата скоро будет доступна. Пока пакет можно активировать через администратора:",payNoContact:"Свяжитесь с администратором для активации пакета.",payUser:"В назначении платежа укажите ваш логин: {u}",close:"Закрыть",tabSales:"Платежи",pkg:"Пакет",freeUsed:"Бесплатно: {u}/{l}",until:"до {d}",grant:"+{d} дн.",revoke:"Отменить пакет",resetFree:"Сбросить бесплатные",grantT:"Активировать пакет?",grantB:"{n} получит {d} дней неограниченных тестов ({a}).",granted:"Пакет активирован",revokeT:"Отменить пакет?",revokeB:"Активный пакет {n} будет остановлен сейчас.",revoked:"Пакет отменён",resetT:"Сбросить бесплатные тесты?",resetB:"У {n} снова появятся бесплатные тесты.",resetOk:"Сброшено",salesTotal:"Общий доход",salesCount:"Продано пакетов",salesActive:"Активные пакеты",amount:"Сумма",period:"Период",source:"Источник",srcAdmin:"Админ",srcOnline:"Онлайн",noSales:"Продаж пока нет.",paySetH:"Настройки оплаты",freeLimit:"Количество бесплатных тестов",planN:"Пакет {n}",days:"Дней",price:"Цена (драм)",payContact:"Инструкция по оплате для участников",payContactPh:"Например: переведите сумму через Idram или на карту и напишите мне…",e_need_payment:"Бесплатные тесты закончились. Выберите пакет.",usrSearch:"Поиск по имени, логину или почте…",fAllU:"Все",fActive:"Активные",fBlocked:"Заблокированные",status:"Статус",activeS:"Активен",blockedS:"Заблокирован",block:"Заблокировать",unblock:"Разблокировать",delUser:"Удалить",showRes:"Результаты",blockT:"Заблокировать участника?",blockB:"{n} не сможет войти и проходить тест, пока вы не разблокируете. Результаты сохранятся.",unblockT:"Разблокировать участника?",unblockB:"{n} снова сможет войти.",delUserT:"Удалить участника?",delUserB:"Аккаунт {n} и все его результаты будут удалены навсегда. Отменить нельзя.",blockedOk:"Участник заблокирован",unblockedOk:"Участник разблокирован",lastTest:"Последний тест",usersCount:"Показано {a} / {t}",e_blocked:"Ваш аккаунт заблокирован. Обратитесь к администратору.",e_no_user:"Участник не найден.",print:"Печать",pdf:"Скачать PDF",share:"Отправить",pdfMaking:"Готовим PDF…",pdfFail:"Не удалось создать PDF",reportTitle:"Отчёт о результатах теста",rName:"Имя и фамилия",rUser:"Логин",rEmail:"Эл. почта",rStart:"Начало",rEnd:"Окончание",rDur:"Длительность",rMin:"{m} мин.",rQs:"Количество вопросов",rWeight:"Вес одного вопроса",rScore:"Итоговый балл",rPass:"Проходной балл",rResult:"Итог",rPassed:"Сдан",rFailed:"Не сдан",colNo:"№",colQ:"Вопрос",colChosen:"Ответ участника",colCorrect:"Правильный ответ",colPts:"Балл",noAnswer:"Нет ответа",generated:"Сформирован: {d}",trH:"Переводы",trHint:"Заполните, чтобы участник видел вопрос на русском или английском. Варианты соответствуют армянским в том же порядке, правильный ответ тот же. Если не заполнено, показывается армянский текст.",trText:"Текст вопроса",trOpts:"Варианты",trExpl:"Объяснение",trMismatch:"У {n} вопр. число вариантов в переводе не совпадает с основным — эти варианты не сохранятся.",title:"Тест для специалистов по закупкам",subtitle:"Система подготовки к экзамену",navHome:"Главная",navAdmin:"Админ",navOut:"Выход",
 heroH:"Проверьте свою готовность к экзамену специалиста по закупкам",heroP:"Зарегистрируйтесь, войдите и пройдите тест. Каждому участнику вопросы выбираются случайно из всего банка, а в конце вы видите число правильных ответов, процент и объяснения ошибок.",factQ:"вопросов в тесте",factR:"результат в конце",
 login:"Вход",register:"Регистрация",username:"Логин",password:"Пароль",doLogin:"Войти",fullName:"Имя и фамилия",email:"Эл. почта",unameHint:"(латиница, цифры, _ . -, 3–30 символов)",pwHint:"(не менее 6 символов)",password2:"Повторите пароль",newsOk:"Согласен получать новости по эл. почте",doRegister:"Зарегистрироваться",pwMismatch:"Пароли не совпадают.",
 emailNeedH:"Укажите вашу эл. почту",emailNeedP:"Эл. почта нужна, чтобы вы не пропустили новости об экзамене и банке вопросов.",myContact:"Моя эл. почта",save:"Сохранить",saved:"Сохранено",changePw:"Сменить пароль",pwCurrent:"Текущий пароль",pwNew:"Новый пароль",pwChanged:"Пароль изменён",
@@ -495,7 +575,7 @@ searchUser:"Поиск участника…",copyTable:"Копировать т
 copyEmails:"Копировать адреса подписчиков",registered:"Регистрация",tests:"Тесты",best:"Лучший",news:"Новости",role:"Роль",admin:"Админ",member:"Участник",yes:"Да",no:"Нет",noEmails:"Подписчиков пока нет",
 setN:"Количество вопросов в тесте",setM:"Ограничение времени (мин., 0 — без ограничения)",setP:"Проходной балл (%)",setSaved:"Настройки сохранены",
 e_bad_login:"Неверный логин или пароль.",e_username_taken:"Этот логин уже занят.",e_bad_username:"Логин: 3–30 символов — латиница, цифры, _ . -",e_short_password:"Пароль должен быть не менее 6 символов.",e_bad_name:"Укажите имя и фамилию.",e_bad_email:"Укажите корректный адрес эл. почты.",e_no_session:"Сессия истекла, войдите снова.",e_not_admin:"Только для администратора.",e_empty_bank:"Банк вопросов пока пуст.",e_bad_options:"Нужно не менее 2 вариантов.",e_bad_correct:"Отметьте правильный вариант.",e_bad_question:"Заполните текст вопроса.",e_bad_settings:"Проверьте значения.",e_other:"Ошибка: {n}",letters:"АБВГДЕЖЗ",loc:"ru-RU"},
-en:{freeLeft:"Free tests: {u} / {l} used",subActive:"Package active until {d}: unlimited tests.",needPay:"You have used all free tests. Choose a package to continue.",choosePlan:"Choose a package",plansH:"Packages",plansP:"The first {l} tests are free. After that, choose a package for unlimited tests.",planDays:"{d} days",planUnl:"Unlimited tests for {d} days",buy:"Buy",extend:"Extend",payH:"Payment",payPlan:"Package: {p}, price: {a}",payManual:"Online payment is coming soon. Until then, the admin can activate your package:",payNoContact:"Contact the admin to activate a package.",payUser:"Put your username in the payment note: {u}",close:"Close",tabSales:"Payments",pkg:"Package",freeUsed:"Free: {u}/{l}",until:"until {d}",grant:"+{d} days",revoke:"Cancel package",resetFree:"Reset free tests",grantT:"Activate package?",grantB:"{n} will get {d} days of unlimited tests ({a}).",granted:"Package activated",revokeT:"Cancel package?",revokeB:"{n}’s active package will stop now.",revoked:"Package cancelled",resetT:"Reset free tests?",resetB:"{n} will have free tests again.",resetOk:"Reset done",salesTotal:"Total revenue",salesCount:"Packages sold",salesActive:"Active packages",amount:"Amount",period:"Period",source:"Source",srcAdmin:"Admin",srcOnline:"Online",noSales:"No sales yet.",paySetH:"Payment settings",freeLimit:"Number of free tests",planN:"Package {n}",days:"Days",price:"Price (AMD)",payContact:"Payment instructions for participants",payContactPh:"E.g.: transfer the amount via Idram or card and message me…",e_need_payment:"Free tests used up. Please choose a package.",usrSearch:"Search by name, username or email…",fAllU:"All",fActive:"Active",fBlocked:"Suspended",status:"Status",activeS:"Active",blockedS:"Suspended",block:"Suspend",unblock:"Restore",delUser:"Delete",showRes:"Results",blockT:"Suspend participant?",blockB:"{n} won’t be able to log in or take the test until you restore them. Their results are kept.",unblockT:"Restore participant?",unblockB:"{n} will be able to log in again.",delUserT:"Delete participant?",delUserB:"{n}’s account and all their results will be deleted permanently. This can’t be undone.",blockedOk:"Participant suspended",unblockedOk:"Participant restored",lastTest:"Last test",usersCount:"Showing {a} / {t}",e_blocked:"Your account is suspended. Please contact the admin.",e_no_user:"Participant not found.",print:"Print",pdf:"Download PDF",share:"Share",pdfMaking:"Preparing PDF…",pdfFail:"Could not create the PDF",reportTitle:"Test result report",rName:"Full name",rUser:"Username",rEmail:"Email",rStart:"Started",rEnd:"Finished",rDur:"Duration",rMin:"{m} min",rQs:"Number of questions",rWeight:"Weight per question",rScore:"Total score",rPass:"Pass mark",rResult:"Outcome",rPassed:"Passed",rFailed:"Not passed",colNo:"#",colQ:"Question",colChosen:"Participant answer",colCorrect:"Correct answer",colPts:"Points",noAnswer:"No answer",generated:"Generated: {d}",trH:"Translations",trHint:"Fill these in so participants see the question in Russian or English. Options match the Armenian ones in the same order; the correct answer is the same. If empty, the Armenian text is shown.",trText:"Question text",trOpts:"Options",trExpl:"Explanation",trMismatch:"{n} question(s) have a different number of translated options than the original; those options won’t be saved.",title:"Procurement Specialist Exam Test",subtitle:"Exam preparation system",navHome:"Home",navAdmin:"Admin",navOut:"Log out",
+en:{contactAdmin:"Contact admin",payStep1:"1. Pay the way that suits you",payStep2:"2. Send the receipt",idram:"Idram",idramId:"Idram ID",card:"Bank card",copy:"Copy",copiedS:"Copied",amountToPay:"Amount to pay",receipt:"Receipt image",receiptHint:"Attach a screenshot or photo of the payment receipt",msg:"Message",msgPh:"Optional: e.g. payment time or details",method:"Payment method",sendReceipt:"Send receipt",sending:"Sending…",receiptSent:"Receipt sent",receiptSentP:"The admin will check the payment and activate your package, usually within a few hours. For questions, message on Telegram.",payPending:"Your receipt is being checked. The package will activate once the admin approves it.",payRejected:"Your last receipt was not approved. Please contact the admin.",needImage:"Attach the receipt image.",fbH:"Suggestions and complaints",fbP:"Tell us what could be better or what you didn’t like. Only the admin sees your message.",fbSugg:"Suggestion",fbComp:"Complaint",fbMsg:"Your message",fbSend:"Send",fbSent:"Thank you, your message was sent",tabFb:"Suggestions/complaints",receipts:"Receipts",pending:"Pending",approvedS:"Approved",rejectedS:"Rejected",approve:"Approve",reject:"Reject",viewImg:"View image",approveT:"Approve payment?",approveB:"{n} will get a {d}-day package ({a}).",rejectT:"Reject receipt?",rejectB:"The package won’t be activated. The participant will see the receipt wasn’t approved.",approvedOk:"Payment approved, package active",rejectedOk:"Receipt rejected",noReceipts:"No receipts yet.",srcReceipt:"Receipt",fbNew:"New",fbDone:"Seen",markDone:"Mark as seen",markNew:"Mark as new",noFb:"No messages yet.",delFbT:"Delete message?",contactSetH:"Payment and contact details",tgLabel:"Telegram username",idramLabel:"Idram ID",cardLabel:"Card number",e_bad_image:"Image not accepted. Attach a JPG or PNG.",e_too_many:"Too many requests. Please wait for the admin.",e_bad_message:"Please write a message.",e_no_payment:"Payment not found or already reviewed.",freeLeft:"Free tests: {u} / {l} used",subActive:"Package active until {d}: unlimited tests.",needPay:"You have used all free tests. Choose a package to continue.",choosePlan:"Choose a package",plansH:"Packages",plansP:"The first {l} tests are free. After that, choose a package for unlimited tests.",planDays:"{d} days",planUnl:"Unlimited tests for {d} days",buy:"Buy",extend:"Extend",payH:"Payment",payPlan:"Package: {p}, price: {a}",payManual:"Online payment is coming soon. Until then, the admin can activate your package:",payNoContact:"Contact the admin to activate a package.",payUser:"Put your username in the payment note: {u}",close:"Close",tabSales:"Payments",pkg:"Package",freeUsed:"Free: {u}/{l}",until:"until {d}",grant:"+{d} days",revoke:"Cancel package",resetFree:"Reset free tests",grantT:"Activate package?",grantB:"{n} will get {d} days of unlimited tests ({a}).",granted:"Package activated",revokeT:"Cancel package?",revokeB:"{n}’s active package will stop now.",revoked:"Package cancelled",resetT:"Reset free tests?",resetB:"{n} will have free tests again.",resetOk:"Reset done",salesTotal:"Total revenue",salesCount:"Packages sold",salesActive:"Active packages",amount:"Amount",period:"Period",source:"Source",srcAdmin:"Admin",srcOnline:"Online",noSales:"No sales yet.",paySetH:"Payment settings",freeLimit:"Number of free tests",planN:"Package {n}",days:"Days",price:"Price (AMD)",payContact:"Payment instructions for participants",payContactPh:"E.g.: transfer the amount via Idram or card and message me…",e_need_payment:"Free tests used up. Please choose a package.",usrSearch:"Search by name, username or email…",fAllU:"All",fActive:"Active",fBlocked:"Suspended",status:"Status",activeS:"Active",blockedS:"Suspended",block:"Suspend",unblock:"Restore",delUser:"Delete",showRes:"Results",blockT:"Suspend participant?",blockB:"{n} won’t be able to log in or take the test until you restore them. Their results are kept.",unblockT:"Restore participant?",unblockB:"{n} will be able to log in again.",delUserT:"Delete participant?",delUserB:"{n}’s account and all their results will be deleted permanently. This can’t be undone.",blockedOk:"Participant suspended",unblockedOk:"Participant restored",lastTest:"Last test",usersCount:"Showing {a} / {t}",e_blocked:"Your account is suspended. Please contact the admin.",e_no_user:"Participant not found.",print:"Print",pdf:"Download PDF",share:"Share",pdfMaking:"Preparing PDF…",pdfFail:"Could not create the PDF",reportTitle:"Test result report",rName:"Full name",rUser:"Username",rEmail:"Email",rStart:"Started",rEnd:"Finished",rDur:"Duration",rMin:"{m} min",rQs:"Number of questions",rWeight:"Weight per question",rScore:"Total score",rPass:"Pass mark",rResult:"Outcome",rPassed:"Passed",rFailed:"Not passed",colNo:"#",colQ:"Question",colChosen:"Participant answer",colCorrect:"Correct answer",colPts:"Points",noAnswer:"No answer",generated:"Generated: {d}",trH:"Translations",trHint:"Fill these in so participants see the question in Russian or English. Options match the Armenian ones in the same order; the correct answer is the same. If empty, the Armenian text is shown.",trText:"Question text",trOpts:"Options",trExpl:"Explanation",trMismatch:"{n} question(s) have a different number of translated options than the original; those options won’t be saved.",title:"Procurement Specialist Exam Test",subtitle:"Exam preparation system",navHome:"Home",navAdmin:"Admin",navOut:"Log out",
 heroH:"Check how ready you are for the procurement specialist exam",heroP:"Register, log in and take the test. Each participant gets questions picked at random from the whole bank, and at the end you see how many you got right, your percentage and explanations for your mistakes.",factQ:"questions per test",factR:"score at the end",
 login:"Log in",register:"Register",username:"Username",password:"Password",doLogin:"Log in",fullName:"Full name",email:"Email",unameHint:"(Latin letters, digits, _ . -, 3–30 chars)",pwHint:"(at least 6 characters)",password2:"Repeat password",newsOk:"I agree to receive news by email",doRegister:"Register",pwMismatch:"Passwords do not match.",
 emailNeedH:"Add your email address",emailNeedP:"We need your email so you don't miss news about the exam and the question bank.",myContact:"My email",save:"Save",saved:"Saved",changePw:"Change password",pwCurrent:"Current password",pwNew:"New password",pwChanged:"Password changed",
@@ -541,6 +621,9 @@ function ask(title, body) {
     $("mYes").onclick = () => done(true); $("mNo").onclick = () => done(false); $("mYes").focus();
   });
 }
+let TG = "lutdavtian";
+function setTg(v) { if (v) TG = String(v).replace(/^@/, ""); for (const id of ["tgLink","tgLink2"]) $(id).href = "https://t.me/" + encodeURIComponent(TG); }
+rpc("contact_info").then(c => setTg(c && c.tg)).catch(() => {});
 const fmtAmd = a => Number(a).toLocaleString("ru-RU").replace(/\u00a0/g, " ") + " ֏";
 const fmtDay = d => d ? new Date(d).toLocaleDateString(t("loc"), {year:"numeric",month:"2-digit",day:"2-digit"}) : "";
 const fmtDate = d => d ? new Date(d).toLocaleString(t("loc"), {year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
@@ -555,6 +638,7 @@ function applyLang() {
   document.querySelectorAll(".qo").forEach(i => i.placeholder = t("optPh"));
   $("qfTitle").textContent = editId ? t("editQ", {n:QS.findIndex(q => q.id === editId) + 1}) : t("newQ");
   if ($("qTrBody").children.length) syncTrKeep();
+  if (ME) afterMe();
   rerender();
 }
 $("lang").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; LANG = b.dataset.l; try { localStorage.setItem("gnum_lang", LANG); } catch(x) {} applyLang(); };
@@ -563,7 +647,7 @@ function rerender() {
   if (VIEW === "home" && ME) renderHome();
   if (VIEW === "exam" && EX) renderQ();
   if (VIEW === "result" && RES) renderResult(RES, true);
-  if (VIEW === "admin") { renderQs(); renderRes(); renderUsers(); renderSales(); fillPaySet(); }
+  if (VIEW === "admin") { renderQs(); renderRes(); renderUsers(); renderSales(); fillPaySet(); renderReceipts(); renderFb(); }
 }
 
 function show(v) {
@@ -594,8 +678,9 @@ $("navAdmin").onclick = () => goAdmin();
 
 /* ---------- home ---------- */
 let HIST = [];
+function afterMe() { setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
 async function goHome() {
-  ME = await rpc("me", {p_token:T()});
+  ME = await rpc("me", {p_token:T()}); afterMe();
   $("me1").value = ME.email || ""; $("meNews").checked = !!ME.news_ok;
   show("home"); renderHome();
   HIST = await rpc("my_attempts", {p_token:T()}); renderHome();
@@ -611,6 +696,9 @@ function renderHome() {
   $("hStart").textContent = ME.open_attempt ? t("resume") : locked ? t("choosePlan") : t("start");
   $("hStart").disabled = ME.bank === 0 && !locked;
   $("hStart").dataset.locked = locked ? "1" : "";
+  const pl = ME.pay_last;
+  $("payNote").classList.toggle("hidden", ME.is_admin || !(ME.pay_pending > 0 || (pl && pl.status === "rejected")));
+  $("payNote").textContent = ME.pay_pending > 0 ? t("payPending") : t("payRejected");
   $("plansCard").classList.toggle("hidden", !!ME.is_admin);
   $("plansP").textContent = t("plansP", {l:lim});
   const plans = Array.isArray(ME.plans) ? ME.plans : [];
@@ -621,17 +709,66 @@ function renderHome() {
 }
 $("hHist").onclick = e => { const b = e.target.closest("[data-r]"); if (b) openResult(b.dataset.r); };
 $("hStart").onclick = () => { if ($("hStart").dataset.locked) $("plansCard").scrollIntoView({behavior:"smooth"}); else startExam(); };
+let PAYPLAN = 0, RCIMG = null;
 $("plansList").onclick = e => {
   const b = e.target.closest("[data-plan]"); if (!b) return;
-  const p = ME.plans[Number(b.dataset.plan)];
-  $("payPlan").textContent = t("payPlan", {p:t("planDays", {d:p.days}), a:fmtAmd(p.price)});
-  const c = (ME.pay_contact || "").trim();
-  $("payMsg").textContent = c ? t("payManual") : t("payNoContact");
-  $("payContact").textContent = c;
-  $("payUser").textContent = t("payUser", {u:ME.username});
+  PAYPLAN = Number(b.dataset.plan); const p = ME.plans[PAYPLAN];
+  $("payPlan").textContent = t("planDays", {d:p.days}) + " · " + t("planUnl", {d:p.days});
+  $("payAmt").textContent = fmtAmd(p.price);
+  const idr = String(ME.pay_idram || ""), crd = String(ME.pay_card || "");
+  $("idramNum").textContent = idr; $("qrImg").classList.toggle("hidden", idr !== "661108042");
+  $("cardNum").textContent = crd.replace(/\D/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
+  $("payExtra").textContent = (ME.pay_contact || "").trim();
+  $("rcName").value = ME.full_name || ""; $("rcEmail").value = ME.email || ""; $("rcMsg").value = ""; $("rcFile").value = ""; RCIMG = null;
+  $("rcPrev").style.display = "none"; $("rcErr").textContent = "";
+  $("payForm").classList.remove("hidden"); $("payDone").classList.add("hidden");
   $("payM").classList.remove("hidden"); $("payClose").focus();
 };
+$("payM").addEventListener("click", async e => {
+  const c = e.target.closest("[data-copy]"); if (!c) return;
+  const v = c.dataset.copy === "idram" ? String(ME.pay_idram) : String(ME.pay_card).replace(/\D/g, "");
+  try { await navigator.clipboard.writeText(v); toast(t("copiedS")); } catch(x) { toast(v); }
+});
+function shrinkImage(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      let w = img.naturalWidth, hh = img.naturalHeight; const m = 1600, s = Math.min(1, m / Math.max(w, hh));
+      w = Math.round(w * s); hh = Math.round(hh * s);
+      const cv = document.createElement("canvas"); cv.width = w; cv.height = hh;
+      const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, w, hh); cx.drawImage(img, 0, 0, w, hh);
+      URL.revokeObjectURL(url);
+      let q = 0.82, d = cv.toDataURL("image/jpeg", q);
+      while (d.length > 2300000 && q > 0.3) { q -= 0.12; d = cv.toDataURL("image/jpeg", q); }
+      ok(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error(t("e_bad_image"))); };
+    img.src = url;
+  });
+}
+$("rcFile").onchange = async () => {
+  const f = $("rcFile").files[0]; RCIMG = null; $("rcPrev").style.display = "none"; $("rcErr").textContent = "";
+  if (!f) return;
+  try { RCIMG = await shrinkImage(f); $("rcPrev").src = RCIMG; $("rcPrev").style.display = "block"; } catch(x) { $("rcErr").textContent = x.message; }
+};
+$("fRc").onsubmit = async e => {
+  e.preventDefault(); $("rcErr").textContent = "";
+  if (!RCIMG) { $("rcErr").textContent = t("needImage"); return; }
+  $("rcSend").disabled = true; $("rcSend").textContent = t("sending");
+  try {
+    await rpc("submit_receipt", {p_token:T(), p_plan:PAYPLAN, p_method:document.querySelector("[name=rcm]:checked").value, p_name:$("rcName").value, p_email:$("rcEmail").value, p_message:$("rcMsg").value, p_image:RCIMG});
+    $("payForm").classList.add("hidden"); $("payDone").classList.remove("hidden");
+    ME.pay_pending = (ME.pay_pending || 0) + 1; renderHome();
+  } catch(x) { $("rcErr").textContent = x.message; }
+  $("rcSend").disabled = false; $("rcSend").textContent = t("sendReceipt");
+};
 $("payClose").onclick = () => $("payM").classList.add("hidden");
+$("imgClose").onclick = () => $("imgM").classList.add("hidden");
+$("fFb").onsubmit = async e => {
+  e.preventDefault(); $("fbErr").textContent = "";
+  try { await rpc("send_feedback", {p_token:T(), p_kind:document.querySelector("[name=fbk]:checked").value, p_message:$("fbMsg").value}); $("fbMsg").value = ""; toast(t("fbSent")); }
+  catch(x) { $("fbErr").textContent = x.message; }
+};
 $("fEmail").onsubmit = async e => {
   e.preventDefault(); $("emErr").textContent = "";
   try { await rpc("set_email", {p_token:T(), p_email:$("me1").value, p_news:$("meNews").checked}); ME.email = $("me1").value.trim().toLowerCase(); ME.news_ok = $("meNews").checked; renderHome(); toast(t("saved")); }
@@ -807,14 +944,14 @@ function tab(x) {
 }
 async function goAdmin(x) {
   try {
-    ME = await rpc("me", {p_token:T()});
+    ME = await rpc("me", {p_token:T()}); afterMe();
     if (!ME.is_admin) return goHome();
     show("admin"); tab(x || "aQ");
     $("stN").value = ME.per_exam; $("stM").value = ME.minutes; $("stP").value = ME.pass_percent;
     if (!$("qOpts").children.length) resetQForm();
     fillPaySet();
-    [QS, RS, US, SL] = await Promise.all([rpc("admin_questions", {p_token:T()}), rpc("admin_results", {p_token:T()}), rpc("admin_users", {p_token:T()}), rpc("admin_sales", {p_token:T()})]);
-    renderQs(); renderRes(); renderUsers(); renderStats(); renderSales();
+    [QS, RS, US, SL, PY, FB] = await Promise.all([rpc("admin_questions", {p_token:T()}), rpc("admin_results", {p_token:T()}), rpc("admin_users", {p_token:T()}), rpc("admin_sales", {p_token:T()}), rpc("admin_payments", {p_token:T()}), rpc("admin_feedback", {p_token:T()})]);
+    renderQs(); renderRes(); renderUsers(); renderStats(); renderSales(); renderReceipts(); renderFb();
   } catch(x) { toast(x.message); }
 }
 function renderStats() {
@@ -1013,26 +1150,59 @@ function renderUsers() {
   $("usrCount").textContent = t("usersCount", {a:list.length, t:US.length});
   $("usrList").innerHTML = list.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("email"))}</th><th>${esc(t("registered"))}</th><th>${esc(t("tests"))}</th><th>${esc(t("best"))}</th><th>${esc(t("pkg"))}</th><th>${esc(t("status"))}</th><th></th></tr></thead><tbody>${list.map(u => `<tr style="${u.blocked ? "background:var(--red2)" : ""}"><td><b>${esc(u.full_name)}</b><br><span class="small mute">${esc(u.username)}</span></td><td>${esc(u.email || "–")}<br><span class="small mute">${esc(t("news"))}: ${esc(t(u.news_ok ? "yes" : "no"))}</span></td><td>${esc(fmtDate(u.created_at))}</td><td>${u.attempts}${u.last ? `<br><span class="small mute">${esc(fmtDate(u.last))}</span>` : ""}</td><td>${u.best === null ? "–" : esc(u.best) + "%"}</td><td>${u.is_admin ? "–" : u.sub_until ? `<span class="pill pass">${esc(t("until", {d:fmtDay(u.sub_until)}))}</span>` : esc(t("freeUsed", {u:u.used, l:ME.free_limit}))}</td><td>${u.is_admin ? `<span class="pill pass">${esc(t("admin"))}</span>` : u.blocked ? `<span class="pill fail">${esc(t("blockedS"))}</span>` : `<span class="pill pass">${esc(t("activeS"))}</span>`}</td><td><div class="tools" style="margin:0">${u.attempts ? `<button class="btn ghost sm" data-ures="${esc(u.username)}">${esc(t("showRes"))}</button>` : ""}${u.is_admin ? "" : (ME.plans || []).map((p, i) => `<button class="btn sm" data-ugr="${esc(u.username)}" data-p="${i}">${esc(t("grant", {d:p.days}))}</button>`).join("") + (u.sub_until ? `<button class="btn ghost sm" data-urev="${esc(u.username)}">${esc(t("revoke"))}</button>` : "") + (!u.sub_until && u.used > 0 ? `<button class="btn ghost sm" data-ufree="${esc(u.username)}">${esc(t("resetFree"))}</button>` : "")}${u.is_admin ? "" : `<button class="btn ghost sm" data-ublk="${esc(u.username)}" data-v="${u.blocked ? 0 : 1}">${esc(t(u.blocked ? "unblock" : "block"))}</button><button class="btn danger sm" data-udel="${esc(u.username)}">${esc(t("delUser"))}</button>`}</div></td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("nothing"))}</p>`;
 }
-let SL = [];
+let SL = [], PY = [], FB = [];
+function renderReceipts() {
+  if (!ME) return;
+  const st = s => s === "pending" ? `<span class="pill pend">${esc(t("pending"))}</span>` : s === "approved" ? `<span class="pill pass">${esc(t("approvedS"))}</span>` : `<span class="pill fail">${esc(t("rejectedS"))}</span>`;
+  $("rcList").innerHTML = PY.length ? PY.map(x => `<div class="rcrow"><div class="t"><b>${esc(x.name || x.full_name)}</b> <span class="small mute">(${esc(x.username)})</span> ${st(x.status)}<br><span class="small">${esc(x.email || "–")} · ${esc(t("planDays", {d:x.days}))} · <b>${esc(fmtAmd(x.amount))}</b> · ${esc(x.method === "card" ? t("card") : "Idram")}</span><br><span class="small mute">${esc(fmtDate(x.created_at))}</span>${x.message ? `<div class="msgq">${esc(x.message)}</div>` : ""}</div><div class="tools" style="margin:0">${x.has_image ? `<button class="btn ghost sm" data-pimg="${esc(x.id)}">${esc(t("viewImg"))}</button>` : ""}${x.status === "pending" ? `<button class="btn sm" data-pok="${esc(x.id)}">${esc(t("approve"))}</button><button class="btn danger sm" data-pno="${esc(x.id)}">${esc(t("reject"))}</button>` : ""}</div></div>`).join("") : `<p class="mute">${esc(t("noReceipts"))}</p>`;
+}
+$("rcList").onclick = async e => {
+  const im = e.target.closest("[data-pimg]"), ok = e.target.closest("[data-pok]"), no = e.target.closest("[data-pno]");
+  try {
+    if (im) { const d = await rpc("admin_payment_image", {p_token:T(), p_id:im.dataset.pimg}); if (d && /^data:image\/(jpeg|png|webp);base64,/.test(d)) { $("imgBig").src = d; $("imgM").classList.remove("hidden"); } return; }
+    const id = (ok || no)?.dataset.pok || (ok || no)?.dataset.pno; if (!id) return;
+    const x = PY.find(p => p.id === id);
+    if (ok && !(await ask(t("approveT"), t("approveB", {n:x.name || x.full_name, d:x.days, a:fmtAmd(x.amount)})))) return;
+    if (no && !(await ask(t("rejectT"), t("rejectB")))) return;
+    await rpc("admin_review_payment", {p_token:T(), p_id:id, p_approve:!!ok});
+    toast(t(ok ? "approvedOk" : "rejectedOk"));
+    [PY, SL, US] = await Promise.all([rpc("admin_payments", {p_token:T()}), rpc("admin_sales", {p_token:T()}), rpc("admin_users", {p_token:T()})]);
+    renderReceipts(); renderSales(); renderUsers(); refreshBadge();
+  } catch(x) { toast(x.message); }
+};
+function renderFb() {
+  if (!ME) return;
+  $("fbList").innerHTML = FB.length ? FB.map(f => `<div class="rcrow" style="${f.status === "new" ? "" : "opacity:.7"}"><div class="t"><span class="pill ${f.kind === "complaint" ? "fail" : "pass"}">${esc(t(f.kind === "complaint" ? "fbComp" : "fbSugg"))}</span> ${f.status === "new" ? `<span class="pill pend">${esc(t("fbNew"))}</span>` : ""} <b>${esc(f.full_name || "–")}</b> <span class="small mute">${esc(f.username || "")} · ${esc(f.email || "")}</span><br><span class="small mute">${esc(fmtDate(f.created_at))}</span><div class="msgq">${esc(f.message)}</div></div><div class="tools" style="margin:0"><button class="btn ghost sm" data-fbs="${esc(f.id)}" data-v="${f.status === "new" ? "done" : "new"}">${esc(t(f.status === "new" ? "markDone" : "markNew"))}</button><button class="btn danger sm" data-fbd="${esc(f.id)}">${esc(t("delUser"))}</button></div></div>`).join("") : `<p class="mute">${esc(t("noFb"))}</p>`;
+}
+$("fbList").onclick = async e => {
+  const s = e.target.closest("[data-fbs]"), d = e.target.closest("[data-fbd]");
+  try {
+    if (s) await rpc("admin_feedback_set", {p_token:T(), p_id:s.dataset.fbs, p_status:s.dataset.v});
+    else if (d) { if (!(await ask(t("delFbT"), ""))) return; await rpc("admin_feedback_set", {p_token:T(), p_id:d.dataset.fbd, p_status:"delete"}); }
+    else return;
+    FB = await rpc("admin_feedback", {p_token:T()}); renderFb(); refreshBadge();
+  } catch(x) { toast(x.message); }
+};
+async function refreshBadge() { try { ME = await rpc("me", {p_token:T()}); afterMe(); } catch(x) {} }
 function renderSales() {
   if (!ME) return;
   const now = Date.now();
   $("slTot").textContent = fmtAmd(SL.reduce((s, x) => s + Number(x.amount), 0));
   $("slCnt").textContent = SL.length;
   $("slAct").textContent = SL.filter(x => new Date(x.ends_at) > now && new Date(x.starts_at) <= now).length;
-  $("slList").innerHTML = SL.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("pkg"))}</th><th>${esc(t("amount"))}</th><th>${esc(t("period"))}</th><th>${esc(t("source"))}</th><th>${esc(t("date"))}</th></tr></thead><tbody>${SL.map(x => `<tr><td><b>${esc(x.full_name)}</b><br><span class="small mute">${esc(x.username)}</span></td><td>${esc(t("planDays", {d:x.days}))}</td><td>${esc(fmtAmd(x.amount))}</td><td>${esc(fmtDay(x.starts_at))} – ${esc(fmtDay(x.ends_at))}</td><td>${esc(t(x.source === "admin" ? "srcAdmin" : "srcOnline"))}</td><td>${esc(fmtDate(x.created_at))}</td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("noSales"))}</p>`;
+  $("slList").innerHTML = SL.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("pkg"))}</th><th>${esc(t("amount"))}</th><th>${esc(t("period"))}</th><th>${esc(t("source"))}</th><th>${esc(t("date"))}</th></tr></thead><tbody>${SL.map(x => `<tr><td><b>${esc(x.full_name)}</b><br><span class="small mute">${esc(x.username)}</span></td><td>${esc(t("planDays", {d:x.days}))}</td><td>${esc(fmtAmd(x.amount))}</td><td>${esc(fmtDay(x.starts_at))} – ${esc(fmtDay(x.ends_at))}</td><td>${esc(t(x.source === "admin" ? "srcAdmin" : x.source === "receipt" ? "srcReceipt" : "srcOnline"))}</td><td>${esc(fmtDate(x.created_at))}</td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("noSales"))}</p>`;
 }
 function fillPaySet() {
   $("pyFree").value = ME.free_limit;
   const plans = Array.isArray(ME.plans) ? ME.plans : [];
   $("pyPlans").innerHTML = plans.map((p, i) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div><label>${esc(t("planN", {n:i + 1}))} — ${esc(t("days"))}</label><input type="number" min="1" max="3660" class="pyD" value="${Number(p.days)}" required></div><div><label>${esc(t("price"))}</label><input type="number" min="0" max="10000000" class="pyP" value="${Number(p.price)}" required></div></div>`).join("");
-  $("pyContact").value = ME.pay_contact || "";
+  $("pyContact").value = ME.pay_contact || ""; $("pyIdram").value = ME.pay_idram || ""; $("pyCard").value = ME.pay_card || ""; $("pyTg").value = ME.tg || "";
 }
 $("fPay").onsubmit = async e => {
   e.preventDefault(); $("pyErr").textContent = "";
   const ds = [...document.querySelectorAll(".pyD")], ps = [...document.querySelectorAll(".pyP")];
   const plans = ds.map((d, i) => ({code:(ME.plans[i] && ME.plans[i].code) || ("p" + i), days:Number(d.value), price:Number(ps[i].value)}));
-  try { await rpc("admin_pay_settings", {p_token:T(), p_free:Number($("pyFree").value), p_plans:plans, p_contact:$("pyContact").value}); ME = await rpc("me", {p_token:T()}); fillPaySet(); renderUsers(); toast(t("setSaved")); }
+  try { await rpc("admin_pay_settings", {p_token:T(), p_free:Number($("pyFree").value), p_plans:plans, p_contact:$("pyContact").value}); await rpc("admin_contact_settings", {p_token:T(), p_idram:$("pyIdram").value, p_card:$("pyCard").value, p_tg:$("pyTg").value}); ME = await rpc("me", {p_token:T()}); afterMe(); fillPaySet(); renderUsers(); toast(t("setSaved")); }
   catch(x) { $("pyErr").textContent = x.message; }
 };
 $("usrSearch").oninput = renderUsers;
