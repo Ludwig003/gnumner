@@ -350,8 +350,8 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
 .exw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center;background:#0b1210;color:#fff;border-radius:18px;padding:18px 22px;margin-bottom:20px}
 .exw .lbl{color:#9fb3ac;font-size:13px;font-weight:600}
 .exw .dt{font-size:clamp(19px,2.4vw,24px);font-weight:700}
-.exw .num{grid-row:1/3;grid-column:2;text-align:center;min-width:120px;border-radius:14px;padding:8px 14px;background:#c62828;transition:transform .3s}
-.exw .num.ok{background:var(--acc)}
+.exw .num{color:#fff!important;grid-row:1/3;grid-column:2;text-align:center;min-width:120px;border-radius:14px;padding:8px 14px;background:#c62828;transition:transform .3s}
+.exw .num.has{background:var(--acc)}
 .exw .num b{display:block;font-size:46px;line-height:1.05;font-variant-numeric:tabular-nums}
 .exw .num span{font-size:12.5px;opacity:.9}
 .exw .num.flash{transform:scale(1.12)}
@@ -1141,8 +1141,9 @@ function renderExw() {
   const ev = EXS.events || [], nx = ev[0], fresh = EXS.checked_at && (Date.now() - new Date(EXS.checked_at).getTime()) < 120000 && EXS.source === "auto";
   const meta = !EXS.checked_at ? "" : EXS.source === "manual" ? t("exManual", {d:fmtDate(EXS.checked_at)}) : fresh ? t("exAgo", {s:ago(EXS.checked_at)}) : t("exOld", {d:fmtDate(EXS.checked_at)});
   const html = nx ? `<div><div class="lbl">${esc(t("exNext"))}</div><div class="dt">${esc(longDay(nx.date))}</div></div>
-    <div class="num${nx.count > 0 ? " ok" : ""}" data-n><b>${Number(nx.count)}</b><span>${esc(t("exSeats"))}</span></div>
-    <div class="meta"><span class="ld${fresh ? " on" : ""}"></span>${fresh ? `<b>${esc(t("exLive"))}</b> ·` : ""} <span>${esc(meta)}</span> · <span class="st">${esc(t(nx.count > 0 ? "exOpen" : "exFull"))}</span> · <a href="#" data-go="howto" data-anchor="howto-live">${esc(t("exReg"))}</a></div>
+    <div class="num${nx.count > 0 ? " has" : ""}" data-n><b>${Number(nx.count)}</b><span>${esc(t("exSeats"))}</span></div>
+    <div class="meta"><span class="ld${fresh ? " on" : ""}"></span>${fresh ? `<b>${esc(t("exLive"))}</b>` : ""}<span>${esc(meta)}</span></div>
+    <div class="meta" style="grid-column:1/-1;gap:6px 14px"><span class="st">${esc(t(nx.count > 0 ? "exOpen" : "exFull"))}</span><a href="#" data-go="howto" data-anchor="howto-live">${esc(t("exReg"))}</a></div>
     ${ev.length > 1 ? `<div class="more">${esc(t("exMore"))}: ${ev.slice(1).map(e => `${esc(longDay(e.date))} — ${Number(e.count)}`).join(" · ")}</div>` : ""}`
     : `<div><div class="lbl">${esc(t("exNext"))}</div><div class="dt" style="font-size:17px">${esc(t("exNone"))}</div></div><div class="meta" style="grid-column:1/-1"><span class="ld${fresh ? " on" : ""}"></span><span>${esc(meta)}</span></div>`;
   const key = nx ? nx.date + ":" + nx.count : "none";
