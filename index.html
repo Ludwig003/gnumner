@@ -1864,17 +1864,17 @@ function renderQ() {
   $("eProg").style.width = (100 * done / qs.length) + "%";
   $("eNum").textContent = t("qOf", {i:cur + 1, t:qs.length});
   const lq = loc(q); $("eText").textContent = lq.text;
-  const lt = t("letters"), ck = EX.mode === "practice" ? CHK[q.id] : null, ch = ans[q.id];
+  const lt = t("letters"), ck = INSTANT() ? CHK[q.id] : null, ch = ans[q.id];
   $("eOpts").innerHTML = order[q.id].map((oi, k) => { const cls = ck ? (oi === ck.correct ? " c" : oi === ch ? " w" : "") : (ch === oi ? " on" : ""); return `<button class="opt${cls}" data-o="${oi}"${ck ? " disabled" : ""}><span class="l">${esc(lt[k] || k + 1)}</span><span>${esc(lq.options[oi])}</span></button>`; }).join("");
   if (ck) {
     const ex = loc({text:"", options:[], explanation:ck.explanation, tr:ck.tr}).explanation, ok = ch === ck.correct;
     $("eFb").className = "feedback " + (ok ? "ok" : "no");
     $("eFb").innerHTML = `<b>${esc(ok ? "✓ " + t("fbRight") : "✗ " + t("fbWrong") + " " + lq.options[ck.correct])}</b>${ex ? `<div class="ex"><b>${esc(t("explanation"))}:</b> ${esc(ex)}</div>` : ""}`;
   } else $("eFb").className = "feedback hidden";
-  $("lgN").classList.toggle("hidden", EX.mode === "practice"); $("lgP").classList.toggle("hidden", EX.mode !== "practice");
+  $("lgN").classList.toggle("hidden", INSTANT()); $("lgP").classList.toggle("hidden", !INSTANT());
   $("ePrev").textContent = t("prev"); $("ePrev").disabled = cur === 0;
   $("eNext").textContent = cur === qs.length - 1 ? t("finish") : t("next");
-  $("eDots").innerHTML = qs.map((x, i) => `<button data-i="${i}" class="${EX.mode === "practice" && CHK[x.id] ? (ans[x.id] === CHK[x.id].correct ? "ok" : "bad") : ans[x.id] !== undefined ? "a" : (tried ? "miss" : "")}${i === cur ? " cur" : ""}" aria-label="${esc(t("qOf", {i:i + 1, t:qs.length}))}">${i + 1}</button>`).join("");
+  $("eDots").innerHTML = qs.map((x, i) => `<button data-i="${i}" class="${INSTANT() && CHK[x.id] ? (ans[x.id] === CHK[x.id].correct ? "ok" : "bad") : ans[x.id] !== undefined ? "a" : (tried ? "miss" : "")}${i === cur ? " cur" : ""}" aria-label="${esc(t("qOf", {i:i + 1, t:qs.length}))}">${i + 1}</button>`).join("");
   if (tried) {
     $("eWarn").classList.toggle("hidden", !miss.length);
     $("eWarn").textContent = t("mustAnswer", {n:miss.length});
@@ -1882,7 +1882,7 @@ function renderQ() {
 }
 $("eOpts").onclick = async e => {
   const b = e.target.closest("[data-o]"); if (!b || b.disabled) return;
-  if (EX.mode === "practice") {
+  if (INSTANT()) {
     const q = EX.questions[cur], ch = Number(b.dataset.o);
     $("eOpts").querySelectorAll("button").forEach(x => x.disabled = true); b.classList.add("pick");
     try { const r = await rpc("check_answer", {p_token:T(), p_attempt:EX.id, p_qid:q.id, p_choice:ch}); ans[q.id] = Number(r.chosen); CHK[q.id] = {correct:r.correct, explanation:r.explanation, tr:r.tr}; }
@@ -1898,8 +1898,9 @@ $("eOpts").onclick = async e => {
   advTimer = setTimeout(() => { if (EX && cur === from && VIEW === "exam") { cur = nx; renderQ(); } }, 380);
 };
 let advTimer = null;
+function INSTANT() { return !!EX && (EX.mode === "practice" || EX.mode === "review"); }
 function queueSave() {
-  if (EX.mode === "practice") return;
+  if (INSTANT()) return;
   $("eSaved").textContent = t("savingA"); clearTimeout(saveTimer);
   saveTimer = setTimeout(async () => { try { await rpc("save_answers", {p_token:T(), p_attempt:EX.id, p_answers:ans}); $("eSaved").textContent = t("savedA"); } catch(x) { $("eSaved").textContent = t("saveFail"); } }, 700);
 }
