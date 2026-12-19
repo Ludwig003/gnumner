@@ -4,6 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Գնումների մասնագետի քննական թեստ</title>
+<meta name="description" content="Գնումների համակարգողի որակավորման քննության նախապատրաստում՝ քննական թեստ իրական պայմաններով, ուսուցում բացատրություններով, սխալների կրկնություն և օրվա 10 հարց։">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="theme-color" content="#0b1210">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gnumner.online">
+<meta property="og:url" content="https://gnumner.online/">
+<meta property="og:title" content="Գնումների մասնագետի քննական թեստ — gnumner.online">
+<meta property="og:description" content="Պատրաստվեք գնումների համակարգողի որակավորման քննությանը իրական պայմաններով՝ քննական թեստ, ուսուցում, սխալների կրկնություն։">
+<meta property="og:image" content="https://gnumner.online/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="gnumner.online — քննական համակարգ">
+<meta property="og:locale" content="hy_AM">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Գնումների մասնագետի քննական թեստ — gnumner.online">
+<meta name="twitter:description" content="Պատրաստվեք գնումների համակարգողի որակավորման քննությանը իրական պայմաններով։">
+<meta name="twitter:image" content="https://gnumner.online/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -442,6 +463,12 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
 <section id="profile" class="hidden page"><div class="wrap">
   <h1 data-i="pfH">Անձնական էջ</h1>
   <p class="mute" id="pfSince"></p>
+  <div class="card avcard" style="margin-bottom:20px">
+    <div class="avbig av" id="pfAv"></div>
+    <div><h3 data-i="avH" style="margin:0 0 4px"></h3><p class="small mute" data-i="avHint" style="margin:0 0 10px"></p>
+      <div class="tools" style="margin:0"><label class="btn sm" for="pfAvIn" style="margin:0;display:inline-flex;align-items:center" data-i="avPick"></label><input type="file" id="pfAvIn" accept="image/*" class="hidden"><button type="button" class="btn ghost sm" id="pfAvDel" data-i="avDel"></button></div>
+      <div class="err" id="pfAvErr"></div></div>
+  </div>
   <div class="card" style="margin-bottom:20px;border:2px solid var(--blue);background:#f3f6fd">
     <h3 data-i="declH"></h3>
     <p class="small mute" data-i="declP"></p>
@@ -561,7 +588,6 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
       <div class="row">
         <div><b id="rC" class="ok"></b><span data-i="correct">ճիշտ</span></div>
         <div><b id="rW" style="color:var(--red)"></b><span data-i="wrong">սխալ</span></div>
-        <div><b id="rS" style="color:var(--org)"></b><span data-i="skipped">անպատասխան</span></div>
         <div><b id="rT"></b><span data-i="total">ընդամենը</span></div>
       </div>
       <p class="small mute" id="rWhen"></p>
@@ -573,11 +599,10 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
       </div>
     </div>
   </div>
-  <p class="small mute" style="margin-top:20px" data-i="whyHint"></p>
   <div class="filt">
     <button class="btn sm" data-f="all" data-i="fAll">Բոլորը</button>
     <button class="btn ghost sm" data-f="bad" data-i="fBad">Միայն սխալները</button>
-    <button class="btn ghost sm" data-f="skip" data-i="fSkip">Անպատասխանները</button>
+
   </div>
   <div id="rList"></div>
 </div></section>
@@ -614,6 +639,7 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
     <button data-t="aSales" data-i="tabSales">Վճարումներ</button>
     <button data-t="aFb" data-i="tabMsg">Հաղորդագրություններ</button>
     <button data-t="aNt" data-i="tabNotify">Ծանուցումներ</button>
+    <button data-t="aMail" data-i="tabMail">Նամակներ</button>
     <button data-t="aExam" data-i="tabExam">Քննության օրացույց</button>
     <button data-t="aSet" data-i="tabSet">Կարգավորումներ</button>
   </div>
@@ -749,6 +775,31 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
     </div>
   </div>
 
+  <div id="aMail" class="apane hidden">
+    <div class="twocol" style="margin-top:0;align-items:start">
+    <div class="card">
+      <h3 data-i="mailH"></h3><p class="small mute" data-i="mailP" style="margin-top:0"></p>
+      <form id="fBc">
+        <label data-i="mailTo"></label>
+        <div class="mailto">
+          <label class="check"><input type="radio" name="bcw" value="news" checked><span data-i="mailNews"></span></label>
+          <label class="check"><input type="radio" name="bcw" value="all"><span data-i="mailAll"></span></label>
+          <label class="check"><input type="radio" name="bcw" value="verified"><span data-i="mailVer"></span></label>
+          <label class="check"><input type="radio" name="bcw" value="selected"><span data-i="mailSel"></span></label>
+          <label class="check"><input type="radio" name="bcw" value="self"><span data-i="mailSelf"></span></label>
+        </div>
+        <div id="bcSelW" class="hidden"><label for="bcUsers" data-i="mailUsers"></label><input id="bcUsers" list="ntUsers" autocomplete="off" placeholder="anna, vahe2001"></div>
+        <label for="bcSubj" data-i="mailSubj"></label><input id="bcSubj" maxlength="150" required>
+        <label for="bcBody" data-i="mailBody"></label><textarea id="bcBody" rows="9" maxlength="8000" required></textarea>
+        <p class="small mute" data-i="mailLimit"></p>
+        <div class="err" id="bcErr"></div>
+        <button class="btn" id="bcGo" data-i="mailSend"></button>
+      </form>
+    </div>
+    <div class="card"><h3 data-i="mailLog"></h3><div id="bcLog"></div></div>
+    </div>
+  </div>
+
   <div id="aExam" class="apane hidden">
     <div class="card" style="margin-bottom:16px"><h3 data-i="exWatch"></h3><p id="wStat" style="font-weight:600"></p><div id="wList"></div></div>
     <div class="card" style="max-width:520px">
@@ -811,6 +862,10 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
 <style>
 #report{display:none;font:12px/1.45 "Noto Sans Armenian","Noto Sans",Arial,sans-serif;color:#000;background:#fff;width:190mm;padding:0}
 #report h1{font-size:19px;margin:0 0 2px}
+#report .rhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:1.5px solid #c9a45c;padding-bottom:8px;margin-bottom:12px}
+#report .rhead .sub{margin-bottom:0}
+#report .rlogo{width:30mm;height:auto;flex:none}
+#report .foot::after{content:" · gnumner.online"}
 #report .sub{color:#444;margin-bottom:12px}
 #report table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:14px}
 #report th,#report td{border:1px solid #999;padding:5px 6px;vertical-align:top;text-align:start}
@@ -1147,6 +1202,7 @@ body{min-height:100dvh;display:flex;flex-direction:column}.foot{margin-top:auto!
 
 <script>
 {
+const RLOGO = "data:image/png;base64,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";
 const SB_URL = "https://dqyojmpixymmfialupxo.supabase.co";
 const SB_KEY = "sb_publishable__jS3j3eIuN80UawICz905Q_lmgP3V5n";
 const $ = id => document.getElementById(id);
@@ -1157,11 +1213,11 @@ hy:{fcCol:"AI կանխատեսում",fcNoData:"քիչ տվյալ ({n}/20)",fcSu
 heroH:"Պատրաստվեք քննությանը իրական պայմաններով",heroP:"Քննական թեստ, ուսուցում բացատրություններով, սխալների կրկնություն և օրվա 10 հարցը՝ պաշտոնական հարցաշարի հիման վրա։",factQ:"հարց ամեն թեստում",factR:"արդյունք վերջում",
 login:"Մուտք",register:"Գրանցում",username:"Մուտքանուն",password:"Գաղտնաբառ",doLogin:"Մուտք գործել",fullName:"Անուն, ազգանուն",email:"Էլ. հասցե",unameHint:"(լատինատառ, թվեր, _ . -, 3–30 նիշ)",pwHint:"(առնվազն 8 նիշ)",password2:"Կրկնեք գաղտնաբառը",newsOk:"Համաձայն եմ էլ. փոստով ստանալ նորություններ",doRegister:"Գրանցվել",pwMismatch:"Գաղտնաբառերը չեն համընկնում։",
 emailNeedH:"Լրացրեք ձեր էլ. հասցեն",emailNeedP:"Էլ. հասցեն պետք է, որպեսզի բաց չթողնեք քննության և հարցաշարի նորությունները։",myContact:"Իմ էլ. հասցեն",save:"Պահպանել",saved:"Պահպանված է",changePw:"Փոխել գաղտնաբառը",pwCurrent:"Ընթացիկ գաղտնաբառ",pwNew:"Նոր գաղտնաբառ",pwChanged:"Գաղտնաբառը փոխվեց",
-welcome:"Բարի գալուստ, {n}",bankEmpty:"Հարցաշարը դեռ դատարկ է։",info:"Թեստը բաղկացած է {n} պատահական հարցից ({b} հարցանոց բանկից)։ ",infoTime:"Ժամանակը՝ {m} րոպե։ ",infoNoTime:"Ժամանակի սահմանափակում չկա։ ",infoPass:"Անցողիկ շեմը՝ {p}%։",start:"Սկսել թեստը",resume:"Շարունակել չավարտված թեստը",myResults:"Իմ արդյունքները",noResults:"Դեռ թեստ չեք հանձնել։",date:"Ամսաթիվ",view:"Դիտել",
+welcome:"Բարի գալուստ, {n}",bankEmpty:"Հարցաշարը դեռ դատարկ է։",info:"Թեստը բաղկացած է {n} պատահական հարցից ({b} հարցանոց հարցաշարից)։ ",infoTime:"Ժամանակը՝ {m} րոպե։ ",infoNoTime:"Ժամանակի սահմանափակում չկա։ ",infoPass:"Անցողիկ շեմը՝ {p}%։",start:"Սկսել թեստը",resume:"Շարունակել չավարտված թեստը",myResults:"Իմ արդյունքները",noResults:"Դեռ թեստ չեք հանձնել։",date:"Ամսաթիվ",view:"Դիտել",
 answered:"{a} / {t} պատասխանված",qOf:"Հարց {i} / {t}",prev:"← Նախորդ",next:"Հաջորդ →",finish:"Ավարտել",questions:"Հարցեր",finishExam:"Ավարտել թեստը",lgAns:"պատասխանված",lgMiss:"բաց թողած",savingA:"Պահպանվում է…",savedA:"Պահպանված է",saveFail:"Չհաջողվեց պահպանել",
 mustAnswer:"Դուք չեք պատասխանել {n} հարցի։ Թեստն ավարտելու համար պատասխանեք բոլոր հարցերին։ Բաց թողած հարցերը նշված են կարմիրով։",confirmFinishT:"Ավարտե՞լ թեստը",confirmFinishB:"Բոլոր հարցերին պատասխանել եք։ Ավարտելուց հետո պատասխանները փոխել հնարավոր չէ։",timeUp:"Ժամանակը սպառվեց",
 resultTitle:"Թեստի արդյունքը",passed:"Անցողիկ շեմը ({p}%) հաղթահարված է",failed:"Անցողիկ շեմը ({p}%) չի հաղթահարվել",correct:"ճիշտ",wrong:"սխալ",skipped:"անպատասխան",total:"ընդամենը",finishedAt:"Ավարտվել է՝ {d}",back:"Վերադառնալ",whyHint:"Կապույտ «?» նշանի վրա պահեք մկնիկը (կամ սեղմեք), որ տեսնեք, թե ինչու է պատասխանը ճիշտ։",fAll:"Բոլորը",fBad:"Միայն սխալները",fSkip:"Անպատասխանները",stOk:"Ճիշտ",stBad:"Սխալ",stSkip:"Անպատասխան",emptyGroup:"Այս խմբում հարցեր չկան։",whyCorrect:"Ինչու է սա ճիշտ",
-adminH:"Ադմինի վահանակ",stQ:"հարց բանկում",stU:"մասնակից",stA:"հանձնված թեստ",stAvg:"միջին արդյունք",tabQ:"Հարցաշար",tabImp:"Զանգվածային ներմուծում",tabRes:"Արդյունքներ",tabUsers:"Մասնակիցներ",tabSet:"Կարգավորումներ",
+adminH:"Ադմինի վահանակ",stQ:"հարց հարցաշարում",stU:"մասնակից",stA:"հանձնված թեստ",stAvg:"միջին արդյունք",tabQ:"Հարցաշար",tabImp:"Զանգվածային ներմուծում",tabRes:"Արդյունքներ",tabUsers:"Մասնակիցներ",tabSet:"Կարգավորումներ",
 newQ:"Նոր հարց",editQ:"Խմբագրել հարց № {n}",qText:"Հարցի տեքստ",topic:"Թեմա",optional:"(ոչ պարտադիր)",options:"Պատասխանի տարբերակներ",markCorrect:"(նշեք ճիշտը շրջանակով)",addOpt:"+ Տարբերակ",optPh:"Տարբերակ",remove:"Հեռացնել",explanation:"Բացատրություն",explHint:"(ինչու է պատասխանը ճիշտ, օրինակ՝ օրենքի հոդվածը. մասնակիցը կտեսնի վերջում «?»-ի վրա)",saveQ:"Պահպանել հարցը",cancel:"Չեղարկել",qAdded:"Հարցն ավելացվեց",qUpdated:"Հարցը թարմացվեց",
 search:"Որոնել հարցերում…",delSel:"Ջնջել նշվածները",selAll:"Նշել բոլորը",edit:"Խմբագրել",select:"Նշել",nothing:"Ոչինչ չի գտնվել։",bankEmptyAdmin:"Հարցաշարը դատարկ է։ Ավելացրեք հարցեր վերևի ձևով կամ «Զանգվածային ներմուծում» բաժնից։",pickFirst:"Նշեք ջնջվողները",delQT:"Ջնջե՞լ հարցերը",delQB:"Կջնջվի {n} հարց։ Այս գործողությունը հետ բերել հնարավոր չէ։",deleted:"Ջնջված է",
 impH:"Տեղադրել հարցաշարը տեքստով",impP:"Պատճենեք հարցերը Word-ից կամ PDF-ից և տեղադրեք ներքևում, կամ բեռնեք .txt ֆայլ։ Հարցը սկսվում է համարով, տարբերակները՝ տառով։ Ճիշտ տարբերակը նշեք * նշանով վերջում կամ առանձին տողով՝ «Պատասխան: բ»։ «Բացատրություն:» տողով ավելացրեք պատճառաբանությունը։ # նշանով սկսվող տողը սահմանում է թեման հաջորդ հարցերի համար։ Թարգմանությունն ավելացրեք նույն հարցի տակ՝ [ru] կամ [en] տողից հետո՝ նույն կառուցվածքով։",sampleNote:"Օրինակի հարցերը պայմանական են։",impFile:"Բեռնել .txt ֆայլ",impText:"Կամ տեղադրեք տեքստը",check:"Ստուգել",import:"Ներմուծել",impReady:"{n} հարց պատրաստ է ներմուծման։",impBad:"{n} հարց չի ճանաչվել (չկա ճիշտ պատասխան կամ քիչ տարբերակներ)։",noCorrect:"ճիշտը նշված չէ",nOpts:"{n} տարբերակ",preview:"Նախադիտում (առաջին 5)",importing:"Ներմուծվում է… {a} / {t}",imported:"{n} հարց հաջողությամբ ավելացվեց։",
@@ -1173,11 +1229,11 @@ ru:{fcCol:"AI-прогноз",fcNoData:"мало данных ({n}/20)",fcSum:"A
 heroH:"Готовьтесь к экзамену в реальных условиях",heroP:"Экзаменационный тест, обучение с объяснениями, повторение ошибок и 10 вопросов дня — на основе официального вопросника.",factQ:"вопросов в тесте",factR:"результат в конце",
 login:"Вход",register:"Регистрация",username:"Логин",password:"Пароль",doLogin:"Войти",fullName:"Имя и фамилия",email:"Эл. почта",unameHint:"(латиница, цифры, _ . -, 3–30 символов)",pwHint:"(не менее 8 символов)",password2:"Повторите пароль",newsOk:"Согласен получать новости по эл. почте",doRegister:"Зарегистрироваться",pwMismatch:"Пароли не совпадают.",
 emailNeedH:"Укажите вашу эл. почту",emailNeedP:"Эл. почта нужна, чтобы вы не пропустили новости об экзамене и банке вопросов.",myContact:"Моя эл. почта",save:"Сохранить",saved:"Сохранено",changePw:"Сменить пароль",pwCurrent:"Текущий пароль",pwNew:"Новый пароль",pwChanged:"Пароль изменён",
-welcome:"Добро пожаловать, {n}",bankEmpty:"Банк вопросов пока пуст.",info:"Тест состоит из {n} случайных вопросов (из банка в {b} вопросов). ",infoTime:"Время: {m} мин. ",infoNoTime:"Без ограничения времени. ",infoPass:"Проходной балл: {p}%.",start:"Начать тест",resume:"Продолжить незавершённый тест",myResults:"Мои результаты",noResults:"Вы ещё не проходили тест.",date:"Дата",view:"Открыть",
+welcome:"Добро пожаловать, {n}",bankEmpty:"Банк вопросов пока пуст.",info:"Тест состоит из {n} случайных вопросов (из {b} вопросов вопросника). ",infoTime:"Время: {m} мин. ",infoNoTime:"Без ограничения времени. ",infoPass:"Проходной балл: {p}%.",start:"Начать тест",resume:"Продолжить незавершённый тест",myResults:"Мои результаты",noResults:"Вы ещё не проходили тест.",date:"Дата",view:"Открыть",
 answered:"Отвечено {a} / {t}",qOf:"Вопрос {i} / {t}",prev:"← Назад",next:"Далее →",finish:"Завершить",questions:"Вопросы",finishExam:"Завершить тест",lgAns:"отвечен",lgMiss:"пропущен",savingA:"Сохранение…",savedA:"Сохранено",saveFail:"Не удалось сохранить",
 mustAnswer:"Вы не ответили на {n} вопр. Чтобы завершить тест, ответьте на все вопросы. Пропущенные отмечены красным.",confirmFinishT:"Завершить тест?",confirmFinishB:"Вы ответили на все вопросы. После завершения изменить ответы нельзя.",timeUp:"Время вышло",
 resultTitle:"Результат теста",passed:"Проходной балл ({p}%) достигнут",failed:"Проходной балл ({p}%) не достигнут",correct:"верно",wrong:"неверно",skipped:"без ответа",total:"всего",finishedAt:"Завершён: {d}",back:"Назад",whyHint:"Наведите курсор на синий «?» (или нажмите), чтобы увидеть, почему ответ правильный.",fAll:"Все",fBad:"Только ошибки",fSkip:"Без ответа",stOk:"Верно",stBad:"Ошибка",stSkip:"Без ответа",emptyGroup:"В этой группе нет вопросов.",whyCorrect:"Почему это верно",
-adminH:"Панель администратора",stQ:"вопросов в банке",stU:"участников",stA:"пройденных тестов",stAvg:"средний результат",tabQ:"Вопросы",tabImp:"Массовый импорт",tabRes:"Результаты",tabUsers:"Участники",tabSet:"Настройки",
+adminH:"Панель администратора",stQ:"вопросов в вопроснике",stU:"участников",stA:"пройденных тестов",stAvg:"средний результат",tabQ:"Вопросы",tabImp:"Массовый импорт",tabRes:"Результаты",tabUsers:"Участники",tabSet:"Настройки",
 newQ:"Новый вопрос",editQ:"Редактировать вопрос № {n}",qText:"Текст вопроса",topic:"Тема",optional:"(необязательно)",options:"Варианты ответа",markCorrect:"(отметьте правильный кружком)",addOpt:"+ Вариант",optPh:"Вариант",remove:"Удалить",explanation:"Объяснение",explHint:"(почему ответ верный, напр. статья закона; участник увидит в конце при наведении на «?»)",saveQ:"Сохранить вопрос",cancel:"Отмена",qAdded:"Вопрос добавлен",qUpdated:"Вопрос обновлён",
 search:"Поиск по вопросам…",delSel:"Удалить отмеченные",selAll:"Отметить все",edit:"Изменить",select:"Отметить",nothing:"Ничего не найдено.",bankEmptyAdmin:"Банк вопросов пуст. Добавьте вопросы через форму выше или раздел «Массовый импорт».",pickFirst:"Отметьте, что удалить",delQT:"Удалить вопросы?",delQB:"Будет удалено вопросов: {n}. Отменить нельзя.",deleted:"Удалено",
 impH:"Загрузить банк вопросов текстом",impP:"Скопируйте вопросы из Word или PDF и вставьте ниже, или загрузите .txt файл. Вопрос начинается с номера, варианты — с буквы. Правильный вариант отметьте * в конце или отдельной строкой «Ответ: б». Строкой «Объяснение:» добавьте обоснование. Строка, начинающаяся с #, задаёт тему для следующих вопросов. Перевод добавьте под тем же вопросом после строки [ru] или [en] в той же структуре.",sampleNote:"Вопросы в примере условные.",impFile:"Загрузить .txt файл",impText:"Или вставьте текст",check:"Проверить",import:"Импортировать",impReady:"Готово к импорту: {n} вопр.",impBad:"Не распознано: {n} (нет правильного ответа или мало вариантов).",noCorrect:"правильный не отмечен",nOpts:"вариантов: {n}",preview:"Предпросмотр (первые 5)",importing:"Импорт… {a} / {t}",imported:"Добавлено вопросов: {n}.",
@@ -1189,11 +1245,11 @@ en:{fcCol:"AI forecast",fcNoData:"not enough data ({n}/20)",fcSum:"AI forecast: 
 heroH:"Prepare for the exam under real conditions",heroP:"Exam test, practice with explanations, mistakes review and 10 questions a day — based on the official question bank.",factQ:"questions per test",factR:"score at the end",
 login:"Log in",register:"Register",username:"Username",password:"Password",doLogin:"Log in",fullName:"Full name",email:"Email",unameHint:"(Latin letters, digits, _ . -, 3–30 chars)",pwHint:"(at least 8 characters)",password2:"Repeat password",newsOk:"I agree to receive news by email",doRegister:"Register",pwMismatch:"Passwords do not match.",
 emailNeedH:"Add your email address",emailNeedP:"We need your email so you don't miss news about the exam and the question bank.",myContact:"My email",save:"Save",saved:"Saved",changePw:"Change password",pwCurrent:"Current password",pwNew:"New password",pwChanged:"Password changed",
-welcome:"Welcome, {n}",bankEmpty:"The question bank is empty for now.",info:"The test has {n} random questions (from a bank of {b}). ",infoTime:"Time: {m} min. ",infoNoTime:"No time limit. ",infoPass:"Pass mark: {p}%.",start:"Start the test",resume:"Continue unfinished test",myResults:"My results",noResults:"You haven't taken the test yet.",date:"Date",view:"View",
+welcome:"Welcome, {n}",bankEmpty:"The question bank is empty for now.",info:"The test has {n} random questions (out of {b} questions). ",infoTime:"Time: {m} min. ",infoNoTime:"No time limit. ",infoPass:"Pass mark: {p}%.",start:"Start the test",resume:"Continue unfinished test",myResults:"My results",noResults:"You haven't taken the test yet.",date:"Date",view:"View",
 answered:"{a} / {t} answered",qOf:"Question {i} / {t}",prev:"← Previous",next:"Next →",finish:"Finish",questions:"Questions",finishExam:"Finish test",lgAns:"answered",lgMiss:"missed",savingA:"Saving…",savedA:"Saved",saveFail:"Could not save",
 mustAnswer:"You have {n} unanswered question(s). Answer all questions to finish the test. Missed ones are marked in red.",confirmFinishT:"Finish the test?",confirmFinishB:"You have answered every question. Answers can't be changed after finishing.",timeUp:"Time is up",
 resultTitle:"Test result",passed:"Pass mark ({p}%) reached",failed:"Pass mark ({p}%) not reached",correct:"correct",wrong:"wrong",skipped:"unanswered",total:"total",finishedAt:"Finished: {d}",back:"Back",whyHint:"Hover over the blue “?” (or tap it) to see why an answer is correct.",fAll:"All",fBad:"Mistakes only",fSkip:"Unanswered",stOk:"Correct",stBad:"Wrong",stSkip:"Unanswered",emptyGroup:"No questions in this group.",whyCorrect:"Why this is correct",
-adminH:"Admin panel",stQ:"questions in bank",stU:"participants",stA:"tests taken",stAvg:"average score",tabQ:"Questions",tabImp:"Bulk import",tabRes:"Results",tabUsers:"Participants",tabSet:"Settings",
+adminH:"Admin panel",stQ:"questions in total",stU:"participants",stA:"tests taken",stAvg:"average score",tabQ:"Questions",tabImp:"Bulk import",tabRes:"Results",tabUsers:"Participants",tabSet:"Settings",
 newQ:"New question",editQ:"Edit question № {n}",qText:"Question text",topic:"Topic",optional:"(optional)",options:"Answer options",markCorrect:"(mark the correct one)",addOpt:"+ Option",optPh:"Option",remove:"Remove",explanation:"Explanation",explHint:"(why the answer is correct, e.g. the article of law; shown at the end on the “?”)",saveQ:"Save question",cancel:"Cancel",qAdded:"Question added",qUpdated:"Question updated",
 search:"Search questions…",delSel:"Delete selected",selAll:"Select all",edit:"Edit",select:"Select",nothing:"Nothing found.",bankEmptyAdmin:"The bank is empty. Add questions with the form above or in Bulk import.",pickFirst:"Select items to delete",delQT:"Delete questions?",delQB:"{n} question(s) will be deleted. This can't be undone.",deleted:"Deleted",
 impH:"Paste the question bank as text",impP:"Copy questions from Word or PDF and paste below, or upload a .txt file. Each question starts with a number, options with a letter. Mark the correct option with * at the end or a separate line “Answer: b”. Add a reason with an “Explanation:” line. A line starting with # sets the topic for the following questions. Add translations under the same question after a [ru] or [en] line, in the same structure.",sampleNote:"The sample questions are illustrative.",impFile:"Upload .txt file",impText:"Or paste text",check:"Check",import:"Import",impReady:"{n} question(s) ready to import.",impBad:"{n} not recognised (no correct answer or too few options).",noCorrect:"correct not marked",nOpts:"{n} options",preview:"Preview (first 5)",importing:"Importing… {a} / {t}",imported:"{n} question(s) added.",
@@ -1202,7 +1258,13 @@ copyEmails:"Copy subscriber emails",registered:"Registered",tests:"Tests",best:"
 setN:"Questions per test",setM:"Time limit (minutes, 0 = none)",setP:"Pass mark (%)",setSaved:"Settings saved",
 e_bad_login:"Wrong username or password.",e_username_taken:"This username is taken.",e_bad_username:"Username: 3–30 characters — Latin letters, digits, _ . -",e_short_password:"Password must be at least 6 characters.",e_bad_name:"Enter your full name.",e_bad_email:"Enter a valid email address.",e_no_session:"Session expired, please log in again.",e_not_admin:"Admin only.",e_empty_bank:"The question bank is empty for now.",e_bad_options:"At least 2 options are needed.",e_bad_correct:"Mark the correct option.",e_bad_question:"Enter the question text.",e_bad_settings:"Check the values.",e_other:"Error: {n}",letters:"ABCDEFGH",loc:"en-GB"}
 };
-let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || (/^ru/.test(navigator.language) ? "ru" : /^en/.test(navigator.language) ? "en" : "hy"); } catch(e) {}
+Object.assign(L.hy,{nNewUserH:"Նոր մասնակից",nNewUser:"{n} (@{u}) գրանցվեց կայքում։",avH:"Պրոֆիլի նկար",avPick:"Ընտրել նկար",avDel:"Հեռացնել",avSaved:"Նկարը պահպանվեց",avDeleted:"Նկարը հեռացվեց",avHint:"JPG, PNG կամ WebP։ Նկարը ավտոմատ կփոքրացվի։",e_bad_image:"Այս ֆայլը չհաջողվեց բացել որպես նկար։",
+tabMail:"Նամակներ",mailH:"Նամակ մասնակիցներին",mailP:"Նամակը կուղարկվի կայքի անունից (gnumner.online)։ Յուրաքանչյուր մասնակից կստանա անհատական նամակ՝ իր անունով։",mailTo:"Ում ուղարկել",mailNews:"Նորություններ ստանալու համաձայնություն տվածներին",mailAll:"Բոլոր մասնակիցներին",mailVer:"Հաստատված էլ. հասցե ունեցողներին",mailSel:"Ընտրված մասնակիցներին",mailSelf:"Միայն ինձ (փորձնական)",mailUsers:"Մուտքանուններ՝ ստորակետով",mailSubj:"Վերնագիր",mailBody:"Նամակի տեքստ",mailSend:"Ուղարկել նամակը",mailConfT:"Ուղարկե՞լ նամակը",mailConfB:"Նամակը կստանա {n} մասնակից։",mailSent:"Ուղարկվեց՝ {n}",mailFailed:"Չուղարկվեց՝ {n}",mailLog:"Վերջին նամակները",mailNoLog:"Դեռ նամակ չի ուղարկվել",mailLimit:"Resend-ի անվճար փաթեթում օրական սահմանաչափը 100 նամակ է։",e_no_recipients:"Ստացողներ չկան։",e_no_mail_key:"Էլ. փոստը կարգավորված չէ (Կարգավորումներ → Էլ. փոստ)։",e_not_admin:"Միայն ադմինի համար։",e_bad_email:"Ձեր պրոֆիլում էլ. հասցե չկա։",mm_news:"համաձայնվածներին",mm_all:"բոլորին",mm_verified:"հաստատվածներին",mm_selected:"ընտրվածներին"});
+Object.assign(L.ru,{nNewUserH:"Новый участник",nNewUser:"{n} (@{u}) зарегистрировался на сайте.",avH:"Фото профиля",avPick:"Выбрать фото",avDel:"Удалить",avSaved:"Фото сохранено",avDeleted:"Фото удалено",avHint:"JPG, PNG или WebP. Фото будет уменьшено автоматически.",e_bad_image:"Не удалось открыть файл как изображение.",
+tabMail:"Письма",mailH:"Письмо участникам",mailP:"Письмо будет отправлено от имени сайта (gnumner.online). Каждый участник получит личное письмо со своим именем.",mailTo:"Кому",mailNews:"Согласившимся получать новости",mailAll:"Всем участникам",mailVer:"С подтверждённой почтой",mailSel:"Выбранным участникам",mailSelf:"Только мне (тест)",mailUsers:"Логины через запятую",mailSubj:"Тема",mailBody:"Текст письма",mailSend:"Отправить письмо",mailConfT:"Отправить письмо?",mailConfB:"Письмо получат участников: {n}.",mailSent:"Отправлено: {n}",mailFailed:"Не отправлено: {n}",mailLog:"Последние письма",mailNoLog:"Писем ещё не было",mailLimit:"На бесплатном тарифе Resend лимит — 100 писем в день.",e_no_recipients:"Нет получателей.",e_no_mail_key:"Почта не настроена (Настройки → Почта).",e_not_admin:"Только для администратора.",e_bad_email:"В вашем профиле нет эл. почты.",mm_news:"согласившимся",mm_all:"всем",mm_verified:"подтверждённым",mm_selected:"выбранным"});
+Object.assign(L.en,{nNewUserH:"New participant",nNewUser:"{n} (@{u}) registered on the site.",avH:"Profile photo",avPick:"Choose photo",avDel:"Remove",avSaved:"Photo saved",avDeleted:"Photo removed",avHint:"JPG, PNG or WebP. It will be resized automatically.",e_bad_image:"Could not open this file as an image.",
+tabMail:"Emails",mailH:"Email participants",mailP:"The email is sent from the site (gnumner.online). Each participant gets a personal email with their name.",mailTo:"Send to",mailNews:"Those who agreed to receive news",mailAll:"All participants",mailVer:"Those with a verified email",mailSel:"Selected participants",mailSelf:"Only me (test)",mailUsers:"Usernames, comma-separated",mailSubj:"Subject",mailBody:"Message",mailSend:"Send email",mailConfT:"Send the email?",mailConfB:"{n} participants will receive it.",mailSent:"Sent: {n}",mailFailed:"Not sent: {n}",mailLog:"Recent emails",mailNoLog:"No emails sent yet",mailLimit:"Resend's free plan allows 100 emails a day.",e_no_recipients:"No recipients.",e_no_mail_key:"Email is not set up (Settings → Email).",e_not_admin:"Admins only.",e_bad_email:"Your profile has no email.",mm_news:"subscribers",mm_all:"all",mm_verified:"verified",mm_selected:"selected"});
+let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || "hy"; } catch(e) {}
 if (!L[LANG]) LANG = "hy";
 const t = (k, v = {}) => (L[LANG][k] ?? L.hy[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 
@@ -1250,8 +1312,8 @@ let NT = {unread:0, items:[]}, ntTimer = null;
 const NK = {activated:"nActivated", rejected:"nRejected", expiring:"nExpiring"};
 function renderBell() {
   $("bellN").textContent = NT.unread > 9 ? "9+" : NT.unread; $("bellN").classList.toggle("hidden", !NT.unread);
-  $("bellL").innerHTML = NT.items.length ? NT.items.map(n => { const cls = n.kind === "rejected" ? " bad" : n.kind === "expiring" ? " wr" : ""; const head = n.kind === "admin" ? t("nAdmin") : n.kind === "seats" ? t("nSeatsH") : t("bell");
-    const body = n.kind === "admin" ? n.body : n.kind === "seats" ? t("nSeats", {d:longDay(n.data.date), n:n.data.count}) : t(NK[n.kind] || "bell", {d:fmtDay(n.data && n.data.until)});
+  $("bellL").innerHTML = NT.items.length ? NT.items.map(n => { const cls = n.kind === "rejected" ? " bad" : n.kind === "expiring" ? " wr" : ""; const head = n.kind === "admin" ? t("nAdmin") : n.kind === "seats" ? t("nSeatsH") : n.kind === "newuser" ? t("nNewUserH") : t("bell");
+    const body = n.kind === "admin" ? n.body : n.kind === "newuser" ? t("nNewUser", {n:(n.data && n.data.full_name) || "", u:(n.data && n.data.username) || ""}) : n.kind === "seats" ? t("nSeats", {d:longDay(n.data.date), n:n.data.count}) : t(NK[n.kind] || "bell", {d:fmtDay(n.data && n.data.until)});
     return `<div class="ni${n.read ? "" : " u"}${cls}"><div class="k">${esc(head)}</div><p>${esc(body)}</p><div class="d">${esc(fmtDate(n.created_at))}</div></div>`; }).join("") : `<p class="mute" style="padding:14px;margin:0">${esc(t("noNotif"))}</p>`;
 }
 async function loadNotif() {
@@ -1804,7 +1866,37 @@ function renderProgress() {
 function fillProfile() {
   $("pfName").value = ME.full_name || ""; $("pfEmail").value = ME.email || ""; $("pfNews").checked = !!ME.news_ok; $("pfErr").textContent = "";
   $("pfSince").textContent = t("pfSince", {u:ME.username, d:fmtDay(ME.created_at)});
+  paintAv($("pfAv"), ME); $("pfAvDel").classList.toggle("hidden", !ME.avatar); $("pfAvErr").textContent = "";
 }
+function paintAv(el, u) {
+  if (!el) return;
+  if (u && u.avatar) { el.textContent = ""; el.style.backgroundImage = `url("${u.avatar}")`; el.classList.add("img"); }
+  else { el.style.backgroundImage = ""; el.classList.remove("img"); el.textContent = ((u && (u.full_name || u.username)) || "?").trim().charAt(0).toUpperCase(); }
+}
+function shrinkImage(file, size = 192) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = size;
+      const k = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - k) / 2, sy = (img.naturalHeight - k) / 2;
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, size, size);
+      g.drawImage(img, sx, sy, k, k, 0, 0, size, size); URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(t("e_bad_image"))); };
+    img.src = url;
+  });
+}
+$("pfAvIn").onchange = async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+  $("pfAvErr").textContent = "";
+  try { const d = await shrinkImage(f); await rpc("set_avatar", {p_token:T(), p_data:d}); ME.avatar = d; setWho(); fillProfile(); toast(t("avSaved")); }
+  catch(x) { $("pfAvErr").textContent = x.message; }
+};
+$("pfAvDel").onclick = async () => {
+  try { await rpc("set_avatar", {p_token:T(), p_data:null}); ME.avatar = null; setWho(); fillProfile(); toast(t("avDeleted")); }
+  catch(x) { $("pfAvErr").textContent = x.message; }
+};
 $("fProf").onsubmit = async e => {
   e.preventDefault(); $("pfErr").textContent = "";
   try { await rpc("update_profile", {p_token:T(), p_full_name:$("pfName").value, p_email:$("pfEmail").value, p_news:$("pfNews").checked, p_lb:false}); ME = await rpc("me", {p_token:T()}); afterMe(); setWho(); fillProfile(); toast(t("pfSaved")); }
@@ -1816,10 +1908,10 @@ $("navAdmin").onclick = () => { $("userMenu").classList.add("hidden"); goAdmin()
 let HIST = [];
 function setWho() {
   $("whoName").textContent = ME.full_name; $("whoUser").textContent = "@" + ME.username;
-  $("userName").textContent = ME.full_name; $("userAv").textContent = (ME.full_name || ME.username || "?").trim().charAt(0).toUpperCase();
+  $("userName").textContent = ME.full_name; paintAv($("userAv"), ME);
   $("navAdmin").classList.toggle("hidden", !ME.is_admin);
 }
-function afterMe() { setTimeout(evCheck, 0); setWho(); const rn = Number(ME.review) || 0; $("nvRvN").textContent = rn; $("nvRvN").classList.toggle("hidden", !rn); $("cw").classList.toggle("hidden", !!ME.is_admin); document.querySelector(".bellw").classList.toggle("hidden", !!ME.is_admin); if (!ntTimer && !ME.is_admin) startPoll(); setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
+function afterMe() { setTimeout(evCheck, 0); setWho(); const rn = Number(ME.review) || 0; $("nvRvN").textContent = rn; $("nvRvN").classList.toggle("hidden", !rn); $("cw").classList.toggle("hidden", !!ME.is_admin); document.querySelector(".bellw").classList.remove("hidden"); if (!ntTimer) startPoll(); setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
 async function goHome() {
   ME = await rpc("me", {p_token:T()}); afterMe();
   const after = AFTER_AUTH; AFTER_AUTH = null; closeAuth();
@@ -2069,14 +2161,14 @@ function renderResult(r, keep) {
   $("rVerdict").textContent = t(pass ? "passed" : "failed", {p:r.pass_percent});
   $("rBig").classList.toggle("f", !pass);
   $("rWho").textContent = ME && r.username !== ME.username ? `${r.full_name} (${r.username})` : t("resultTitle");
-  $("rC").textContent = r.correct; $("rW").textContent = r.total - r.correct - skip; $("rS").textContent = skip; $("rT").textContent = r.total;
+  $("rC").textContent = r.correct; $("rW").textContent = r.total - r.correct; $("rT").textContent = r.total;
   $("rWhen").textContent = t("finishedAt", {d:fmtDate(r.finished_at)});
   renderReview(RF); if (!keep) show("result");
 }
 function renderReview(f) {
   RF = f;
   document.querySelectorAll(".filt button").forEach(b => b.classList.toggle("ghost", b.dataset.f !== f));
-  const items = RES.items.map((it, i) => ({...it, n:i + 1, st: it.chosen === null || it.chosen === undefined ? "skip" : (it.chosen === it.correct ? "ok" : "bad")}))
+  const items = RES.items.map((it, i) => ({...it, n:i + 1, st: it.chosen === it.correct ? "ok" : "bad"}))
     .filter(it => f === "all" || it.st === f);
   $("rList").innerHTML = items.length ? items.map(it => ({...it, ...loc(it)})).map(it => `<div class="card rv ${it.st}"><div class="qnum">${esc(t("qOf", {i:it.n, t:RES.total}))} · ${esc(t(it.st === "ok" ? "stOk" : it.st === "bad" ? "stBad" : "stSkip"))}</div><div class="rvq"><div>${esc(it.text)}</div></div>${it.options.map((o, k) => `<div class="o ${k === it.correct ? "c" : (k === it.chosen ? "w" : "")}">${k === it.correct ? "✓ " : (k === it.chosen ? "✗ " : "")}${esc(o)}</div>`).join("")}${aiBtn(it.id)}</div>`).join("") : `<p class="mute">${esc(t("emptyGroup"))}</p>`;
 }
@@ -2089,12 +2181,12 @@ function buildReport() {
   const mins = Math.max(1, Math.round((new Date(r.finished_at) - new Date(r.started_at)) / 60000));
   const lt = t("letters");
   const row = (k, v) => `<tr><th>${esc(t(k))}</th><td>${v}</td></tr>`;
-  $("report").innerHTML = `<h1>${esc(t("reportTitle"))}</h1><div class="sub">${esc(t("title"))} · gnumner.online</div>
+  $("report").innerHTML = `<div class="rhead"><div><h1>${esc(t("reportTitle"))}</h1><div class="sub">${esc(t("title"))} · gnumner.online</div></div><img class="rlogo" src="${RLOGO}" alt="gnumner.online"></div>
   <table class="kv"><tbody>
     ${row("rName", `<b>${esc(r.full_name)}</b>`)}${row("rUser", esc(r.username))}${row("rEmail", esc(r.email || "–"))}
     ${row("rStart", esc(fmtDate(r.started_at)))}${row("rEnd", esc(fmtDate(r.finished_at)))}${row("rDur", esc(t("rMin", {m:mins})))}
     ${row("rQs", n)}${row("rWeight", fw(w))}
-    ${row("correct", `<span class="ok">${r.correct}</span>`)}${row("wrong", `<span class="no">${n - r.correct - skip}</span>`)}${row("skipped", String(skip))}
+    ${row("correct", `<span class="ok">${r.correct}</span>`)}${row("wrong", `<span class="no">${n - r.correct}</span>`)}
     ${row("rScore", `<span class="big">${esc(r.percent)}%</span> (${r.correct} × ${fw(w)})`)}${row("rPass", esc(r.pass_percent) + "%")}
     ${row("rResult", `<span class="${pass ? "ok" : "no"}">${esc(t(pass ? "rPassed" : "rFailed"))}</span>`)}
   </tbody></table>
@@ -2140,7 +2232,33 @@ document.querySelector(".atabs").onclick = e => { const b = e.target.closest("[d
 function tab(x) {
   document.querySelectorAll(".atabs button").forEach(b => b.classList.toggle("on", b.dataset.t === x));
   document.querySelectorAll(".apane").forEach(p => p.classList.toggle("hidden", p.id !== x));
+  if (x === "aMail") loadMailLog();
 }
+async function loadMailLog() {
+  try {
+    const l = await rpc("admin_mail_log", {p_token:T()});
+    $("bcLog").innerHTML = l.length ? l.map(m => `<div class="mlrow"><b>${esc(m.subject)}</b><span class="small mute">${esc(fmtDate(m.created_at))} · ${esc(t("mm_" + m.mode) || m.mode)} · ${esc(t("mailSent", {n:m.sent}))}${m.failed ? " · " + esc(t("mailFailed", {n:m.failed})) : ""}</span></div>`).join("") : `<p class="mute small">${esc(t("mailNoLog"))}</p>`;
+  } catch(x) { $("bcLog").innerHTML = ""; }
+}
+document.querySelectorAll('input[name=bcw]').forEach(r => r.onchange = () => $("bcSelW").classList.toggle("hidden", document.querySelector('input[name=bcw]:checked').value !== "selected"));
+$("fBc").onsubmit = async e => {
+  e.preventDefault(); $("bcErr").textContent = "";
+  const mode = document.querySelector('input[name=bcw]:checked').value;
+  const users = $("bcUsers").value.split(/[,\s]+/).map(x => x.trim().replace(/^@/, "")).filter(Boolean);
+  const body = {action:"mail", token:T(), mode, users, subject:$("bcSubj").value.trim(), body:$("bcBody").value.trim()};
+  if (!body.subject || !body.body) return;
+  $("bcGo").disabled = true;
+  try {
+    const c = await sendCode({...body, count_only:true});
+    if (!(await ask(t("mailConfT"), t("mailConfB", {n:c.count})))) return;
+    const r = await sendCode(body);
+    toast(t("mailSent", {n:r.sent}) + (r.failed ? " · " + t("mailFailed", {n:r.failed}) : ""));
+    if (r.failed) $("bcErr").textContent = t("mailFailed", {n:r.failed}) + (r.detail ? " — " + r.detail : "");
+    if (!r.failed && mode !== "self") { $("bcSubj").value = ""; $("bcBody").value = ""; }
+    loadMailLog();
+  } catch(x) { $("bcErr").textContent = x.message; }
+  finally { $("bcGo").disabled = false; }
+};
 async function goAdmin(x) {
   try {
     ME = await rpc("me", {p_token:T()}); afterMe();
@@ -2708,6 +2826,7 @@ $("aiTestB").onclick = async () => {
   try { const r = await aiCall({action:"test"}); o.className = "aiout"; o.innerHTML = aiFmt(r.text) + (r.model ? `<span class="ainote">model: ${esc(r.model)}</span>` : ""); rpc("admin_ai_status", {p_token:T()}).then(m => { AIS = m; renderAis(); }); }
   catch(x) { o.className = "aiout"; o.textContent = x.message + (x.detail ? "\n" + x.detail : ""); }
 };
+(function(){ const h = document.querySelector("header"); const set = () => document.documentElement.style.setProperty("--hh", h.offsetHeight + "px"); set(); try { new ResizeObserver(set).observe(h); } catch(e) { addEventListener("resize", set); } })();
 async function brandHome() {
   if (VIEW === "exam" && EX && T()) {
     if (!(await ask(t("leaveT"), t("leaveB")))) return;
@@ -2868,6 +2987,37 @@ body>.modal,.modal{z-index:100!important}
 .toast{z-index:110!important}
 
 .decl .sigbtn{background:#eef2ff!important;border:2px dashed #1f3fa6!important;box-shadow:none!important;backdrop-filter:none!important;color:#1f3fa6!important}
+
+header{position:sticky!important;top:0;z-index:30!important}
+#admin .atabs{top:var(--hh,64px)}
+@media(min-width:1081px){#admin .atabs{top:0}}
+.page,section{scroll-margin-top:calc(var(--hh,64px) + 8px)}
+.av.img{background-size:cover!important;background-position:center!important;background-color:#0b1210!important;color:transparent}
+.avcard{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.avbig{width:88px!important;height:88px!important;font-size:34px!important;border:2px solid var(--gold);box-shadow:0 0 0 4px #e8c77a22}
+.ubtn .av{box-shadow:0 0 0 2px #e8c77a66}
+.mailto{display:grid;gap:6px;margin-bottom:6px}.mailto .check{margin:0}
+.mlrow{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}
+.card[style*="#f3f6fd"]{background:linear-gradient(135deg,#14295c55,#ffffff06)!important;border:1px solid #e8c77a55!important;border-top:3px solid var(--gold)!important}
+
+/* ---- nav icons (gold line set) ---- */
+#subnav [data-v=home]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
+#subnav [data-v=practice]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
+#subnav [data-v=review]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
+#subnav [data-v=daily]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
+#subnav [data-v=progress]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
+#subnav [data-v=howto]::before{content:""!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e8c77a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='13' width='46' height='42' rx='6'/%3E%3Cpath d='M9 25h46M21 8v10M43 8v10'/%3E%3Cpath d='M22 40l7 7 13-14'/%3E%3C/svg%3E") center/contain no-repeat}
+#subnav button[data-v]::before{width:26px!important;height:26px!important;flex:none;opacity:.72;transition:opacity .2s,transform .2s,filter .2s}
+#subnav button[data-v].on::before,#subnav button[data-v]:hover::before{opacity:1;filter:drop-shadow(0 0 6px #e8c77a55)}
+@media(min-width:1081px){#subnav button[data-v]::before{margin-inline-end:12px!important}}
+@media(max-width:1080px){
+ #subnav .snl button,#subnav.open .snl button{min-height:72px!important;gap:5px!important;font-size:10.5px!important;font-weight:600;letter-spacing:-.2px;padding-inline:1px!important}
+ #subnav button[data-v]::before{width:30px!important;height:30px!important}
+ #subnav .snl button.on{background:linear-gradient(180deg,#e8c77a2e,#e8c77a08)!important;box-shadow:inset 0 3px 0 var(--gold2)!important;color:var(--gold2)!important}
+ #subnav .cnt{top:6px!important;inset-inline-end:calc(50% - 26px)!important;background:#e5484d!important;font-weight:700;box-shadow:0 2px 6px #0006}
+ body:has(#subnav:not(.hidden)){padding-bottom:86px}
+ body:has(#subnav:not(.hidden)) .cw{bottom:98px}
+}
 </style>
 </body>
 </html>
