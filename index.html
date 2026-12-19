@@ -109,7 +109,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
 </style>
 <header><div class="wrap">
   <div class="flag"><i></i><i></i><i></i></div>
-  <div class="brand"><span data-i="title">Գնումների մասնագետի քննական թեստ</span><small data-i="subtitle">Նախապատրաստական համակարգ</small></div>
+  <div class="brand" id="brandHome" role="link" tabindex="0" style="cursor:pointer"><span data-i="title">Գնումների մասնագետի քննական թեստ</span><small data-i="subtitle">Նախապատրաստական համակարգ</small></div>
   <div class="hr">
     <div class="lang" id="lang"><button data-l="hy">ՀԱՅ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
     <div class="who hidden" id="who">
@@ -2708,6 +2708,19 @@ $("aiTestB").onclick = async () => {
   try { const r = await aiCall({action:"test"}); o.className = "aiout"; o.innerHTML = aiFmt(r.text) + (r.model ? `<span class="ainote">model: ${esc(r.model)}</span>` : ""); rpc("admin_ai_status", {p_token:T()}).then(m => { AIS = m; renderAis(); }); }
   catch(x) { o.className = "aiout"; o.textContent = x.message + (x.detail ? "\n" + x.detail : ""); }
 };
+async function brandHome() {
+  if (VIEW === "exam" && EX && T()) {
+    if (!(await ask(t("leaveT"), t("leaveB")))) return;
+    clearInterval(tick);
+    if (saveTimer) { clearTimeout(saveTimer); saveTimer = null; try { await rpc("save_answers", {p_token:T(), p_attempt:EX.id, p_answers:ans}); } catch(x) {} }
+    EX = null;
+  }
+  const um = $("userMenu"); if (um) um.classList.add("hidden");
+  if (!T()) { show("auth"); window.scrollTo(0, 0); return; }
+  await goHome(); window.scrollTo(0, 0);
+}
+$("brandHome").onclick = brandHome;
+$("brandHome").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); brandHome(); } };
 window.addEventListener("popstate", async e => {
   const v = (e.state && e.state.v) || "auth";
   // close optional windows first
@@ -2824,6 +2837,32 @@ pre.fmt{background:#0b121099}
 #qNums>:not(button){grid-column:1/-1}
 .af{background:linear-gradient(160deg,#1a2420,#111916)!important}
 .cw .fabc{background:linear-gradient(135deg,#f3d995,#c9a45c)!important;color:#0b1210!important}
+
+/* ---- info pages (howto / about) ---- */
+.doc{position:relative}
+.doc h1{font-size:clamp(28px,3.6vw,40px)!important;color:#fff;padding:0 0 22px!important;margin-top:8px;background:var(--band) repeat-x left bottom/32px 14px!important;opacity:1}
+.doc h1::before{content:"Ա Բ Գ Դ Ե Զ Է Ը Թ";display:block;font-size:13px;letter-spacing:8px;color:var(--gold);margin-bottom:12px;font-weight:400;opacity:.9}
+.doc h2{font-family:"Noto Serif Armenian",serif;color:#fff;display:flex;align-items:center;gap:10px}
+.doc h2::before{content:"";width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--gold);flex:none}
+.live h2::before{transform:none;border:0;width:12px;height:12px}
+.doc ul li::marker{color:var(--gold)}
+.doc ol.steps li{background:linear-gradient(145deg,#ffffff10,#ffffff04)!important;border-color:#e8c77a30!important;border-inline-start:3px solid #e8c77a66!important}
+.doc ol.steps li::before{background:linear-gradient(135deg,#f3d995,#c9a45c)!important;color:#0b1210!important;font-family:"Noto Serif Armenian",serif}
+.facts4 div{background:linear-gradient(145deg,#5c152055,#0b1210cc 60%,#0e3b2f88)!important;border:1px solid #e8c77a44;box-shadow:0 10px 24px #0005}
+.facts4 b{color:var(--gold2)!important;font-family:"Noto Serif Armenian",serif}
+.links a{color:var(--gold2)!important;background:#ffffff0a!important;border-color:#e8c77a44!important}
+.links a:hover{background:#e8c77a1a!important}
+.note{background:#e8901c1a!important;border-inline-start-color:var(--gold)!important;color:#f1e6cc}
+.live{border-color:#e8c77a66!important}
+.btn[data-decl][style*="--blue"]{background:linear-gradient(135deg,#f3d995,#c9a45c)!important;color:#0b1210!important}
+.doc>.btn.ghost:first-child,.doc .btn.ghost.sm{color:var(--gold2)}
+
+header{position:relative;z-index:30!important}
+.umenu,.bellp{z-index:40!important;background:#141c19!important;border:1px solid #e8c77a40!important;box-shadow:0 20px 50px #000a!important;backdrop-filter:none!important}
+.umenu button{color:var(--ink)!important;background:transparent}
+.umenu button:hover{background:#ffffff0d!important}
+.umenu .out{color:#ff8a8a!important}
+.umh span{color:var(--mute)!important}
 </style>
 </body>
 </html>
