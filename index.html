@@ -252,6 +252,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
   <button data-v="practice" data-i="nvPractice"></button>
   <button data-v="review"><span data-i="nvReview"></span><span class="cnt hidden" id="nvRvN"></span></button>
   <button data-v="daily" data-i="nvDaily"></button>
+  <button data-v="ring"><span data-i="nvRing"></span><span class="cnt hidden" id="nvRgN"></span></button>
   <button data-v="progress" data-i="nvProgress"></button>
   <button data-v="howto" data-i="nvHowS"></button>
   </div>
@@ -309,7 +310,7 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
   .r2{grid-template-columns:1fr}
 }
 </style>
-<section id="auth" class="hidden"><div class="ahero"><div class="ete"></div><div class="wrap authgrid">
+<section id="auth" class="hidden"><div class="rgBan hidden" id="rgBan"></div><div class="ahero"><div class="ete"></div><div class="wrap authgrid">
   <div class="hero">
     <div class="abc" aria-hidden="true">Ա Բ Գ Դ Ե Զ Է Ը Թ</div>
     <span class="kick"><i></i><span data-i="kick"></span></span>
@@ -457,6 +458,49 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
       <div class="week" id="dyWeek"></div>
     </div>
   </div>
+</div></section>
+
+<section id="ring" class="hidden page"><div class="wrap">
+  <div class="rgArena">
+    <div class="rgBolt"></div>
+    <div class="rgF rgF1"><div class="rgShield g"><span id="rgMeIni">?</span></div><div class="rgTag" id="rgMeTag"></div></div>
+    <div class="rgF rgF2"><div class="rgShield r"><span>?</span></div><div class="rgTag" data-i="rgOpp"></div></div>
+    <div class="rgMid">
+      <div class="rgKick">Ա Բ Գ Դ Ե · <span data-i="rgNew"></span></div>
+      <h1 class="rgTitle" data-i="nvRing"></h1>
+      <p class="rgLead" data-i="rgLead"></p>
+      <div class="rgBtns"><button class="btn rgGold" id="rgRand"></button><button class="btn rgGhost" id="rgFriend"></button></div>
+    </div>
+  </div>
+  <div id="rgInv"></div>
+  <div class="rgRow"><div class="rgTabs" id="rgTabs"><button data-rt="act" class="on"></button><button data-rt="done"></button></div><span class="rgChip turn" id="rgFree"></span></div>
+  <div class="rgGrid">
+    <div class="card rgList" id="rgList"></div>
+    <div class="card rgBoard"><div class="rgLbl" data-i="rgBoardH"></div><div id="rgBoard"></div><p class="small mute" style="margin:10px 0 0" data-i="rgRules"></p>
+      <div class="rgHow"><b data-i="rgHowH"></b><ul><li data-i="rgHow1"></li><li data-i="rgHow2"></li><li data-i="rgHow3"></li><li data-i="rgHow4"></li></ul></div></div>
+  </div>
+</div></section>
+
+<section id="ringPlay" class="hidden page"><div class="wrap rgPW">
+  <div class="card rgVs"><div class="rgP" id="rpMe"></div><div class="rgSc"><b id="rpSc">0 : 0</b><span id="rpN"></span></div><div class="rgP" id="rpOp"></div></div>
+  <div class="rgDots" id="rpDots"></div>
+  <div class="rgTm"><i id="rpBar"></i></div>
+  <div class="rgTmR"><span id="rpSec"></span><span class="rgChip wait" id="rpOppT"></span></div>
+  <div class="card rgQ"><div class="rgLbl" id="rpQn"></div><div class="rgQt" id="rpText"></div></div>
+  <div class="rgOpts" id="rpOpts"></div>
+  <div class="rgFb" id="rpFb"></div>
+  <button class="btn ghost sm rgQuit" id="rpQuit" data-i="rgQuit"></button>
+</div></section>
+
+<section id="ringRes" class="hidden page"><div class="wrap rgPW">
+  <div class="rgResH"><div class="rgTro" id="rrIc"></div><h1 id="rrT"></h1><p class="mute" id="rrS"></p></div>
+  <div class="card rgVs" id="rrVs"></div>
+  <div class="rgChips" id="rrChips"></div>
+  <div class="card rgCmp" id="rrCmp"></div>
+  <div class="rgActs"><button class="btn rgGold" id="rrRe" data-i="rgRematch"></button><button class="btn rgGhost" id="rrShare" data-i="rgShare"></button></div>
+  <button class="btn rgGhost rgWide" id="rrDetB" data-i="rgDet"></button>
+  <div id="rrDet" class="hidden"></div>
+  <button class="btn ghost rgWide" id="rrBack" data-i="rgBack"></button>
 </div></section>
 
 <section id="progress" class="hidden page"><div class="wrap">
@@ -753,6 +797,7 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
       <form id="fPay">
         <label for="pyFree" data-i="freeLimit"></label><input id="pyFree" type="number" min="0" max="1000" required>
         <label for="pyPractice" data-i="practiceLimit"></label><input id="pyPractice" type="number" min="0" max="100000" required>
+        <label for="pyRing" data-i="ringLimit"></label><input id="pyRing" type="number" min="0" max="1000" required>
         <div id="pyPlans"></div>
         <h3 style="margin-top:18px" data-i="contactSetH"></h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0 12px">
@@ -1091,6 +1136,16 @@ section .card h2,section .card h3,.doc h2{font-family:"Noto Serif Armenian",seri
 .ok-box{background:var(--acc2);border-radius:12px;padding:16px;text-align:center}
 @media(max-width:600px){.pm{grid-template-columns:1fr}}
 </style>
+<div class="modal hidden" id="rgInvM"><div class="impw rgInvW" role="dialog" aria-modal="true">
+  <button type="button" class="upx imx limx" id="rgInvX" aria-label="✕">✕</button>
+  <div class="rgLbl" style="text-align:center">⚔ <span data-i="nvRing"></span></div>
+  <h2 style="text-align:center;margin:6px 0" data-i="rgInvH"></h2>
+  <p class="mute" style="text-align:center;margin:0 0 14px" data-i="rgInvP"></p>
+  <div class="rgLink" id="rgLink"></div>
+  <div class="rgShareRow" id="rgShareRow"></div>
+  <p class="small mute" style="text-align:center;margin:12px 0 0" id="rgInvExp"></p>
+  <button class="btn rgGold rgWide" id="rgInvGo" style="margin-top:14px"></button>
+</div></div>
 <div class="modal hidden" id="shM"><div class="card shw" role="dialog" aria-modal="true"><div class="shic">📄</div><h3 data-i="shReady"></h3><p class="mute small" data-i="shP"></p><div class="tools" style="justify-content:center"><button type="button" class="btn ghost" id="shX" data-i="cancel"></button><button type="button" class="btn" id="shGo" data-i="share"></button></div></div></div>
 <div class="modal hidden" id="limM"><div class="impw limw" role="dialog" aria-modal="true">
   <button type="button" class="upx imx limx" id="limX" aria-label="✕">✕</button>
@@ -1410,6 +1465,9 @@ impReadyN:"готово",impDupN:"дубли (будут пропущены)",im
 Object.assign(L.en,{qbH:"Question bank",qbSub:"{n} questions · {e} with explanation",qbImp:"⤓ Import from file",qbNew:"＋ New question",qbSearch:"Search by text or number…",qbAll:"All",qbNoEx:"No explanation",qbProbF:"Problems",qbProb:"problem (duplicate / wrong answer)",qbMark:"Click a letter to mark the correct one",qbExplHint:"(participants see it on the “?” sign)",qbDel:"🗑 Delete",qbNum:"QUESTION № {n}",qbNewT:"NEW QUESTION",qbNewSub:"Fill in and save",qbEdSub:"Editing",qbDup:"A similar question exists: № {n}",qbEmpty:"No questions yet. Add one or import from a file.",qbDelT:"Delete question № {n}?",qbDelB:"The question will be moved to the trash.",qbUnsaved:"You have unsaved changes. Continue without saving?",
 impTitle:"Import questions",impS1:"Choose file",impS2:"Check",impS3:"Add",impDrop:"Drop the file here",impOr:"or click to choose",impPaste:"Or paste text",impPh:"1. Question text\na) Option\nb) Correct option*",impHow:"How to add",impAdd:"Add to existing",impRepl:"Replace all",impTpl:"⬇ Download Excel template",impFmtH:"Text format",impFmtP:"Mark the correct answer with * or a line “Answer: a”. In Excel — columns: Question | A | B | C | D | Correct | Explanation.",
 impReadyN:"ready",impDupN:"duplicates (skipped)",impBadN:"errors (not added)",impColQ:"Question",impColC:"Correct answer",impColO:"Opt.",impColS:"Status",impOk:"✓",impNoCorrect:"Correct answer not marked",impFewOpts:"Too few options",impNoText:"No question text",impDupIn:"Already exists (№ {n})",impDupFile:"Repeats file question № {n}",impShown:"Showing {a} / {t}",impOnlyBad:"Show only problems",impGoN:"Add {n} questions →",impGoR:"Replace: {n} questions →",impNothing:"Choose a file or paste text",impReadErr:"Could not read the file",impLoading:"Reading the file…",impReplT:"Replace the whole bank?",impReplB:"The current {n} questions go to the trash and {m} new ones are added.",impDoneT:"Added {n} questions",trBtn:"🗑 Trash",qsMark:"☑ Select and delete",qsAll:"Select all",qsAllF:"Select all ({n})",qsN:"{n} selected",qsDel:"🗑 Delete ({n})",qsDelT:"Delete {n} question(s)?",qsDelB:"Selected questions move to the trash, where you can restore them.",qsDelOk:"Deleted {n} (in the trash)",trTitle:"Trash",trLead:"Deleted questions are kept here. Restore them to the bank with the same number, or delete them forever.",trSelAll:"Select all",trSelN:"{n} selected",trRestSel:"↩ Restore selected",trPurgeSel:"Delete forever",trRest1:"↩ Restore",trDel:"Deleted {d}",trCorrect:"Correct:",trEmpty:"The trash is empty",trRestOk:"Restored {n}",trPurgeT:"Delete forever?",trPurgeB:"{n} question(s) will be deleted and can’t be restored.",trPurgeOk:"Deleted forever",imp4:"Needs 4 options (has {n})",qb4More:"This question has {n} options; saving keeps the first 4"});
+Object.assign(L.hy,{nvRing:"Մտքի ռինգ",rgNew:"Նոր ռեժիմ",rgLead:"10 հարց՝ նույնը երկուսիդ համար։ Ով ավելի շատ ճիշտ և ավելի արագ պատասխանի, նա կհաղթի։",rgRand:"Գտնել մրցակից",rgFriend:"Կանչել ընկերոջը",rgOpp:"Մրցակից",rgYou:"Դուք",rgTabAct:"Ընթացիկ",rgTabDone:"Ավարտված",rgUnl:"Անսահմանափակ՝ փաթեթով",rgFreeN:"Այսօր՝ {n} / {l} անվճար մրցամարտ",rgBoardH:"🏆 Շաբաթվա մրցամարտիկներ",rgBoardEmpty:"Այս շաբաթ դեռ ավարտված մրցամարտ չկա։ Եղեք առաջինը։",rgRules:"Հաղթանակ՝ +25 ⭐ · Պարտություն՝ −15 ⭐ · Ոչ-ոքի՝ +5 ⭐",rgHowH:"Կանոններ",rgHow1:"10 պատահական հարց, ամեն մեկին՝ 20 վայրկյան",rgHow2:"Ճիշտ պատասխան՝ 10 միավոր + մինչև 5 բոնուս արագության համար",rgHow3:"Խաղում եք ձեզ հարմար ժամին. պարտադիր չէ միաժամանակ",rgHow4:"Սխալված հարցերն ավելանում են «Սխալների կրկնություն» բաժնում",rgInvFrom:"{n}-ը կանչում է ձեզ մրցամարտի",rgAccept:"Ընդունել",rgEmptyAct:"Ընթացիկ մրցամարտեր չկան։ Գտեք մրցակից կամ կանչեք ընկերոջը։",rgEmptyDone:"Ավարտված մրցամարտեր դեռ չկան։",rgChTo:"Կանչ՝ {n}-ին",rgInvite:"Կանչ ընկերոջը",rgExp:"Հղումը գործում է ևս {h} ժամ",rgRandOpp:"Պատահական մրցակից",rgSearching:"Փնտրում ենք մրցակից",rgWon:"Հաղթանակ",rgLost:"Պարտություն",rgDraw:"Ոչ-ոքի",rgExpired:"Ժամկետն անցել է",rgCont:"Շարունակել",rgYourTurn:"Ձեր հերթն է",rgSendLink:"Ուղարկել հղումը",rgWaitFor:"Սպասում ենք {n}-ին",rgMatched:"Մրցակիցը գտնվեց։ Սկսե՛ք",rgNoMatch:"Խաղացեք ձեր հերթը. մրցակիցը կմիանա շուտով, և արդյունքը կստանաք ծանուցմամբ։",rgShareTxt:"{n}-ը կանչում է քեզ «Մտքի ռինգ» մրցամարտի գնումների քննության հարցերով։ Կհաղթե՞ս ⚔",rgInvExpT:"Հղումը գործում է 24 ժամ։ Ընկերը պետք է գրանցվի կայքում։",rgPlayNow:"Սկսել իմ հերթը",rgInvH:"Կանչել ընկերոջը",rgInvP:"Ուղարկեք հղումը։ Ընկերը կպատասխանի նույն 10 հարցին։",rgErrExp:"Մարտահրավերի ժամկետն անցել է։",rgErrTaken:"Այս մարտահրավերն արդեն ընդունված է։",rgErrNone:"Մարտահրավերը չի գտնվել։",rgBan:"{n}-ը կանչում է ձեզ «Մտքի ռինգ» մրցամարտի։ Մուտք գործեք կամ գրանցվեք՝ ընդունելու համար։",rgOppNone:"Մրցակիցը կմիանա ավելի ուշ",rgOppInv:"Ընկերը կխաղա ավելի ուշ",rgOppMs:"{n}-ը պատասխանել է {s} վրկ-ում",rgOppNot:"{n}-ը դեռ չի պատասխանել",rgSec:"{n} վրկ",rgQOf:"Հարց {i} / {n}",rgQn:"Հարց {i}",rgTimeout:"Ժամանակը սպառվեց",rgRight:"Ճիշտ է · +{p} և +{b} արագության համար",rgWrong:"Սխալ է",rgOppOk:"{n}-ը՝ ✓ ճիշտ, {s} վրկ",rgOppNo:"{n}-ը՝ ✗ սխալ",rgQuit:"Դուրս գալ",rgQuitT:"Դուրս գա՞լ մրցամարտից",rgQuitB:"Ընթացիկ հարցի ժամանակը շարունակում է հաշվվել։ Կարող եք վերադառնալ «Մտքի ռինգ» բաժնից։",rgMyDone:"Ձեր հերթն ավարտված է",rgWaitFriend:"Ուղարկեք հղումը ընկերոջը",rgWonT:"Հաղթանակ",rgLostT:"Պարտություն",rgDrawT:"Ոչ-ոքի",rgBeat:"Դուք հաղթեցիք {n}-ին",rgBeaten:"{n}-ը այս անգամ ուժեղ էր",rgTie:"Հավասար պայքար {n}-ի հետ",rgOkN:"{a} ճիշտ · {b} ճիշտ",rgStreak:"{n} հաղթանակ անընդմեջ",rgRematch:"↻ Ռևանշ",rgShare:"📤 Կիսվել",rgDet:"Դիտել հարցերը բացատրությամբ",rgBack:"← Մտքի ռինգ",rgReSent:"Ռևանշի կանչն ուղարկված է {n}-ին",rgShWon:"Հաղթեցի «Մտքի ռինգ»-ում {a} : {b} 🏆 Փորձիր ինձ հաղթել գնումների քննության հարցերով։",rgShLost:"«Մտքի ռինգ»-ում {a} : {b}։ Կհաղթե՞ս դու ⚔",rgShDraw:"«Մտքի ռինգ»-ում ոչ-ոքի {a} : {b} 🤝",rgShGen:"Պատրաստվիր գնումների համակարգողի քննությանը «Մտքի ռինգ» մրցամարտերով ⚔",rgNtTurn:"{n}-ն ավարտեց իր հերթը։ Ձեր հերթն է։",rgNtJoin:"{n}-ն ընդունեց ձեր մարտահրավերը։",rgNtCh:"{n}-ը կանչում է ձեզ ռևանշի։ Սեղմեք՝ ընդունելու համար։",rgNtWon:"Դուք հաղթեցիք {n}-ին՝ {a} : {b} 🏆",rgNtLost:"{n}-ը հաղթեց՝ {b} : {a}։ Ժամանակն է ռևանշի։",rgNtDraw:"Ոչ-ոքի {n}-ի հետ՝ {a} : {b}",limRgT:"Այսօրվա անվճար մրցամարտն օգտագործված է",limRgP:"«Մտքի ռինգ»-ում անվճար է օրական {r} մրցամարտ։ Փաթեթով՝ անսահմանափակ։",ringLimit:"«Մտքի ռինգ»՝ անվճար մրցամարտեր օրական"});
+Object.assign(L.ru,{nvRing:"Ринг разума",rgNew:"Новый режим",rgLead:"10 вопросов — одинаковые для обоих. Кто ответит правильнее и быстрее, тот победит.",rgRand:"Найти соперника",rgFriend:"Вызвать друга",rgOpp:"Соперник",rgYou:"Вы",rgTabAct:"Текущие",rgTabDone:"Завершённые",rgUnl:"Без ограничений с пакетом",rgFreeN:"Сегодня: {n} / {l} бесплатных",rgBoardH:"🏆 Бойцы недели",rgBoardEmpty:"На этой неделе ещё нет завершённых игр. Будьте первым.",rgRules:"Победа +25 ⭐ · Поражение −15 ⭐ · Ничья +5 ⭐",rgHowH:"Правила",rgHow1:"10 случайных вопросов, по 20 секунд на каждый",rgHow2:"Верный ответ — 10 очков + до 5 за скорость",rgHow3:"Играете когда удобно, не обязательно одновременно",rgHow4:"Ошибки попадают в «Работу над ошибками»",rgInvFrom:"{n} вызывает вас на бой",rgAccept:"Принять",rgEmptyAct:"Текущих игр нет. Найдите соперника или вызовите друга.",rgEmptyDone:"Завершённых игр пока нет.",rgChTo:"Вызов: {n}",rgInvite:"Вызов другу",rgExp:"Ссылка действует ещё {h} ч",rgRandOpp:"Случайный соперник",rgSearching:"Ищем соперника",rgWon:"Победа",rgLost:"Поражение",rgDraw:"Ничья",rgExpired:"Срок истёк",rgCont:"Продолжить",rgYourTurn:"Ваш ход",rgSendLink:"Отправить ссылку",rgWaitFor:"Ждём {n}",rgMatched:"Соперник найден. Начинайте!",rgNoMatch:"Сыграйте свой ход — соперник присоединится позже, результат придёт уведомлением.",rgShareTxt:"{n} вызывает тебя на бой в «Ринге разума» по вопросам экзамена по закупкам. Победишь? ⚔",rgInvExpT:"Ссылка действует 24 часа. Другу нужно зарегистрироваться.",rgPlayNow:"Сыграть свой ход",rgInvH:"Вызвать друга",rgInvP:"Отправьте ссылку. Друг ответит на те же 10 вопросов.",rgErrExp:"Срок вызова истёк.",rgErrTaken:"Этот вызов уже принят.",rgErrNone:"Вызов не найден.",rgBan:"{n} вызывает вас на бой в «Ринге разума». Войдите или зарегистрируйтесь, чтобы принять.",rgOppNone:"Соперник присоединится позже",rgOppInv:"Друг сыграет позже",rgOppMs:"{n} ответил(а) за {s} с",rgOppNot:"{n} ещё не отвечал(а)",rgSec:"{n} с",rgQOf:"Вопрос {i} / {n}",rgQn:"Вопрос {i}",rgTimeout:"Время вышло",rgRight:"Верно · +{p} и +{b} за скорость",rgWrong:"Неверно",rgOppOk:"{n}: ✓ верно, {s} с",rgOppNo:"{n}: ✗ неверно",rgQuit:"Выйти",rgQuitT:"Выйти из боя?",rgQuitB:"Время текущего вопроса продолжает идти. Вернуться можно из раздела «Ринг разума».",rgMyDone:"Ваш ход завершён",rgWaitFriend:"Отправьте ссылку другу",rgWonT:"Победа",rgLostT:"Поражение",rgDrawT:"Ничья",rgBeat:"Вы победили {n}",rgBeaten:"{n} на этот раз сильнее",rgTie:"Равная борьба с {n}",rgOkN:"{a} верно · {b} верно",rgStreak:"{n} побед подряд",rgRematch:"↻ Реванш",rgShare:"📤 Поделиться",rgDet:"Вопросы с объяснениями",rgBack:"← Ринг разума",rgReSent:"Вызов на реванш отправлен: {n}",rgShWon:"Победил(а) в «Ринге разума» {a} : {b} 🏆 Попробуй победить меня!",rgShLost:"«Ринг разума»: {a} : {b}. А ты победишь? ⚔",rgShDraw:"Ничья в «Ринге разума» {a} : {b} 🤝",rgShGen:"Готовься к экзамену координатора закупок в «Ринге разума» ⚔",rgNtTurn:"{n} сыграл(а) свой ход. Ваш ход.",rgNtJoin:"{n} принял(а) ваш вызов.",rgNtCh:"{n} вызывает вас на реванш. Нажмите, чтобы принять.",rgNtWon:"Вы победили {n}: {a} : {b} 🏆",rgNtLost:"{n} победил(а): {b} : {a}. Время реванша.",rgNtDraw:"Ничья с {n}: {a} : {b}",limRgT:"Бесплатный бой на сегодня использован",limRgP:"В «Ринге разума» бесплатно {r} бой в день. С пакетом — без ограничений.",ringLimit:"«Ринг разума»: бесплатных боёв в день"});
+Object.assign(L.en,{nvRing:"Mind Ring",rgNew:"New mode",rgLead:"10 questions, the same for both. Whoever answers more correctly and faster wins.",rgRand:"Find an opponent",rgFriend:"Challenge a friend",rgOpp:"Opponent",rgYou:"You",rgTabAct:"Current",rgTabDone:"Finished",rgUnl:"Unlimited with a package",rgFreeN:"Today: {n} / {l} free",rgBoardH:"🏆 Fighters of the week",rgBoardEmpty:"No finished games this week yet. Be the first.",rgRules:"Win +25 ⭐ · Loss −15 ⭐ · Draw +5 ⭐",rgHowH:"Rules",rgHow1:"10 random questions, 20 seconds each",rgHow2:"Correct answer: 10 points + up to 5 for speed",rgHow3:"Play whenever you like, not at the same time",rgHow4:"Mistakes go to “Mistakes review”",rgInvFrom:"{n} challenges you",rgAccept:"Accept",rgEmptyAct:"No current games. Find an opponent or challenge a friend.",rgEmptyDone:"No finished games yet.",rgChTo:"Challenge: {n}",rgInvite:"Friend challenge",rgExp:"Link valid for {h} more h",rgRandOpp:"Random opponent",rgSearching:"Looking for an opponent",rgWon:"Won",rgLost:"Lost",rgDraw:"Draw",rgExpired:"Expired",rgCont:"Continue",rgYourTurn:"Your turn",rgSendLink:"Send the link",rgWaitFor:"Waiting for {n}",rgMatched:"Opponent found. Go!",rgNoMatch:"Play your turn — an opponent will join soon and you'll get the result in notifications.",rgShareTxt:"{n} challenges you to a Mind Ring duel on procurement exam questions. Can you win? ⚔",rgInvExpT:"The link works for 24 hours. Your friend needs to sign up.",rgPlayNow:"Play my turn",rgInvH:"Challenge a friend",rgInvP:"Send the link. Your friend answers the same 10 questions.",rgErrExp:"This challenge has expired.",rgErrTaken:"This challenge was already accepted.",rgErrNone:"Challenge not found.",rgBan:"{n} challenges you to a Mind Ring duel. Log in or sign up to accept.",rgOppNone:"Your opponent will join later",rgOppInv:"Your friend will play later",rgOppMs:"{n} answered in {s} s",rgOppNot:"{n} hasn't answered yet",rgSec:"{n} s",rgQOf:"Question {i} / {n}",rgQn:"Question {i}",rgTimeout:"Time's up",rgRight:"Correct · +{p} and +{b} for speed",rgWrong:"Wrong",rgOppOk:"{n}: ✓ correct, {s} s",rgOppNo:"{n}: ✗ wrong",rgQuit:"Leave",rgQuitT:"Leave the duel?",rgQuitB:"The current question's timer keeps running. You can come back from Mind Ring.",rgMyDone:"Your turn is done",rgWaitFriend:"Send the link to your friend",rgWonT:"Victory",rgLostT:"Defeat",rgDrawT:"Draw",rgBeat:"You beat {n}",rgBeaten:"{n} was stronger this time",rgTie:"An even fight with {n}",rgOkN:"{a} correct · {b} correct",rgStreak:"{n} wins in a row",rgRematch:"↻ Rematch",rgShare:"📤 Share",rgDet:"Questions with explanations",rgBack:"← Mind Ring",rgReSent:"Rematch challenge sent to {n}",rgShWon:"I won in Mind Ring {a} : {b} 🏆 Try to beat me!",rgShLost:"Mind Ring: {a} : {b}. Can you win? ⚔",rgShDraw:"A draw in Mind Ring {a} : {b} 🤝",rgShGen:"Prepare for the procurement coordinator exam with Mind Ring duels ⚔",rgNtTurn:"{n} played their turn. It's your turn.",rgNtJoin:"{n} accepted your challenge.",rgNtCh:"{n} challenges you to a rematch. Tap to accept.",rgNtWon:"You beat {n}: {a} : {b} 🏆",rgNtLost:"{n} won: {b} : {a}. Time for a rematch.",rgNtDraw:"Draw with {n}: {a} : {b}",limRgT:"Today's free duel is used",limRgP:"Mind Ring gives {r} free duel a day. Unlimited with a package.",ringLimit:"Mind Ring: free duels per day"});
 let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || "hy"; } catch(e) {}
 if (!L[LANG]) LANG = "hy";
 const t = (k, v = {}) => (L[LANG][k] ?? L.hy[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
@@ -1458,9 +1516,9 @@ let NT = {unread:0, items:[]}, ntTimer = null;
 const NK = {activated:"nActivated", rejected:"nRejected", expiring:"nExpiring"};
 function renderBell() {
   $("bellN").textContent = NT.unread > 9 ? "9+" : NT.unread; $("bellN").classList.toggle("hidden", !NT.unread);
-  $("bellL").innerHTML = NT.items.length ? NT.items.map(n => { const cls = n.kind === "rejected" ? " bad" : n.kind === "expiring" ? " wr" : ""; const head = n.kind === "admin" ? t("nAdmin") : n.kind === "seats" ? t("nSeatsH") : n.kind === "newuser" ? t("nNewUserH") : t("bell");
-    const body = n.kind === "admin" ? n.body : n.kind === "newuser" ? t("nNewUser", {n:(n.data && n.data.full_name) || "", u:(n.data && n.data.username) || ""}) : n.kind === "seats" ? t("nSeats", {d:longDay(n.data.date), n:n.data.count}) : t(NK[n.kind] || "bell", {d:fmtDay(n.data && n.data.until)});
-    return `<div class="ni${n.read ? "" : " u"}${cls}"><div class="k">${esc(head)}</div><p>${esc(body)}</p><div class="d">${esc(fmtDate(n.created_at))}</div></div>`; }).join("") : `<p class="mute" style="padding:14px;margin:0">${esc(t("noNotif"))}</p>`;
+  $("bellL").innerHTML = NT.items.length ? NT.items.map(n => { const cls = n.kind === "rejected" ? " bad" : n.kind === "expiring" ? " wr" : ""; const head = n.kind === "admin" ? t("nAdmin") : n.kind === "seats" ? t("nSeatsH") : n.kind === "newuser" ? t("nNewUserH") : n.kind === "ring" ? "⚔️ " + t("nvRing") : t("bell");
+    const body = n.kind === "ring" ? ringNtText(n.data || {}) : n.kind === "admin" ? n.body : n.kind === "newuser" ? t("nNewUser", {n:(n.data && n.data.full_name) || "", u:(n.data && n.data.username) || ""}) : n.kind === "seats" ? t("nSeats", {d:longDay(n.data.date), n:n.data.count}) : t(NK[n.kind] || "bell", {d:fmtDay(n.data && n.data.until)});
+    return `<div class="ni${n.read ? "" : " u"}${cls}${n.kind === "ring" ? " rgni" : ""}"${n.kind === "ring" ? ` data-rgn="${esc((n.data && n.data.code) || "")}" data-rgd="${esc((n.data && n.data.duel) || "")}" data-rge="${esc((n.data && n.data.ev) || "")}"` : ""}><div class="k">${esc(head)}</div><p>${esc(body)}</p><div class="d">${esc(fmtDate(n.created_at))}</div></div>`; }).join("") : `<p class="mute" style="padding:14px;margin:0">${esc(t("noNotif"))}</p>`;
 }
 async function loadNotif() {
   if (!T()) return;
@@ -1531,7 +1589,7 @@ function rerender() {
 }
 
 let NAV_POP = false, NAV_INIT = false;
-const NAV_VIEWS = ["auth","home","exam","result","admin","practice","review","daily","progress","profile","howto","about"];
+const NAV_VIEWS = ["auth","home","exam","result","admin","practice","review","daily","progress","profile","howto","about","ring","ringPlay","ringRes"];
 function navPush(v) {
   if (NAV_POP) return;
   try {
@@ -1543,10 +1601,11 @@ function show(v) {
   if (v !== "exam" && typeof vstop === "function") { vstop(); VKEY = ""; }
   navPush(v);
   VIEW = v; $("boot").classList.add("hidden"); $("toast").classList.add("hidden");
-  for (const s of ["auth","home","exam","result","admin","practice","review","daily","progress","profile","howto","about"]) $(s).classList.toggle("hidden", s !== v);
-  $("subnav").classList.toggle("hidden", v === "auth" || v === "exam" || v === "admin" || !T());
+  if (v !== "ringPlay" && typeof rpStop === "function") rpStop();
+  for (const s of ["auth","home","exam","result","admin","practice","review","daily","progress","profile","howto","about","ring","ringPlay","ringRes"]) $(s).classList.toggle("hidden", s !== v);
+  $("subnav").classList.toggle("hidden", v === "auth" || v === "exam" || v === "ringPlay" || v === "admin" || !T());
   if (!T()) $("who").classList.add("hidden");
-  document.querySelectorAll("#subnav [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll("#subnav [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v || (b.dataset.v === "ring" && (v === "ringPlay" || v === "ringRes"))));
   const cb = document.querySelector(`#subnav [data-v="${v}"]`); $("snCur").textContent = cb ? cb.textContent.replace(/\d+$/, "").trim() : ""; $("snAll").textContent = t("sections");
   $("subnav").classList.remove("open"); $("snTog").setAttribute("aria-expanded", "false"); $("userMenu").classList.add("hidden");
   $("who").classList.toggle("hidden", v === "auth" || !T());
@@ -1759,6 +1818,7 @@ async function go(v) {
     if (v === "practice" || v === "review") renderLocks();
     if (v === "review") renderReviewPage();
     if (v === "daily") { DAILY = await rpc("daily_status", {p_token:T()}); renderDaily(); }
+    if (v === "ring") await ringLoad();
     if (v === "progress") { [PROG, FC] = await Promise.all([rpc("my_progress", {p_token:T()}), rpc("my_forecast", {p_token:T()}).catch(() => null)]); renderProgress(); }
     if (v === "profile") fillProfile();
     if (v === "howto") renderHow();
@@ -2059,11 +2119,12 @@ function setWho() {
   $("userName").textContent = ME.full_name; paintAv($("userAv"), ME);
   $("navAdmin").classList.toggle("hidden", !ME.is_admin);
 }
-function afterMe() { MT_PEEK = false; setTimeout(paintMaint, 0); setTimeout(evCheck, 0); setWho(); const rn = Number(ME.review) || 0; $("nvRvN").textContent = rn; $("nvRvN").classList.toggle("hidden", !rn); $("cw").classList.toggle("hidden", !!ME.is_admin); document.querySelector(".bellw").classList.remove("hidden"); if (!ntTimer) startPoll(); setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
+function afterMe() { MT_PEEK = false; setTimeout(paintMaint, 0); setTimeout(evCheck, 0); setWho(); const rn = Number(ME.review) || 0; $("nvRvN").textContent = rn; $("nvRvN").classList.toggle("hidden", !rn); const rgn = Number(ME.ring_turn) || 0; $("nvRgN").textContent = rgn; $("nvRgN").classList.toggle("hidden", !rgn); $("cw").classList.toggle("hidden", !!ME.is_admin); document.querySelector(".bellw").classList.remove("hidden"); if (!ntTimer) startPoll(); setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
 async function goHome() {
   ME = await rpc("me", {p_token:T()}); afterMe();
   const after = AFTER_AUTH; AFTER_AUTH = null; closeAuth();
   if (after === "decl") { show("howto"); renderHow(); setTimeout(openDecl, 50); try { HIST = await rpc("my_attempts", {p_token:T()}); } catch(e) {} return; }
+  if (RING_CODE) { const c = RING_CODE; RING_CODE = null; $("rgBan").classList.add("hidden"); show("home"); renderHome(); ringJoinCode(c); try { HIST = await rpc("my_attempts", {p_token:T()}); renderHome(); } catch(e) {} return; }
   show("home"); renderHome();
   HIST = await rpc("my_attempts", {p_token:T()}); renderHome();
 }
@@ -2116,6 +2177,185 @@ $("hRsNew").onclick = async () => {
   $("hRsNew").disabled = false;
 };
 $("hStart").onclick = () => { if ($("hStart").dataset.locked) showLimit("exam"); else startExam(); };
+
+/* ---------- Mind ring ---------- */
+let RING_CODE = null, RG = null, RGTAB = "act", RP = null, RPT = null, RR = null;
+const rgHue = n => [...String(n || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+function rgAv(p, size = 44) {
+  if (!p) return `<span class="rgAv q" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px">?</span>`;
+  return p.avatar ? `<span class="rgAv" style="width:${size}px;height:${size}px;background-image:url('${p.avatar}')"></span>` : `<span class="rgAv h${rgHue(p.name)}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .42)}px">${esc(String(p.name || "?").trim().charAt(0).toUpperCase())}</span>`;
+}
+const rgLink = c => location.origin + location.pathname + "?d=" + c;
+function rgDots(res, total, cur) { let h = ""; for (let i = 0; i < total; i++) h += `<b class="${i < res.length ? (res[i] ? "y" : "n") : i === cur ? "c" : ""}"></b>`; return h; }
+function ringNtText(d) {
+  if (d.ev === "turn") return t("rgNtTurn", {n:d.name || ""});
+  if (d.ev === "join") return t("rgNtJoin", {n:d.name || ""});
+  if (d.ev === "challenge") return t("rgNtCh", {n:d.name || ""});
+  if (d.ev === "done") return t(d.res === "won" ? "rgNtWon" : d.res === "lost" ? "rgNtLost" : "rgNtDraw", {n:d.name || "", a:d.me ?? 0, b:d.op ?? 0});
+  return t("nvRing");
+}
+$("bellL").addEventListener("click", e => {
+  const it = e.target.closest(".rgni"); if (!it) return;
+  $("bellP").classList.add("hidden");
+  if (it.dataset.rge === "challenge" && it.dataset.rgn) ringJoinCode(it.dataset.rgn);
+  else if (it.dataset.rge === "done" && it.dataset.rgd) ringOpenRes(it.dataset.rgd);
+  else go("ring");
+});
+async function ringLoad() {
+  RG = await rpc("duel_list", {p_token:T()}); renderRing();
+}
+function renderRing() {
+  if (!RG || !ME) return;
+  const me = {name:ME.full_name, avatar:ME.avatar};
+  const sh = document.querySelector(".rgF1 .rgShield");
+  sh.style.backgroundImage = ME.avatar ? `url('${ME.avatar}')` : ""; sh.classList.toggle("img", !!ME.avatar);
+  $("rgMeIni").textContent = String(ME.full_name || "?").trim().charAt(0).toUpperCase();
+  $("rgMeTag").textContent = t("rgYou") + " · " + RG.rating + " ⭐" + (RG.streak >= 2 ? " · 🔥" + RG.streak : "");
+  $("rgRand").textContent = "⚔ " + t("rgRand"); $("rgFriend").textContent = "🔗 " + t("rgFriend");
+  const tb = $("rgTabs").children; tb[0].textContent = t("rgTabAct") + (RG.active.length ? " · " + RG.active.length : ""); tb[1].textContent = t("rgTabDone");
+  [...tb].forEach(b => b.classList.toggle("on", b.dataset.rt === RGTAB));
+  $("rgFree").textContent = RG.left === null || RG.left === undefined ? "♾ " + t("rgUnl") : "🎟 " + t("rgFreeN", {n:RG.left, l:RG.free});
+  $("rgInv").innerHTML = (RG.invites || []).map(v => `<div class="rgInvC">${rgAv(v, 40)}<div class="t">${esc(t("rgInvFrom", {n:v.name}))}</div><button class="btn rgGold sm" data-rgacc="${esc(v.code)}">${esc(t("rgAccept"))}</button></div>`).join("");
+  const list = RGTAB === "act" ? RG.active : RG.done;
+  $("rgList").innerHTML = list.length ? list.map(rgItem).join("") : `<div class="rgEmpty"><i>⚔️</i>${esc(t(RGTAB === "act" ? "rgEmptyAct" : "rgEmptyDone"))}</div>`;
+  $("rgBoard").innerHTML = RG.board.length ? RG.board.slice(0, 10).map((b, i) => `<div class="rgB${b.me ? " me" : ""}"><span class="r">${i + 1}</span>${rgAv(b, 30)}<b>${esc(b.me ? t("rgYou") : b.name)}</b><span class="w">${b.week > 0 ? "+" : ""}${b.week}</span><span class="gold" style="color:var(--gold2);font-weight:700">${b.rating} ⭐</span></div>`).join("") : `<p class="mute small" style="margin:10px 0">${esc(t("rgBoardEmpty"))}</p>`;
+}
+function rgItem(d) {
+  const me = d.me, op = d.opp, my = me.done;
+  let nm, sub = "", act, sc = `${me.score} : ${op ? op.score : "–"}`;
+  if (op) { nm = esc(op.name); sub = `${op.rating} ⭐`; }
+  else if (d.kind === "friend") { nm = esc(d.target ? t("rgChTo", {n:d.target}) : t("rgInvite")); sub = d.expires ? esc(t("rgExp", {h:Math.max(0, Math.ceil((new Date(d.expires) - Date.now()) / 36e5))})) : ""; }
+  else { nm = esc(t("rgRandOpp")); sub = esc(t("rgSearching")); }
+  if (d.status === "done") act = `<span class="rgChip ${d.winner === "won" ? "won" : d.winner === "lost" ? "lost" : "wait"}">${esc(t(d.winner === "won" ? "rgWon" : d.winner === "lost" ? "rgLost" : "rgDraw"))} · ${d.delta > 0 ? "+" : ""}${d.delta ?? 0} ⭐</span>`;
+  else if (d.status === "expired") act = `<span class="rgChip wait">${esc(t("rgExpired"))}</span>`;
+  else if (!my) act = `<button class="btn rgGold sm" data-rgplay="${d.id}">${esc(t(me.res.length ? "rgCont" : "rgYourTurn"))} →</button>`;
+  else if (!op && d.kind === "friend") act = `<button class="btn rgGhost sm" data-rgshare="${esc(d.code)}">🔗 ${esc(t("rgSendLink"))}</button>`;
+  else if (!op) act = `<span class="rgChip wait">⏳ ${esc(t("rgSearching"))}</span>`;
+  else act = `<span class="rgChip wait">⏳ ${esc(t("rgWaitFor", {n:op.name}))}</span>`;
+  return `<div class="rgIt" data-rgo="${d.id}" data-rgmy="${my ? 1 : 0}" data-rgst="${d.status}">${rgAv(op, 44)}<div><b class="nm">${nm}</b><span class="sub">${sub}</span><div class="rgD">${rgDots(me.res, d.total, -1)}</div></div><div class="rgS">${sc}</div><div class="act">${act}</div></div>`;
+}
+$("rgTabs").onclick = e => { const b = e.target.closest("[data-rt]"); if (!b) return; RGTAB = b.dataset.rt; renderRing(); };
+$("rgInv").onclick = e => { const b = e.target.closest("[data-rgacc]"); if (b) ringJoinCode(b.dataset.rgacc); };
+$("rgList").onclick = e => {
+  const sh = e.target.closest("[data-rgshare]"); if (sh) { e.stopPropagation(); return rgInvite(sh.dataset.rgshare, true); }
+  const pl = e.target.closest("[data-rgplay]"); if (pl) return ringPlay(pl.dataset.rgplay);
+  const it = e.target.closest("[data-rgo]"); if (!it) return;
+  if (it.dataset.rgmy === "1" || it.dataset.rgst === "done") ringOpenRes(it.dataset.rgo);
+  else if (it.dataset.rgst !== "expired") ringPlay(it.dataset.rgo);
+};
+async function ringCreate(kind) {
+  if (RG && RG.left === 0) return showLimit("ring");
+  try {
+    const r = await rpc("duel_create", {p_token:T(), p_kind:kind, p_msg:null});
+    if (kind === "friend") { rgInvite(r.code, false, r.id); return; }
+    toast(t(r.matched ? "rgMatched" : "rgNoMatch"));
+    ringPlay(r.id);
+  } catch(x) { if (LIMCODE[x.code]) showLimit(LIMCODE[x.code]); else toast(x.message); }
+}
+$("rgRand").onclick = () => ringCreate("random");
+$("rgFriend").onclick = () => ringCreate("friend");
+let RGINV = null;
+function rgInvite(code, played, id) {
+  RGINV = {code, id}; const url = rgLink(code), msg = t("rgShareTxt", {n:(ME && ME.full_name) || ""});
+  $("rgLink").textContent = url.replace(/^https?:\/\//, "");
+  const enc = encodeURIComponent, full = msg + " " + url;
+  $("rgShareRow").innerHTML = `<a href="https://t.me/share/url?url=${enc(url)}&text=${enc(msg)}" target="_blank" rel="noopener"><span style="background:#229ed9">✈</span>Telegram</a>
+    <a href="viber://forward?text=${enc(full)}"><span style="background:#7360f2">☎</span>Viber</a>
+    <a href="https://wa.me/?text=${enc(full)}" target="_blank" rel="noopener"><span style="background:#25d366">✆</span>WhatsApp</a>
+    <button type="button" id="rgCopy"><span style="background:#8a7a55">⧉</span>${esc(t("copy"))}</button>`;
+  $("rgCopy").onclick = async () => { try { if (navigator.share) { await navigator.share({title:t("nvRing"), text:msg, url}); return; } } catch(e) { if (e && e.name === "AbortError") return; } try { await navigator.clipboard.writeText(url); toast(t("copiedS")); } catch(e) { toast(url); } };
+  $("rgInvExp").textContent = t("rgInvExpT");
+  $("rgInvGo").textContent = played ? t("close") : "⚔ " + t("rgPlayNow");
+  $("rgInvGo").onclick = () => { $("rgInvM").classList.add("hidden"); if (!played && id) ringPlay(id); else if (VIEW === "ring") ringLoad(); };
+  $("rgInvM").classList.remove("hidden");
+}
+$("rgInvX").onclick = () => { $("rgInvM").classList.add("hidden"); if (VIEW === "ring") ringLoad(); };
+async function ringJoinCode(code) {
+  try { const r = await rpc("duel_join", {p_token:T(), p_code:code}); ringPlay(r.id); }
+  catch(x) { if (LIMCODE[x.code]) { await go("ring"); showLimit(LIMCODE[x.code]); } else { toast(x.code === "duel_expired" ? t("rgErrExp") : x.code === "duel_taken" ? t("rgErrTaken") : x.code === "no_duel" ? t("rgErrNone") : x.message); go("ring"); } }
+}
+async function ringInvBanner() {
+  try { const i = await rpc("duel_invite_info", {p_code:RING_CODE}); if (!i || !i.name) return;
+    $("rgBan").innerHTML = i.ok ? `⚔ ${esc(t("rgBan", {n:i.name}))}` : esc(t(i.why === "expired" ? "rgErrExp" : "rgErrTaken")); $("rgBan").classList.remove("hidden"); } catch(e) {}
+}
+/* play */
+function rpStop() { clearInterval(RPT); RPT = null; }
+async function ringPlay(id) { RP = {id}; show("ringPlay"); $("rpFb").textContent = ""; await rpNext(); }
+async function rpNext() {
+  rpStop();
+  let r; try { r = await rpc("duel_next", {p_token:T(), p_id:RP.id}); } catch(x) { toast(x.message); return go("ring"); }
+  if (r.finished) return ringOpenRes(RP.id);
+  RP = {...RP, st:r.state, idx:r.idx, q:r.q, lim:r.limit_ms, end:Date.now() + r.left_ms, busy:false, opp_ms:r.opp_ms};
+  const st = r.state, op = st.opp;
+  $("rpMe").innerHTML = rgAv(st.me, 50) + esc(t("rgYou"));
+  $("rpOp").innerHTML = rgAv(op, 50) + esc(op ? op.name : t("rgOpp"));
+  $("rpSc").textContent = `${st.me.score} : ${op ? op.score : 0}`;
+  $("rpN").textContent = t("rgQOf", {i:r.idx + 1, n:st.total});
+  $("rpDots").innerHTML = rgDots(st.me.res, st.total, r.idx);
+  $("rpQn").textContent = t("rgQn", {i:r.idx + 1});
+  $("rpText").textContent = r.q.text;
+  const ord = shuffled(r.q.options.length, RP.id + ":" + r.q.id), lt = t("letters");
+  $("rpOpts").innerHTML = ord.map((k, j) => `<button class="rgO" data-k="${k}"><i>${esc(lt[j] || j + 1)}</i><span>${esc(r.q.options[k])}</span></button>`).join("");
+  $("rpOppT").textContent = !op ? (st.kind === "random" ? t("rgOppNone") : t("rgOppInv")) : r.opp_ms !== null && r.opp_ms !== undefined ? t("rgOppMs", {n:op.name, s:(r.opp_ms / 1000).toFixed(1)}) : t("rgOppNot", {n:op.name});
+  $("rpFb").className = "rgFb"; $("rpFb").innerHTML = "";
+  rpTick(); RPT = setInterval(rpTick, 200);
+}
+function rpTick() {
+  const left = Math.max(0, RP.end - Date.now());
+  $("rpBar").style.width = (100 * left / RP.lim) + "%";
+  $("rpSec").textContent = "⏱ " + t("rgSec", {n:Math.ceil(left / 1000)});
+  if (left <= 0 && !RP.busy) rpAnswer(-1);
+}
+$("rpOpts").onclick = e => { const b = e.target.closest("[data-k]"); if (b && !RP.busy) rpAnswer(Number(b.dataset.k), b); };
+async function rpAnswer(k, btn) {
+  RP.busy = true; rpStop();
+  $("rpOpts").querySelectorAll("button").forEach(x => x.disabled = true);
+  let r; try { r = await rpc("duel_answer", {p_token:T(), p_id:RP.id, p_idx:RP.idx, p_choice:k}); } catch(x) { toast(x.message); return setTimeout(rpNext, 800); }
+  $("rpOpts").querySelectorAll("[data-k]").forEach(x => { const kk = Number(x.dataset.k); if (kk === r.correct) x.classList.add("ok"); else if (kk === k) x.classList.add("no"); });
+  const op = RP.st.opp;
+  $("rpSc").textContent = `${r.my_score} : ${op ? op.score + (r.opp ? r.opp.points : 0) : 0}`;
+  $("rpFb").className = "rgFb " + (r.ok ? "y" : "n");
+  $("rpFb").innerHTML = esc(k < 0 ? "⏱ " + t("rgTimeout") : r.ok ? "✓ " + t("rgRight", {p:10, b:Math.max(0, r.points - 10)}) : "✗ " + t("rgWrong")) +
+    (r.opp && op ? `<small>${esc(t(r.opp.ok ? "rgOppOk" : "rgOppNo", {n:op.name, s:(r.opp.ms / 1000).toFixed(1)}))}</small>` : "");
+  setTimeout(rpNext, r.ok ? 1300 : 2100);
+}
+$("rpQuit").onclick = async () => { if (await ask(t("rgQuitT"), t("rgQuitB"))) { rpStop(); go("ring"); } };
+/* result */
+async function ringOpenRes(id) {
+  try { RR = await rpc("duel_result", {p_token:T(), p_id:id}); } catch(x) { toast(x.message); return go("ring"); }
+  show("ringRes"); renderRingRes();
+}
+function renderRingRes() {
+  const r = RR, st = r.state, op = st.opp, done = st.status === "done";
+  const w = st.winner;
+  $("rrIc").textContent = !done ? "⏳" : w === "won" ? "🏆" : w === "lost" ? "🥈" : "🤝";
+  $("rrT").textContent = !done ? t("rgMyDone") : t(w === "won" ? "rgWonT" : w === "lost" ? "rgLostT" : "rgDrawT");
+  $("rrS").textContent = !done ? (op ? t("rgWaitFor", {n:op.name}) : st.kind === "friend" ? t("rgWaitFriend") : t("rgSearching")) : op ? t(w === "won" ? "rgBeat" : w === "lost" ? "rgBeaten" : "rgTie", {n:op.name}) : "";
+  const myOk = r.items.filter(i => i.me && i.me.ok).length, opOk = r.items.filter(i => i.op && i.op.ok).length;
+  $("rrVs").innerHTML = `<div class="rgP">${rgAv(st.me, 52)}${esc(t("rgYou"))}</div><div class="rgSc"><b>${st.me.score} : ${op && (done || op.done) ? op.score : "–"}</b><span>${esc(t("rgOkN", {a:myOk, b:op && (done || op.done) ? opOk : "–"}))}</span></div><div class="rgP">${rgAv(op, 52)}${esc(op ? op.name : t("rgOpp"))}</div>`;
+  $("rrChips").innerHTML = (done ? `<span class="rgChip ${st.delta > 0 ? "won" : st.delta < 0 ? "lost" : "wait"}">${st.delta > 0 ? "+" : ""}${st.delta ?? 0} ⭐ · ${st.me.rating}</span>` : "") + (done && w === "won" && r.streak >= 2 ? `<span class="rgChip turn">🔥 ${esc(t("rgStreak", {n:r.streak}))}</span>` : "");
+  $("rrCmp").innerHTML = `<div class="rgCr h"><span>${esc(t("rgYou").toUpperCase())}</span><span></span><span>${esc((op ? op.name : t("rgOpp")).toUpperCase())}</span></div>` + r.items.map(i => {
+    const mk = m => !m ? `<span class="mute">—</span>` : `<span class="rgMk ${m.ok ? "y" : "n"}"><i>${m.ok ? "✓" : "✗"}</i><small>${m.p ? "+" + m.p : "0"} · ${((m.ms || 0) / 1000).toFixed(1)}″</small></span>`;
+    return `<div class="rgCr"><span>${mk(i.me)}</span><span class="mute">${i.i}</span><span>${mk(i.op)}</span></div>`; }).join("");
+  $("rrRe").classList.toggle("hidden", !(done && op)); $("rrShare").textContent = t(!done && !op && st.kind === "friend" ? "rgSendLink" : "rgShare");
+  $("rrDetB").textContent = "📖 " + t("rgDet"); $("rrDet").classList.add("hidden");
+  const lt = t("letters");
+  $("rrDet").innerHTML = r.items.map(i => `<div class="rgDq"><div class="rgLbl">${esc(t("rgQn", {i:i.i}))} ${i.me && i.me.ok ? "✓" : "✗"}</div><div style="font-weight:700;margin-top:4px">${esc(i.text || "")}</div>${(i.options || []).map((o, k) => `<div class="o ${k === i.correct ? "c" : i.me && i.me.c === k ? "w" : ""}">${esc(lt[k] || k + 1)}) ${esc(o)}</div>`).join("")}${i.explanation ? `<div class="ex">💡 ${esc(i.explanation)}</div>` : ""}</div>`).join("");
+}
+$("rrDetB").onclick = () => $("rrDet").classList.toggle("hidden");
+$("rrBack").onclick = () => go("ring");
+$("rrRe").onclick = async () => {
+  try { const r = await rpc("duel_rematch", {p_token:T(), p_id:RR.state.id}); toast(t("rgReSent", {n:RR.state.opp.name})); ringPlay(r.id); }
+  catch(x) { if (LIMCODE[x.code]) showLimit(LIMCODE[x.code]); else toast(x.message); }
+};
+$("rrShare").onclick = async () => {
+  const st = RR.state;
+  if (st.status !== "done" && !st.opp && st.kind === "friend") return rgInvite(st.code, true);
+  const txt = st.status === "done" && st.opp ? t(st.winner === "won" ? "rgShWon" : st.winner === "lost" ? "rgShLost" : "rgShDraw", {a:st.me.score, b:st.opp.score, n:st.opp.name}) : t("rgShGen");
+  const url = location.origin + location.pathname;
+  try { if (navigator.share) { await navigator.share({title:t("nvRing"), text:txt, url}); return; } } catch(e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(txt + " " + url); toast(t("copiedS")); } catch(e) { toast(txt); }
+};
 let PAYPLAN = 0, RCIMG = null;
 const onPlan = e => {
   const b = e.target.closest("[data-plan]"); if (!b) return;
@@ -2135,9 +2375,9 @@ const mePaid = () => !!(ME && (ME.is_admin || ME.sub_until));
 const prLeft = () => Math.max(0, Number(ME.practice_free ?? 50) - Number(ME.practice_used || 0));
 function showLimit(kind) {
   const lim = Number(ME.free_limit), pf = Number(ME.practice_free ?? 50);
-  $("limIc").textContent = kind === "daily" ? "⭐" : "🔒";
-  $("limT").textContent = t(kind === "daily" ? "limDailyT" : kind === "practice" ? "limPrT" : "limExT");
-  $("limP").textContent = t(kind === "daily" ? "limDailyP" : kind === "practice" ? "limPrP" : "limExP", {l:lim, p:pf});
+  $("limIc").textContent = kind === "daily" ? "⭐" : kind === "ring" ? "⚔️" : "🔒";
+  $("limT").textContent = t(kind === "daily" ? "limDailyT" : kind === "practice" ? "limPrT" : kind === "ring" ? "limRgT" : "limExT");
+  $("limP").textContent = t(kind === "daily" ? "limDailyP" : kind === "practice" ? "limPrP" : kind === "ring" ? "limRgP" : "limExP", {l:lim, p:pf, r:Number(ME.ring_free ?? 1)});
   const exUsed = Number(ME.used) >= lim, prUsed = prLeft() <= 0;
   $("limFree").innerHTML = `<span class="${exUsed ? "x" : ""}">${esc(t("limFreeEx", {u:Math.min(Number(ME.used), lim), l:lim}))}</span><span class="${prUsed ? "x" : ""}">${esc(t("limFreePr", {u:Math.min(Number(ME.practice_used || 0), pf), l:pf}))}</span>`;
   const plans = Array.isArray(ME.plans) ? ME.plans : [];
@@ -2147,7 +2387,7 @@ function showLimit(kind) {
 $("limPlans").onclick = e => { if (!e.target.closest("[data-plan]")) return; $("limM").classList.add("hidden"); onPlan(e); };
 $("limX").onclick = () => $("limM").classList.add("hidden");
 $("limM").addEventListener("mousedown", e => { if (e.target === $("limM")) $("limM").classList.add("hidden"); });
-const LIMCODE = {need_payment:"exam", need_payment_practice:"practice", need_sub:"daily"};
+const LIMCODE = {need_payment:"exam", need_payment_practice:"practice", need_sub:"daily", need_payment_ring:"ring"};
 $("payM").addEventListener("click", async e => {
   const c = e.target.closest("[data-copy]"); if (!c) return;
   const v = String(ME.pay_card).replace(/\D/g, "");
@@ -2963,7 +3203,7 @@ $("slList").onclick = async e => {
   try { await rpc("admin_set_sale_amount", {p_token:T(), p_id:b.dataset.samt, p_amount:Math.round(Number(v))}); SL = await rpc("admin_sales", {p_token:T()}); renderSales(); toast(t("amountSaved")); } catch(x) { toast(x.message); }
 };
 function fillPaySet() {
-  $("pyFree").value = ME.free_limit; $("pyPractice").value = Number(ME.practice_free ?? 50);
+  $("pyFree").value = ME.free_limit; $("pyPractice").value = Number(ME.practice_free ?? 50); $("pyRing").value = Number(ME.ring_free ?? 1);
   const plans = Array.isArray(ME.plans) ? ME.plans : [];
   $("pyPlans").innerHTML = plans.map((p, i) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px"><div><label>${esc(t("planN", {n:i + 1}))} — ${esc(t("days"))}</label><input type="number" min="1" max="3660" class="pyD" value="${Number(p.days)}" required></div><div><label>${esc(t("price"))}</label><input type="number" min="0" max="10000000" class="pyP" value="${Number(p.price)}" required></div></div>`).join("");
   $("pyContact").value = ME.pay_contact || ""; $("pyCard").value = ME.pay_card || ""; $("pyTg").value = ME.tg || "";
@@ -2972,7 +3212,7 @@ $("fPay").onsubmit = async e => {
   e.preventDefault(); $("pyErr").textContent = "";
   const ds = [...document.querySelectorAll(".pyD")], ps = [...document.querySelectorAll(".pyP")];
   const plans = ds.map((d, i) => ({code:(ME.plans[i] && ME.plans[i].code) || ("p" + i), days:Number(d.value), price:Number(ps[i].value)}));
-  try { await rpc("admin_pay_settings2", {p_token:T(), p_free:Number($("pyFree").value), p_practice:Number($("pyPractice").value), p_plans:plans, p_contact:$("pyContact").value}); await rpc("admin_contact_settings", {p_token:T(), p_idram:"", p_card:$("pyCard").value, p_tg:$("pyTg").value}); ME = await rpc("me", {p_token:T()}); afterMe(); fillPaySet(); renderUsers(); toast(t("setSaved")); }
+  try { await rpc("admin_pay_settings3", {p_token:T(), p_free:Number($("pyFree").value), p_practice:Number($("pyPractice").value), p_ring:Number($("pyRing").value), p_plans:plans, p_contact:$("pyContact").value}); await rpc("admin_contact_settings", {p_token:T(), p_idram:"", p_card:$("pyCard").value, p_tg:$("pyTg").value}); ME = await rpc("me", {p_token:T()}); afterMe(); fillPaySet(); renderUsers(); toast(t("setSaved")); }
   catch(x) { $("pyErr").textContent = x.message; }
 };
 document.querySelectorAll("[name=ntw]").forEach(r => r.onchange = () => $("ntUser").classList.toggle("hidden", document.querySelector("[name=ntw]:checked").value !== "one"));
@@ -3299,6 +3539,7 @@ window.addEventListener("popstate", async e => {
   try {
     if (!T()) { if (v === "howto" || v === "about") await go(v); else show("auth"); }
     else if (v === "auth" || v === "exam" || v === "result" || v === "home") await goHome();
+    else if (v === "ringPlay" || v === "ringRes") await go("ring");
     else if (v === "admin") { if (ME && ME.is_admin) goAdmin(); else await goHome(); }
     else await go(v);
   } finally { NAV_POP = false; }
@@ -3365,8 +3606,9 @@ setInterval(() => { if (document.visibilityState === "visible") loadMaint(); }, 
 (async () => {
   await loadMaint();
   const want = (location.hash || "").slice(1);
-  if (!T()) { show("auth"); if (want === "howto" || want === "about") go(want); return; }
-  try { await goHome(); if (["practice","review","daily","progress","profile","howto","about"].includes(want)) go(want); } catch(x) { S = null; saveS(); show("auth"); }
+  try { const qs = new URLSearchParams(location.search); const dc = qs.get("d"); if (dc && /^[A-Za-z0-9]{4,10}$/.test(dc)) { RING_CODE = dc.toUpperCase(); history.replaceState(history.state, "", location.pathname + location.hash); } } catch(x) {}
+  if (!T()) { show("auth"); if (RING_CODE) ringInvBanner(); else if (want === "howto" || want === "about") go(want); return; }
+  try { await goHome(); if (RING_CODE) { const c = RING_CODE; RING_CODE = null; ringJoinCode(c); } else if (["practice","review","daily","progress","profile","howto","about","ring"].includes(want)) go(want); } catch(x) { S = null; saveS(); show("auth"); }
 })();
 }
 </script>
@@ -3424,7 +3666,7 @@ pre.fmt{background:#0b121099}
  #subnav{position:fixed!important;top:auto!important;inset-inline:0;bottom:0;z-index:8;background:linear-gradient(180deg,#0b1210e6,#0b1210fa)!important;backdrop-filter:blur(12px);border:0!important;border-top:1px solid #e8c77a44!important;padding-bottom:env(safe-area-inset-bottom)}
  #subnav .wrap{display:block!important;padding:0!important;max-width:none}
  #snTog{display:none!important}
- #subnav .snl,#subnav.open .snl{display:grid!important;grid-template-columns:repeat(6,1fr);gap:0;margin:0}
+ #subnav .snl,#subnav.open .snl{display:grid!important;grid-template-columns:repeat(7,1fr);gap:0;margin:0}
  #subnav .snl button,#subnav.open .snl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:transparent!important;border-radius:0!important;min-height:64px;padding:6px 2px!important;font-size:10.5px!important;line-height:1.15;text-align:center;white-space:normal;color:#aebbb6!important;position:relative}
  #subnav button[data-v]::before{margin:0;font-size:20px}
  #subnav .snl button.on{color:var(--gold2)!important;background:transparent!important;box-shadow:inset 0 2px 0 var(--gold2)}
@@ -3446,7 +3688,7 @@ pre.fmt{background:#0b121099}
 
 @media(min-width:1081px){#subnav .snl button{white-space:normal!important;gap:0}#subnav .snl button>span:first-of-type{flex:1}}
 @media(max-width:1080px){
- #subnav .snl,#subnav.open .snl{grid-template-columns:repeat(5,1fr)!important}
+ #subnav .snl,#subnav.open .snl{grid-template-columns:repeat(6,1fr)!important}
  #subnav .snl [data-v=howto]{display:none!important}
  #subnav .snl button,#subnav.open .snl button{font-size:10.5px!important;overflow:hidden}
  #subnav .snl button>span:first-of-type{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -3507,6 +3749,7 @@ header{position:sticky!important;top:0;z-index:30!important}
 #subnav [data-v=daily]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
 #subnav [data-v=progress]::before{content:""!important;background:url("data:image/png;base64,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") center/contain no-repeat}
 #subnav [data-v=howto]::before{content:""!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e8c77a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='13' width='46' height='42' rx='6'/%3E%3Cpath d='M9 25h46M21 8v10M43 8v10'/%3E%3Cpath d='M22 40l7 7 13-14'/%3E%3C/svg%3E") center/contain no-repeat}
+#subnav [data-v=ring]::before{content:""!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23e8c77a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 8l26 26M10 8h9l22 22M10 8v9l22 22'/%3E%3Cpath d='M54 8L28 34M54 8h-9L23 30M54 8v9L32 39'/%3E%3Cpath d='M30 38l-8 8M34 38l8 8M18 42l6 6M46 42l-6 6'/%3E%3Ccircle cx='15' cy='51' r='4'/%3E%3Ccircle cx='49' cy='51' r='4'/%3E%3C/svg%3E") center/contain no-repeat}
 #subnav button[data-v]::before{width:26px!important;height:26px!important;flex:none;opacity:.72;transition:opacity .2s,transform .2s,filter .2s}
 #subnav button[data-v].on::before,#subnav button[data-v]:hover::before{opacity:1;filter:drop-shadow(0 0 6px #e8c77a55)}
 @media(min-width:1081px){#subnav button[data-v]::before{margin-inline-end:12px!important}}
@@ -3915,6 +4158,100 @@ html.lm .qtip{background:#fffdf8;color:var(--ink);border-color:#c9a45c88;box-sha
 }
 
 .card:has(.qhelp.open),.card:has(.qhelp:hover),.feedback:has(.qhelp.open),.feedback:has(.qhelp:hover){position:relative;z-index:6}
+</style>
+<style id="ringCss">
+.rgArena{position:relative;overflow:hidden;border-radius:22px;min-height:300px;border:1px solid #e8c77a66;box-shadow:0 18px 40px #0005;color:#fff;
+ background:var(--tileg),radial-gradient(520px 300px at 50% 125%,#e8c77a40,transparent 60%),linear-gradient(110deg,#0e3b2f 0%,#0b1210 46%,#0b1210 54%,#5c1520 100%)}
+.rgBolt{position:absolute;left:50%;top:-10%;width:6px;height:120%;transform:translateX(-50%) skewX(-12deg);background:linear-gradient(#fff0,#ffe6a8,#e8c77a,#fff0);box-shadow:0 0 40px 10px #e8c77a55;opacity:.3;animation:rgFl 3.2s ease-in-out infinite}
+@keyframes rgFl{0%,100%{opacity:.18}45%{opacity:.4}50%{opacity:.75}55%{opacity:.35}}
+.rgF{position:absolute;bottom:22px;display:flex;flex-direction:column;align-items:center;gap:10px}.rgF1{left:7%}.rgF2{right:7%}
+.rgShield{width:130px;height:148px;clip-path:polygon(50% 0,100% 14%,100% 55%,50% 100%,0 55%,0 14%);display:grid;place-items:center;font-size:56px;font-weight:800;color:#fff;background-size:cover;background-position:center}
+.rgShield.g{background-color:#0f8a5a;background-image:linear-gradient(160deg,#18a36f,#0b5c40)}.rgShield.r{background-image:linear-gradient(160deg,#c2414d,#6e1520)}
+.rgShield.img span{display:none}
+.rgArena{background:linear-gradient(180deg,#0b121000 55%,#0b1210b3),url(ring.jpg) center/cover no-repeat,linear-gradient(110deg,#0e3b2f,#0b1210 50%,#5c1520)!important;aspect-ratio:3/1;min-height:320px}
+.rgArena .rgBolt,.rgArena .rgShield{display:none}.rgF{bottom:16px}.rgF1{left:4%}.rgF2{right:4%}
+.rgMid{padding-top:26px}.rgMid:before{inset:10px -40px;background:radial-gradient(closest-side,#0b1210d9,#0b121000)}
+.rgTag{background:#0b1210cc;border:1px solid #e8c77a55;border-radius:10px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+.rgMid{position:relative;z-index:2;max-width:480px;margin:0 auto;padding:34px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rgMid:before{content:"";position:absolute;inset:20px -20px;background:radial-gradient(closest-side,#0b1210e6,#0b121000);z-index:-1}
+.rgKick{font-size:11px;letter-spacing:2px;color:#e8c77a;font-weight:700;text-transform:uppercase}
+.rgTitle{font-family:"Noto Serif Armenian",serif;font-size:46px;line-height:1.1;margin:0;color:#fff;text-shadow:0 4px 24px #000}
+.rgLead{color:#cfd8d5;margin:0;font-size:15px}
+.rgBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.btn.rgGold.rgGold.rgGold.rgGold{background:linear-gradient(135deg,#f0d491,#c9a45c 60%,#a9822f)!important;color:#1b1408!important;border:0!important;box-shadow:0 10px 26px #c9a45c55;font-weight:800}
+.btn.rgGhost{background:#0b121099!important;color:#f3e3bd!important;border:1.5px solid #e8c77a77!important}
+html.lm .btn.rgGhost.rgGhost.rgGhost.rgGhost{background:#fffdf8!important;color:#6b4d17!important}
+.rgArena .rgTitle,html.lm .rgArena .rgTitle{color:#fff!important}html.lm .rgArena .rgLead{color:#cfd8d5!important}
+html.lm .rgArena .btn.rgGhost.rgGhost.rgGhost.rgGhost{background:#0b121099!important;color:#f3e3bd!important}
+.rgWide{width:100%;margin-top:10px}
+.rgRow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
+.rgTabs{display:flex;gap:8px}.rgTabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.rgTabs button.on{background:linear-gradient(135deg,#e8c77a,#c9a45c);color:#1b1408;border-color:transparent}
+.rgChip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.rgChip.turn{background:#e8c77a26;color:var(--gold2)}.rgChip.wait{background:#8882;color:var(--mute)}.rgChip.won{background:#16a46c26;color:#16a46c}.rgChip.lost{background:#e5484d22;color:#e5484d}
+.rgGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.rgList{padding:4px!important}
+.rgIt{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px}
+.rgIt:last-child{border-bottom:0}.rgIt:hover{background:#c9a45c12}
+.rgIt b.nm{display:block}.rgIt .sub{font-size:12.5px;color:var(--mute)}
+.rgAv{border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;background-size:cover;background-position:center}
+.rgAv.h0{background-color:#0f8a5a}.rgAv.h1{background-color:#a3459a}.rgAv.h2{background-color:#3b6fd8}.rgAv.h3{background-color:#c08a2b}.rgAv.q{background-color:#c08a2b}
+.rgD{display:flex;gap:4px;margin-top:6px}.rgD b{width:14px;height:6px;border-radius:3px;background:#8883}.rgD b.y{background:#16a46c}.rgD b.n{background:#e5484d}.rgD b.c{background:var(--gold2)}
+.rgS{font-family:"Noto Serif Armenian",serif;font-size:21px;font-weight:800;min-width:64px;text-align:center;white-space:nowrap}
+.rgEmpty{text-align:center;padding:36px 12px;color:var(--mute)}.rgEmpty i{display:block;font-style:normal;font-size:38px;margin-bottom:6px}
+.rgBoard{padding:16px 18px!important}
+.rgLbl{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);font-weight:800}
+.rgB{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.rgB:last-child{border:0}
+.rgB .r{width:22px;color:var(--gold);font-weight:800}.rgB b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rgB .w{font-size:12px;color:#16a46c;font-weight:700}.rgB.me{background:#c9a45c14;border-radius:10px;padding-inline:6px}
+.rgHow{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13.5px}.rgHow ul{margin:6px 0 0;padding-inline-start:18px;color:var(--mute);line-height:1.6}
+.rgInvC{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid #e8c77a77;background:#e8c77a18;margin-top:14px}
+.rgInvC .t{flex:1;font-weight:700}
+/* play */
+.rgPW{max-width:620px}
+.rgVs{display:flex;align-items:center;justify-content:space-between;padding:12px 14px!important}
+.rgP{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;width:100px;text-align:center}
+.rgSc{text-align:center}.rgSc b{display:block;font-family:"Noto Serif Armenian",serif;font-size:34px;font-weight:800;line-height:1.1}.rgSc span{font-size:12px;color:var(--mute)}
+.rgDots{display:flex;gap:5px;justify-content:center;margin-top:12px}.rgDots b{width:24px;height:6px;border-radius:3px;background:#8883}.rgDots b.y{background:#16a46c}.rgDots b.n{background:#e5484d}.rgDots b.c{background:var(--gold2)}
+.rgTm{height:8px;border-radius:9px;background:#8882;overflow:hidden;margin:14px 0 6px}.rgTm i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#e5484d,#e8c77a);transition:width .25s linear}
+.rgTmR{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.rgQ{margin-top:12px;padding:16px!important}.rgQt{font-size:17px;font-weight:700;line-height:1.45;margin-top:6px}
+.rgOpts{display:grid;gap:10px;margin-top:12px}
+.rgO{display:flex;gap:12px;align-items:center;text-align:start;width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;cursor:pointer}
+.rgO:hover:not(:disabled){border-color:var(--gold)}
+.rgO i{font-style:normal;width:28px;height:28px;border-radius:50%;border:1.5px solid #e8c77a88;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--gold);flex:none}
+.rgO.ok{border-color:#16a46c;background:#16a46c22}.rgO.ok i{background:#16a46c;border-color:#16a46c;color:#fff}
+.rgO.no{border-color:#e5484d;background:#e5484d1c}.rgO.no i{background:#e5484d;border-color:#e5484d;color:#fff}
+.rgFb{min-height:28px;text-align:center;font-weight:800;margin-top:12px}.rgFb.y{color:#16a46c}.rgFb.n{color:#e5484d}.rgFb small{display:block;font-weight:600;color:var(--mute);margin-top:2px}
+.rgQuit{display:block;margin:12px auto 0}
+/* result */
+.rgResH{text-align:center;margin:10px 0 14px}.rgTro{font-size:56px;line-height:1}.rgResH h1{font-family:"Noto Serif Armenian",serif;font-size:32px;margin:6px 0 2px;color:var(--gold2)}
+.rgChips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.rgCmp{padding:10px 14px!important}
+.rgCr{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;text-align:center;padding:5px 0;font-size:13px;border-bottom:1px solid var(--line)}.rgCr:last-child{border:0}
+.rgCr.h{font-size:11px;letter-spacing:1px;color:var(--mute);font-weight:800}
+.rgMk{display:inline-flex;align-items:center;gap:6px;font-weight:700}.rgMk i{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.rgMk.y i{background:#16a46c2e;color:#16a46c}.rgMk.n i{background:#e5484d2e;color:#e5484d}.rgMk small{color:var(--mute);font-weight:600}
+.rgActs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.rgDq{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--card)}
+.rgDq .o{padding:6px 10px;border-radius:9px;margin-top:5px;font-size:14px}.rgDq .o.c{background:#16a46c22;color:#16a46c;font-weight:700}.rgDq .o.w{background:#e5484d1c;color:#e5484d;font-weight:700}
+.rgDq .ex{margin-top:8px;font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);padding-top:8px}
+/* invite */
+#rgInvM{align-items:center;justify-content:center;padding:24px}.rgInvW{width:min(460px,100%);position:relative}
+.rgLink{padding:12px;border-radius:12px;border:1.5px dashed #e8c77a99;text-align:center;font-weight:800;color:var(--gold2);word-break:break-all;background:#c9a45c10}
+.rgShareRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;text-align:center;font-size:12px}
+.rgShareRow a,.rgShareRow button{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:none;border:0;font:inherit;font-size:12px;cursor:pointer}
+.rgShareRow span{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff}
+.rgBan{background:linear-gradient(110deg,#0e3b2f,#0b1210 50%,#5c1520);color:#fff;text-align:center;padding:14px 16px;font-weight:700;border-bottom:1px solid #e8c77a66}
+.rgBan b{color:#e8c77a}
+.rgni{cursor:pointer}
+body:has(#ringPlay:not(.hidden)) .cw{display:none!important}
+@media(max-width:780px){
+ .rgArena{--rgh:calc((100vw - 34px) / 3);min-height:0;aspect-ratio:auto;background:linear-gradient(180deg,#0b121000 calc(var(--rgh) - 46px),#0b1210 calc(var(--rgh) + 2px)),url(ring-m.jpg) top center/100% auto no-repeat,#0b1210!important}.rgF{position:static;display:none}.rgMid{padding-top:calc(var(--rgh) - 18px)!important}.rgMid:before{display:none}.rgTitle{font-size:36px}.rgMid{padding:26px 14px}
+ .rgGrid{grid-template-columns:1fr}
+ .rgIt{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rgIt .act{grid-column:1/-1}.rgIt .act .btn,.rgIt .act .rgChip{width:100%;justify-content:center}
+ .rgP{width:84px}.rgSc b{font-size:28px}
+ #rgInvM{padding:0;align-items:flex-end}.rgInvW{border-radius:22px 22px 0 0}
+}
 </style>
 </body>
 </html>
