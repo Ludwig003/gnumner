@@ -3176,12 +3176,12 @@ function paintUser() {
       <div class="card upbx"><div class="uplbl">${esc(t("upRecent"))}</div>${logHtml(d, 6)}</div>
     </div>`;
   } else if (UP_TAB === "tests") {
-    B.innerHTML = d.attempts.length ? `<div class="card upbx"><table class="uptab"><thead><tr><th>${esc(t("upDate"))}</th><th>${esc(t("upMode"))}</th><th>${esc(t("upRes"))}</th><th>${esc(t("upDur"))}</th><th></th></tr></thead><tbody>${d.attempts.map(a => {
+    B.innerHTML = d.attempts.length ? `<div class="card upbx"><table class="uptab upt-t"><thead><tr><th>${esc(t("upDate"))}</th><th>${esc(t("upMode"))}</th><th>${esc(t("upRes"))}</th><th>${esc(t("upDur"))}</th><th></th></tr></thead><tbody>${d.attempts.map(a => {
       const ok = a.finished_at && (a.mode !== "exam" || Number(a.percent) >= Number(ME.pass_percent)), mins = a.finished_at ? Math.max(1, Math.round((new Date(a.finished_at) - new Date(a.started_at)) / 60000)) : null;
       return `<tr><td>${esc(fmtDate(a.started_at))}</td><td>${esc(modeName(a.mode))}</td><td class="${a.finished_at ? (ok ? "ok" : "no") : "mute"}"><b>${a.finished_at ? (a.mode === "exam" ? esc(a.percent) + "%" : `${a.correct}/${a.total}`) : esc(t("upUnf"))}</b></td><td class="mute">${mins ? esc(t("rMin", {m:mins})) : "–"}</td><td>${a.finished_at ? `<button type="button" class="btn ghost sm" data-upres="${esc(a.id)}">${esc(t("upOpenR"))}</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mute">${esc(t("upNoT"))}</p>`;
   } else if (UP_TAB === "pay") {
     const st = s => s === "pending" ? `<span class="pill pend">${esc(t("pending"))}</span>` : s === "approved" ? `<span class="pill pass">${esc(t("approvedS"))}</span>` : `<span class="pill fail">${esc(t("rejectedS"))}</span>`;
-    B.innerHTML = d.payments.length ? `<div class="card upbx"><table class="uptab"><tbody>${d.payments.map(p => `<tr><td>${esc(fmtDate(p.created_at))}</td><td><b>${esc(fmtAmd(p.amount))}</b> · ${esc(t("planDays", {d:p.days}))}</td><td>${st(p.status)}</td><td>${p.has_image ? `<button type="button" class="btn ghost sm" data-pimg="${esc(p.id)}">${esc(t("viewImg"))}</button>` : ""}</td></tr>${p.message ? `<tr class="sub"><td colspan="4"><div class="msgq">${esc(p.message)}</div></td></tr>` : ""}`).join("")}</tbody></table></div>` : `<p class="mute">${esc(t("upNoP"))}</p>`;
+    B.innerHTML = d.payments.length ? `<div class="card upbx"><table class="uptab upt-p"><tbody>${d.payments.map(p => `<tr><td>${esc(fmtDate(p.created_at))}</td><td><b>${esc(fmtAmd(p.amount))}</b> · ${esc(t("planDays", {d:p.days}))}</td><td>${st(p.status)}</td><td>${p.has_image ? `<button type="button" class="btn ghost sm" data-pimg="${esc(p.id)}">${esc(t("viewImg"))}</button>` : ""}</td></tr>${p.message ? `<tr class="sub"><td colspan="4"><div class="msgq">${esc(p.message)}</div></td></tr>` : ""}`).join("")}</tbody></table></div>` : `<p class="mute">${esc(t("upNoP"))}</p>`;
   } else if (UP_TAB === "msg") {
     const all = [...d.feedback.map(f => ({...f, from:"u"})), ...d.sent.map(n => ({message:n.body, created_at:n.created_at, read_at:n.read_at, from:"a"}))].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     B.innerHTML = all.length ? `<div class="upchat">${all.map(m => `<div class="upmsg ${m.from}"><div class="upmh">${esc(t(m.from === "u" ? "upFromU" : "upToU"))} · ${esc(fmtDate(m.created_at))}${m.from === "a" ? ` · ${esc(t(m.read_at ? "upRead" : "upUnread"))}` : ""}</div><div>${esc(m.message || "")}</div></div>`).join("")}</div>` : `<p class="mute">${esc(t("upNoM"))}</p>`;
@@ -3203,7 +3203,7 @@ function upRingHtml() {
     return `<div class="card upbx"><button type="button" class="btn ghost sm" data-uprb="1">← ${esc(t("back"))}</button>
       <div class="uprvs"><div><b>${esc(d.a ? d.a.name : "?")}</b><span>@${esc(d.a ? d.a.username : "")}</span></div><div class="uprsc">${d.a ? d.a.score : 0} : ${d.b ? d.b.score : 0}</div><div><b>${esc(d.b ? d.b.name : t("rgSearching"))}</b><span>${d.b ? "@" + esc(d.b.username) : ""}</span></div></div>
       <p class="small mute" style="text-align:center;margin:0 0 8px">${esc(fmtDate(d.created_at))} · ${esc(t(d.kind === "random" ? "rgKRand" : "rgKFriend"))} · ${esc(d.winner === "a" ? t("rgWinner", {n:d.a.name}) : d.winner === "b" ? t("rgWinner", {n:d.b.name}) : d.winner === "draw" ? t("rgDraw") : t(d.status === "expired" ? "rgExpired" : "rgInProg"))}</p>
-      <table class="uptab"><thead><tr><th>#</th><th>${esc(t("colQ"))}</th><th>${esc(d.a ? d.a.name : "A")}</th><th>${esc(d.b ? d.b.name : "B")}</th><th>${esc(t("colCorrect"))}</th></tr></thead><tbody>${(d.items || []).map(it => `<tr><td>${it.i}</td><td>${esc(it.text || "")}</td><td>${cell(it.a, it)}</td><td>${cell(it.b, it)}</td><td class="ok">${esc((lt[it.correct] || "") + ") " + ((it.options || [])[it.correct] || ""))}</td></tr>`).join("")}</tbody></table></div>`;
+      <table class="uptab upt-d"><thead><tr><th>#</th><th>${esc(t("colQ"))}</th><th>${esc(d.a ? d.a.name : "A")}</th><th>${esc(d.b ? d.b.name : "B")}</th><th>${esc(t("colCorrect"))}</th></tr></thead><tbody>${(d.items || []).map(it => `<tr><td class="n">${it.i}</td><td class="q" data-n="${it.i}">${esc(it.text || "")}</td><td data-l="${esc(d.a ? d.a.name : "A")}">${cell(it.a, it)}</td><td data-l="${esc(d.b ? d.b.name : "B")}">${cell(it.b, it)}</td><td class="ok" data-l="${esc(t("colCorrect"))}">${esc((lt[it.correct] || "") + ") " + ((it.options || [])[it.correct] || ""))}</td></tr>`).join("")}</tbody></table></div>`;
   }
   const losses = r.played - r.wins - r.draws;
   const k = (v, l) => `<div><b>${v}</b><span>${esc(t(l))}</span></div>`;
@@ -3211,7 +3211,7 @@ function upRingHtml() {
     const ch = d.res === "won" ? `<span class="pill pass">${esc(t("rgWon"))}</span>` : d.res === "lost" ? `<span class="pill fail">${esc(t("rgLost"))}</span>` : d.res === "draw" ? `<span class="pill">${esc(t("rgDraw"))}</span>` : `<span class="pill pend">${esc(t(d.status === "expired" ? "rgExpired" : "rgInProg"))}</span>`;
     return `<tr data-upduel="${d.id}" style="cursor:pointer"><td>${esc(fmtDate(d.created_at))}</td><td>${d.opp ? `<b>${esc(d.opp.name)}</b><div class="small mute">@${esc(d.opp.username)}</div>` : `<span class="mute">${esc(t(d.kind === "random" ? "rgSearching" : "rgInvite"))}</span>`}</td><td class="small">${esc(t(d.kind === "random" ? "rgKRand" : "rgKFriend"))}${d.started_by_me ? "" : " · " + esc(t("rgInvited"))}</td><td><b>${d.me} : ${d.opp ? d.op : "–"}</b><div class="small mute">${d.me_ok}/${d.me_n} · ${d.opp ? d.op_ok + "/" + d.op_n : "–"}</div></td><td>${ch}${d.delta ? ` <span class="small ${d.delta > 0 ? "ok" : "no"}">${d.delta > 0 ? "+" : ""}${d.delta}</span>` : ""}</td><td>›</td></tr>`; }).join("");
   return `<div class="card upbx"><div class="upk4 upk6">${k(r.rating + " ⭐", "rgRating")}${k(r.played, "rgPlayed")}${k(r.wins, "rgWon")}${k(losses, "rgLost")}${k(r.draws, "rgDraw")}${k("🔥 " + r.streak, "rgStreakL")}</div></div>
-    <div class="card upbx" style="margin-top:12px">${r.duels.length ? `<table class="uptab"><thead><tr><th>${esc(t("upDate"))}</th><th>${esc(t("rgOpp"))}</th><th>${esc(t("upMode"))}</th><th>${esc(t("rgScore"))}</th><th>${esc(t("upRes"))}</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="mute">${esc(t("rgNone"))}</p>`}</div>`;
+    <div class="card upbx" style="margin-top:12px">${r.duels.length ? `<table class="uptab upt-r"><thead><tr><th>${esc(t("upDate"))}</th><th>${esc(t("rgOpp"))}</th><th>${esc(t("upMode"))}</th><th>${esc(t("rgScore"))}</th><th>${esc(t("upRes"))}</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="mute">${esc(t("rgNone"))}</p>`}</div>`;
 }
 $("upBody").addEventListener("click", async e => {
   if (e.target.closest("[data-uprb]")) { UP.dd = null; paintUser(); return; }
@@ -4347,6 +4347,48 @@ body:has(#ringPlay:not(.hidden)) .cw{display:none!important}
  .rgIt{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.rgIt .act{grid-column:1/-1}.rgIt .act .btn,.rgIt .act .rgChip{width:100%;justify-content:center}
  .rgP{width:84px}.rgSc b{font-size:28px}
  #rgInvM{padding:0;align-items:flex-end}.rgInvW{border-radius:22px 22px 0 0}
+}
+
+@media(max-width:640px){
+ #upM{padding:0!important;align-items:stretch!important}
+ #upM .upw{width:100%;height:100%;height:100dvh;max-height:none;border-radius:0;display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;animation:upsheet .22s ease;display:flex!important;flex-direction:column}
+ #upM .uph,#upM .uptabs,#upM .upact{flex:none}
+ #upM .uph{padding:12px 14px 20px}
+ #upM .upx{top:10px;inset-inline-end:10px;width:34px;height:34px;z-index:2}
+ #upM .uphh{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding-inline-end:36px}
+ #upM .uav.big{width:52px;height:52px;font-size:22px;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #e8c77a}
+ #upM .upinfo h2{font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #upM .upsub{font-size:11.5px;margin:2px 0 6px;line-height:1.35}
+ #upM .uppills{display:flex;flex-wrap:wrap;gap:5px}#upM .uppills .upill{font-size:11px;padding:3px 8px}
+ #upM .uphh>:last-child{transform:scale(.78);transform-origin:center;margin:-8px}
+ #upM .uptabs{position:sticky;top:0;z-index:5;background:var(--card2,#141d1a);padding:0 8px;backdrop-filter:blur(8px)}
+ html.lm #upM .uptabs{background:#fffdf8}
+ #upM .uptabs button{padding:12px 10px;font-size:13px}
+ #upM .upbody{overflow:visible;flex:1 0 auto;min-height:0;padding:12px}
+ #upM .upact{position:sticky;bottom:0;z-index:5;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card2,#141d1a)}
+ html.lm #upM .upact{background:#fbf6ea}
+ #upM .upact::-webkit-scrollbar{display:none}
+ #upM .upact .btn{flex:none;white-space:nowrap;height:40px;font-size:13.5px}
+ #upM .upbx{padding:12px!important}
+ #upM .upk4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #upM .upk6{grid-template-columns:repeat(3,minmax(0,1fr))!important}#upM .upk6 b{font-size:16px!important}
+ #upM .upweak{grid-template-columns:minmax(0,1fr) 60px}#upM .upweak em{grid-column:1/-1;margin-top:-4px}
+ /* tables -> cards */
+ #upM .uptab thead{display:none}
+ #upM .uptab,#upM .uptab tbody{display:block;width:100%}
+ #upM .uptab tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#c9a45c0a}
+ #upM .uptab td{display:block;border:0!important;padding:0!important;min-width:0}
+ #upM .upt-r td:nth-child(1){width:100%;font-size:12px;color:var(--mute)}
+ #upM .upt-r td:nth-child(2){flex:1 1 60%}#upM .upt-r td:nth-child(3){width:100%;font-size:12px;color:var(--mute);order:5}
+ #upM .upt-r td:nth-child(6){display:none}
+ #upM .upt-t td:nth-child(1){width:100%;font-size:12px;color:var(--mute)}
+ #upM .upt-d tr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #upM .upt-d td.n{display:none}
+ #upM .upt-d td.q{grid-column:1/-1;font-weight:700}
+ #upM .upt-d td.q::before{content:"№ " attr(data-n) " · ";color:var(--gold)}
+ #upM .upt-d td[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:2px}
+ #upM .upt-d td.ok{grid-column:1/-1;border-top:1px dashed var(--line)!important;padding-top:6px!important}
+ #upM .uprvs{grid-template-columns:1fr auto 1fr;gap:6px}#upM .uprvs b{font-size:13px}#upM .uprsc{font-size:22px}
 }
 </style>
 </body>
