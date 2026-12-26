@@ -129,6 +129,12 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
 .lang button{background:transparent;color:#cfd8d5;border:0;padding:6px 10px;min-height:36px;cursor:pointer;font-weight:600;font-size:13px}
 .lang button.on{background:#fff;color:#0b1210}
 </style>
+<div class="modal hidden" id="upM"><div class="upw" role="dialog" aria-modal="true">
+  <div class="uph" id="upHead"></div>
+  <div class="uptabs" id="upTabs"></div>
+  <div class="upbody" id="upBody"></div>
+  <div class="upact" id="upAct"></div>
+</div></div>
 <div id="mtM" class="mtm hidden" role="dialog" aria-modal="true" aria-labelledby="mtH">
   <div class="mtbox">
     <div class="mtlang" id="mtLang"><button data-l="hy">ՀԱՅ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
@@ -752,16 +758,17 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
   </div>
 
   <div id="aUsers" class="apane hidden">
-    <div class="fcsum" id="usrFcSum"></div>
-    <div class="card">
-      <div class="tools">
-        <input id="usrSearch" data-ip="usrSearch" data-ia="usrSearch">
-        <select id="usrFilt" style="width:auto"><option value="all" data-i="fAllU"></option><option value="active" data-i="fActive"></option><option value="blocked" data-i="fBlocked"></option></select>
-        <button class="btn ghost sm" id="usrCopy" data-i="copyEmails">Պատճենել բաժանորդների էլ. հասցեները</button><span class="small ok" id="usrCopied"></span>
-      </div>
-      <p class="small mute" id="usrCount"></p>
-      <div class="scroll" id="usrList"></div>
+    <div class="ukp" id="uKp"></div>
+    <div class="utools">
+      <div class="usearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="usrSearch" data-ip="usrSearch2" data-ia="usrSearch" autocomplete="off"></div>
+      <select id="usrSort" class="usort"><option value="seen" data-i="uSortSeen"></option><option value="reg" data-i="uSortReg"></option><option value="best" data-i="uSortBest"></option><option value="fc" data-i="uSortFc"></option><option value="tests" data-i="uSortTests"></option><option value="name" data-i="uSortName"></option></select>
+      <button class="btn ghost sm" id="usrCsv" type="button" data-i="uCsv"></button>
+      <button class="btn ghost sm" id="usrCopy" type="button" data-i="copyEmails">Պատճենել բաժանորդների էլ. հասցեները</button><span class="small ok" id="usrCopied"></span>
     </div>
+    <div class="uchips" id="uChips"></div>
+    <select id="usrFilt" hidden><option value="all"></option></select>
+    <div class="fcsum hidden" id="usrFcSum"></div>
+    <div class="card ucard"><p class="small mute" id="usrCount" style="margin:2px 4px 8px"></p><div id="usrList"></div></div>
   </div>
 
   <div id="aSales" class="apane hidden">
@@ -1343,6 +1350,36 @@ Object.assign(L.en,{mtH:"The site is temporarily unavailable",mtP:"We're adding 
 Object.assign(L.hy,{tabMt:"🔧 Տեխ. աշխատանքներ",mtEdH:"Պատուհանի տեքստը",mtEdP:"Սեղմեք տեքստի վրա և խմբագրեք հենց այստեղ։ Այսպես էլ կտեսնեն մասնակիցները։ Դատարկ թողնված տողերի փոխարեն կերևա սկզբնական տեքստը։",mtSaveTxt:"Պահպանել տեքստը",mtResetTxt:"Վերադարձնել սկզբնականը",mtMsgPhE:"✎ Լրացուցիչ տող (ոչ պարտադիր), օրինակ՝ կվերադառնանք դեկտեմբերի 28-ին",mtTogOn:"Միացված է",mtTogOff:"Անջատված է",mtNtH:"Ծանուցել մասնակիցներին",mtNtP:"Աշխատանքներն ավարտելուց հետո ուղարկեք նամակ բոլոր մասնակիցների էլ. հասցեներին, որ կայքը կրկին աշխատում է։",mtNtSend:"Ուղարկել նամակը",mtNtSubjD:"gnumner.online-ը կրկին աշխատում է",mtNtBodyD:"Ուրախ ենք տեղեկացնել, որ տեխնիկական աշխատանքներն ավարտվել են, և կայքը կրկին աշխատում է։\n\nԱվելացվել են նոր թեստեր՝ քննությանը պատրաստվելն էլ ավելի արդյունավետ դարձնելու համար։ Մուտք գործեք և շարունակեք պատրաստվել։\n\nՇնորհակալություն համբերության համար։\nՀարգանքով՝ gnumner.online",mtAskOffT:"Անջատե՞լ տեխնիկական աշխատանքների ռեժիմը",mtAskOffB:"Կայքը կբացվի բոլոր մասնակիցների համար։",mtAskOnT:"Միացնե՞լ տեխնիկական աշխատանքների ռեժիմը",mtAskOnB:"Մասնակիցները կտեսնեն «Կայքը ժամանակավորապես չի սպասարկվում» պատուհանը։"});
 Object.assign(L.ru,{tabMt:"🔧 Тех. работы",mtEdH:"Текст окна",mtEdP:"Нажмите на текст и редактируйте прямо здесь. Так его увидят участники. Вместо пустых строк будет показан стандартный текст.",mtSaveTxt:"Сохранить текст",mtResetTxt:"Вернуть стандартный",mtMsgPhE:"✎ Дополнительная строка (необязательно), например: вернёмся 28 декабря",mtTogOn:"Включено",mtTogOff:"Выключено",mtNtH:"Уведомить участников",mtNtP:"После завершения работ отправьте письмо всем участникам о том, что сайт снова работает.",mtNtSend:"Отправить письмо",mtNtSubjD:"gnumner.online снова работает",mtNtBodyD:"Рады сообщить, что технические работы завершены и сайт снова работает.\n\nДобавлены новые тесты, чтобы подготовка к экзамену стала ещё эффективнее. Заходите и продолжайте готовиться.\n\nСпасибо за терпение.\nС уважением, gnumner.online",mtAskOffT:"Выключить режим технических работ?",mtAskOffB:"Сайт откроется для всех участников.",mtAskOnT:"Включить режим технических работ?",mtAskOnB:"Участники увидят окно «Сайт временно недоступен»."});
 Object.assign(L.en,{tabMt:"🔧 Maintenance",mtEdH:"Window text",mtEdP:"Click the text and edit it right here — this is what participants will see. Empty lines show the default text.",mtSaveTxt:"Save text",mtResetTxt:"Restore default",mtMsgPhE:"✎ Extra line (optional), e.g. we'll be back on December 28",mtTogOn:"On",mtTogOff:"Off",mtNtH:"Notify participants",mtNtP:"When the work is done, email all participants that the site is working again.",mtNtSend:"Send email",mtNtSubjD:"gnumner.online is back",mtNtBodyD:"We're glad to let you know that maintenance is finished and the site is working again.\n\nNew tests have been added to make your exam preparation even more effective. Sign in and keep preparing.\n\nThank you for your patience.\nBest regards, gnumner.online",mtAskOffT:"Turn off maintenance mode?",mtAskOffB:"The site will open for all participants.",mtAskOnT:"Turn on maintenance mode?",mtAskOnB:"Participants will see the \"temporarily unavailable\" window."});
+Object.assign(L.hy,{usrSearch2:"Որոնել՝ անուն, մուտքանուն կամ էլ. հասցե…",uSortSeen:"Դասավորել՝ վերջին ակտիվություն",uSortReg:"Դասավորել՝ գրանցման ամսաթիվ",uSortBest:"Դասավորել՝ լավագույն արդյունք",uSortFc:"Դասավորել՝ AI կանխատեսում",uSortTests:"Դասավորել՝ թեստերի քանակ",uSortName:"Դասավորել՝ անուն",uCsv:"⤓ Արտահանել Excel",
+uKpAll:"մասնակից",uKpAct:"ակտիվ այս շաբաթ",uKpPaid:"վճարովի",uKpTests:"թեստ",uKpAvg:"միջին արդյունք",
+uChAll:"Բոլորը",uChAct:"Ակտիվ այս շաբաթ",uChPaid:"Վճարովի",uChFree:"Անվճար",uChUnv:"Չհաստատված էլ. հասցե",uChBlk:"Արգելափակված",uChRisk:"Ռիսկային (AI < 40%)",
+uColP:"Մասնակից",uColPkg:"Փաթեթ",uColT:"Թեստեր",uColBA:"Լավագույն / միջին",uColTr:"Ընթացք",uColFc:"AI կանխատեսում",uColSeen:"Վերջին մուտք",
+uPaidTo:"Վճարովի · մինչև {d}",uFree:"Անվճար · {u}/{l}",uBlocked:"Արգելափակված",uAdmin:"Ադմին",uNever:"դեռ չի մտել",uNow:"հիմա",uMinAgo:"{n} րոպե առաջ",uToday:"այսօր, {t}",uYest:"երեկ, {t}",uDaysAgo:"{n} օր առաջ",uOpen:"Բացել ամբողջը",
+upSum:"Ամփոփ",upTests:"Թեստեր",upPay:"Վճարումներ",upMsg:"Հաղորդագրություններ",upLog:"Պատմություն",upReg:"գրանցվել է {d}",upOnline:"● Առցանց հիմա",upLast:"Վերջին մուտք՝ {d}",
+upTot:"թեստ",upBest:"լավագույն",upAvg:"միջին",upFc:"AI կանխատեսում",upTrend:"Քննական թեստերի արդյունքները",upData:"Տվյալներ",upName:"Անուն",upUser:"Մուտքանուն",upEmail:"Էլ. հասցե",upNews:"Նորություններ",upPkg:"Փաթեթ",upFreeT:"Անվճար թեստեր",upRev:"Կրկնության ցուցակում",upWeak:"Ամենաշատ սխալվող հարցերը",upNoWeak:"Տվյալներ դեռ չկան",upRecent:"Վերջին գործողություններ",
+upDate:"Ամսաթիվ",upMode:"Ռեժիմ",upRes:"Արդյունք",upDur:"Տևողություն",upOpenR:"Դիտել",upNoT:"Թեստ դեռ չկա",upNoP:"Վճարում դեռ չկա",upNoM:"Հաղորդագրություն չկա",upFromU:"Մասնակցից",upToU:"Ադմինից",upRead:"կարդացած",upUnread:"չկարդացած",
+mExam:"Քննական",mPractice:"Ուսուցում",mReview:"Սխալներ",mDaily:"Օրվա 10",upUnf:"չավարտված",
+evReg:"Գրանցվեց կայքում",evTest:"{m} թեստ՝ {r}",evTestU:"Սկսեց {m} թեստ",evPay:"Վճարում՝ {a} ({d} օր) · {s}",evFb:"Գրեց հաղորդագրություն",evNt:"Ստացավ ծանուցում ադմինից",evSub:"Փաթեթ ակտիվացվեց՝ {d} օր",upWrong:"{n} անգամ սխալ"});
+Object.assign(L.ru,{usrSearch2:"Поиск: имя, логин или эл. почта…",uSortSeen:"Сортировка: последняя активность",uSortReg:"Сортировка: дата регистрации",uSortBest:"Сортировка: лучший результат",uSortFc:"Сортировка: прогноз ИИ",uSortTests:"Сортировка: число тестов",uSortName:"Сортировка: имя",uCsv:"⤓ Экспорт в Excel",
+uKpAll:"участников",uKpAct:"активны на этой неделе",uKpPaid:"платных",uKpTests:"тестов",uKpAvg:"средний результат",
+uChAll:"Все",uChAct:"Активны на неделе",uChPaid:"Платные",uChFree:"Бесплатные",uChUnv:"Почта не подтверждена",uChBlk:"Заблокированы",uChRisk:"В зоне риска (ИИ < 40%)",
+uColP:"Участник",uColPkg:"Пакет",uColT:"Тесты",uColBA:"Лучший / средний",uColTr:"Динамика",uColFc:"Прогноз ИИ",uColSeen:"Последний вход",
+uPaidTo:"Платный · до {d}",uFree:"Бесплатно · {u}/{l}",uBlocked:"Заблокирован",uAdmin:"Админ",uNever:"ещё не входил",uNow:"сейчас",uMinAgo:"{n} мин назад",uToday:"сегодня, {t}",uYest:"вчера, {t}",uDaysAgo:"{n} дн. назад",uOpen:"Открыть всё",
+upSum:"Обзор",upTests:"Тесты",upPay:"Платежи",upMsg:"Сообщения",upLog:"История",upReg:"зарегистрирован {d}",upOnline:"● Сейчас онлайн",upLast:"Последний вход: {d}",
+upTot:"тестов",upBest:"лучший",upAvg:"средний",upFc:"прогноз ИИ",upTrend:"Результаты экзаменационных тестов",upData:"Данные",upName:"Имя",upUser:"Логин",upEmail:"Эл. почта",upNews:"Новости",upPkg:"Пакет",upFreeT:"Бесплатные тесты",upRev:"В списке повторения",upWeak:"Чаще всего ошибается",upNoWeak:"Данных пока нет",upRecent:"Последние действия",
+upDate:"Дата",upMode:"Режим",upRes:"Результат",upDur:"Длительность",upOpenR:"Открыть",upNoT:"Тестов пока нет",upNoP:"Платежей пока нет",upNoM:"Сообщений нет",upFromU:"От участника",upToU:"От админа",upRead:"прочитано",upUnread:"не прочитано",
+mExam:"Экзамен",mPractice:"Обучение",mReview:"Ошибки",mDaily:"10 в день",upUnf:"не завершён",
+evReg:"Зарегистрировался",evTest:"{m}: {r}",evTestU:"Начал тест: {m}",evPay:"Платёж: {a} ({d} дн.) · {s}",evFb:"Написал сообщение",evNt:"Получил уведомление",evSub:"Пакет активирован: {d} дн.",upWrong:"ошибок: {n}"});
+Object.assign(L.en,{usrSearch2:"Search: name, username or email…",uSortSeen:"Sort: last activity",uSortReg:"Sort: registration date",uSortBest:"Sort: best result",uSortFc:"Sort: AI forecast",uSortTests:"Sort: number of tests",uSortName:"Sort: name",uCsv:"⤓ Export to Excel",
+uKpAll:"participants",uKpAct:"active this week",uKpPaid:"paid",uKpTests:"tests",uKpAvg:"average result",
+uChAll:"All",uChAct:"Active this week",uChPaid:"Paid",uChFree:"Free",uChUnv:"Email not verified",uChBlk:"Blocked",uChRisk:"At risk (AI < 40%)",
+uColP:"Participant",uColPkg:"Plan",uColT:"Tests",uColBA:"Best / average",uColTr:"Trend",uColFc:"AI forecast",uColSeen:"Last seen",
+uPaidTo:"Paid · until {d}",uFree:"Free · {u}/{l}",uBlocked:"Blocked",uAdmin:"Admin",uNever:"never signed in",uNow:"now",uMinAgo:"{n} min ago",uToday:"today, {t}",uYest:"yesterday, {t}",uDaysAgo:"{n} days ago",uOpen:"Open all",
+upSum:"Overview",upTests:"Tests",upPay:"Payments",upMsg:"Messages",upLog:"History",upReg:"registered {d}",upOnline:"● Online now",upLast:"Last seen: {d}",
+upTot:"tests",upBest:"best",upAvg:"average",upFc:"AI forecast",upTrend:"Exam test results",upData:"Details",upName:"Name",upUser:"Username",upEmail:"Email",upNews:"News",upPkg:"Plan",upFreeT:"Free tests",upRev:"In review list",upWeak:"Most-missed questions",upNoWeak:"No data yet",upRecent:"Recent activity",
+upDate:"Date",upMode:"Mode",upRes:"Result",upDur:"Duration",upOpenR:"Open",upNoT:"No tests yet",upNoP:"No payments yet",upNoM:"No messages",upFromU:"From participant",upToU:"From admin",upRead:"read",upUnread:"unread",
+mExam:"Exam",mPractice:"Practice",mReview:"Mistakes",mDaily:"Daily 10",upUnf:"unfinished",
+evReg:"Registered",evTest:"{m}: {r}",evTestU:"Started a test: {m}",evPay:"Payment: {a} ({d} days) · {s}",evFb:"Sent a message",evNt:"Received a notification",evSub:"Plan activated: {d} days",upWrong:"{n}× wrong"});
 let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || "hy"; } catch(e) {}
 if (!L[LANG]) LANG = "hy";
 const t = (k, v = {}) => (L[LANG][k] ?? L.hy[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
@@ -2580,16 +2617,148 @@ async function copyText(txt, el) {
   setTimeout(() => el.textContent = "", 3000);
 }
 $("resCopy").onclick = () => copyText([[t("fullName"), t("username"), t("date"), t("correct"), t("total"), "%"], ...RS.map(r => [r.full_name, r.username, fmtDate(r.finished_at), r.correct, r.total, r.percent])].map(r => r.join("\t")).join("\n"), $("resCopied"));
+let UCH = "all", UP = null, UP_TAB = "sum";
+const fcPctU = u => { const r = fcCalc(UFC[u.username]); return r ? r.pct : -1; };
+const seenTs = u => new Date(u.last_seen || u.last || 0).getTime() || 0;
+function agoTxt(d) {
+  if (!d) return t("uNever");
+  const dt = new Date(d), now = new Date(), m = Math.floor((now - dt) / 60000);
+  const hm = dt.toLocaleTimeString("hy-AM", {hour:"2-digit", minute:"2-digit", hour12:false});
+  if (m < 3) return t("uNow"); if (m < 60) return t("uMinAgo", {n:m});
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(), dd = Math.round((day(now) - day(dt)) / 864e5);
+  if (dd === 0) return t("uToday", {t:hm}); if (dd === 1) return t("uYest", {t:hm});
+  if (dd < 30) return t("uDaysAgo", {n:dd}); return fmtDay(d);
+}
+const isOnline = u => u.last_seen && (Date.now() - new Date(u.last_seen)) < 15 * 60000;
+const isActive7 = u => seenTs(u) > Date.now() - 7 * 864e5;
+const isPaid = u => !!u.sub_until && new Date(u.sub_until) > new Date();
+function avHtml(u, cls = "") {
+  const hue = [...(u.username || "x")].reduce((a, c) => a + c.charCodeAt(0), 0) % 4;
+  return u.avatar ? `<span class="uav img ${cls}" style="background-image:url('${u.avatar}')"></span>` : `<span class="uav h${hue} ${cls}">${esc((u.full_name || u.username || "?").trim().charAt(0).toUpperCase())}</span>`;
+}
+function ringHtml(u, size = 46) {
+  if (u.is_admin) return "–";
+  const f = UFC[u.username]; if (!f) return `<span class="mute small">…</span>`;
+  const r = fcCalc(f);
+  if (!r) return `<button type="button" class="uring none" data-ufc="${esc(u.username)}" title="${esc(t("fcNoData", {n:Math.min(20, Number(f.answered) || 0)}))}" style="--s:${size}px"><span>–</span></button>`;
+  const c = r.pct >= 70 ? "#0f8a5a" : r.pct >= 40 ? "#c27a00" : "#c62828";
+  return `<button type="button" class="uring" data-ufc="${esc(u.username)}" title="${esc(t("fcOpen"))}" style="--s:${size}px;--c:${c};--p:${r.pct * 3.6}deg"><span>${r.pct}%</span></button>`;
+}
+function sparkHtml(a) {
+  if (!a || !a.length) return `<span class="mute small">–</span>`;
+  return `<span class="uspark">${a.map((x, i) => `<i class="${i === a.length - 1 ? "l" : ""}" style="height:${Math.max(3, Math.round((Number(x) - 20) / 80 * 24))}px" title="${esc(x)}%"></i>`).join("")}</span>`;
+}
+function pkgHtml(u) {
+  if (u.is_admin) return `<span class="upill adm">${esc(t("uAdmin"))}</span>`;
+  if (u.blocked) return `<span class="upill blk">${esc(t("uBlocked"))}</span>`;
+  if (isPaid(u)) return `<span class="upill paid">${esc(t("uPaidTo", {d:fmtDay(u.sub_until)}))}</span>`;
+  return `<span class="upill free">${esc(t("uFree", {u:u.used || 0, l:ME.free_limit}))}</span>`;
+}
 function renderUsers() {
   if (!ME) return;
   $("ntUsers").innerHTML = US.filter(u => !u.is_admin).map(u => `<option value="${esc(u.username)}">${esc(u.full_name)}</option>`).join("");
-  const q = $("usrSearch").value.trim().toLowerCase(), f = $("usrFilt").value;
-  let list = US.filter(u => (!q || (u.full_name + " " + u.username + " " + (u.email || "")).toLowerCase().includes(q)) && (f === "all" || (f === "blocked") === !!u.blocked));
-  if ($("usrFcSort").checked) list = [...list].sort((a, b) => fcPct(b) - fcPct(a));
-  fcSummary();
+  const ps = US.filter(u => !u.is_admin);
+  const fin = ps.reduce((a, u) => a + (Number(u.attempts) || 0), 0);
+  const avgs = ps.filter(u => u.avg !== null && u.avg !== undefined).map(u => Number(u.avg));
+  const kp = [[ps.length, "uKpAll"], [ps.filter(isActive7).length, "uKpAct"], [ps.filter(isPaid).length, "uKpPaid"], [fin, "uKpTests"], [avgs.length ? Math.round(avgs.reduce((a, b) => a + b, 0) / avgs.length) + "%" : "–", "uKpAvg"]];
+  $("uKp").innerHTML = kp.map(k => `<div class="card"><b>${esc(String(k[0]))}</b><span>${esc(t(k[1]))}</span></div>`).join("");
+  const F = {all:u => true, act:isActive7, paid:u => isPaid(u) && !u.blocked, free:u => !isPaid(u) && !u.blocked && !u.is_admin, unv:u => !u.email_verified && !u.is_admin, risk:u => { const p = fcPctU(u); return p >= 0 && p < 40; }, blk:u => !!u.blocked};
+  const names = {all:"uChAll", act:"uChAct", paid:"uChPaid", free:"uChFree", unv:"uChUnv", risk:"uChRisk", blk:"uChBlk"};
+  $("uChips").innerHTML = Object.keys(F).map(k => `<button type="button" class="uchip${UCH === k ? " on" : ""}" data-uch="${k}">${k === "act" ? '<span class="udot on"></span>' : ""}${esc(t(names[k]))} <i>${US.filter(F[k]).length}</i></button>`).join("");
+  const q = $("usrSearch").value.trim().toLowerCase(), so = $("usrSort").value;
+  let list = US.filter(u => F[UCH](u) && (!q || (u.full_name + " " + u.username + " " + (u.email || "")).toLowerCase().includes(q)));
+  const cmp = {seen:(a, b) => seenTs(b) - seenTs(a), reg:(a, b) => new Date(b.created_at) - new Date(a.created_at), best:(a, b) => (Number(b.best) || -1) - (Number(a.best) || -1), fc:(a, b) => fcPctU(b) - fcPctU(a), tests:(a, b) => (b.attempts || 0) - (a.attempts || 0), name:(a, b) => (a.full_name || "").localeCompare(b.full_name || "", "hy")}[so];
+  list = [...list].sort(cmp);
+  if ($("usrFcSort").checked) list.sort((a, b) => fcPctU(b) - fcPctU(a));
   $("usrCount").textContent = t("usersCount", {a:list.length, t:US.length});
-  $("usrList").innerHTML = list.length ? `<table class="stack"><thead><tr><th>${esc(t("participant"))}</th><th>${esc(t("email"))}</th><th>${esc(t("registered"))}</th><th>${esc(t("tests"))}</th><th>${esc(t("best"))}</th><th>${esc(t("fcCol"))}</th><th>${esc(t("pkg"))}</th><th>${esc(t("status"))}</th><th></th></tr></thead><tbody>${list.map(u => `<tr style="${u.blocked ? "background:var(--red2)" : ""}"><td><b>${esc(u.full_name)}</b><br><span class="small mute">${esc(u.username)}</span></td><td>${esc(u.email || "–")}${u.email ? (u.email_verified ? ` <span title="${esc(t("evYes"))}" style="color:var(--acc);font-weight:700">✓</span>` : ` <span class="small" style="color:#b26a00">(${esc(t("evNo"))})</span>`) : ""}<br><span class="small mute">${esc(t("news"))}: ${esc(t(u.news_ok ? "yes" : "no"))}</span></td><td>${esc(fmtDate(u.created_at))}</td><td>${u.attempts}${u.last ? `<br><span class="small mute">${esc(fmtDate(u.last))}</span>` : ""}</td><td>${u.best === null ? "–" : esc(u.best) + "%"}</td><td>${fcCell(u)}</td><td>${u.is_admin ? "–" : u.sub_until ? `<span class="pill pass">${esc(t("until", {d:fmtDay(u.sub_until)}))}</span>` : esc(t("freeUsed", {u:u.used, l:ME.free_limit}))}</td><td>${u.is_admin ? `<span class="pill pass">${esc(t("admin"))}</span>` : u.blocked ? `<span class="pill fail">${esc(t("blockedS"))}</span>` : `<span class="pill pass">${esc(t("activeS"))}</span>`}</td><td><div class="tools" style="margin:0">${u.is_admin ? "" : `<button class="btn ghost sm" data-unt="${esc(u.username)}" data-n="${esc(u.full_name)}">${esc(t("notify"))}</button>`}${u.attempts ? `<button class="btn ghost sm" data-ures="${esc(u.username)}">${esc(t("showRes"))}</button>` : ""}${u.is_admin ? "" : (ME.plans || []).map((p, i) => `<button class="btn sm" data-ugr="${esc(u.username)}" data-p="${i}">${esc(t("grant", {d:p.days}))}</button>`).join("") + (u.sub_until ? `<button class="btn ghost sm" data-urev="${esc(u.username)}">${esc(t("revoke"))}</button>` : "") + (!u.sub_until && u.used > 0 ? `<button class="btn ghost sm" data-ufree="${esc(u.username)}">${esc(t("resetFree"))}</button>` : "")}${u.is_admin ? "" : `<button class="btn ghost sm" data-ublk="${esc(u.username)}" data-v="${u.blocked ? 0 : 1}">${esc(t(u.blocked ? "unblock" : "block"))}</button><button class="btn danger sm" data-udel="${esc(u.username)}">${esc(t("delUser"))}</button>`}</div></td></tr>`).join("")}</tbody></table>` : `<p class="mute">${esc(t("nothing"))}</p>`;
+  $("usrList").innerHTML = list.length ? `<table class="utab"><thead><tr><th>${esc(t("uColP"))}</th><th>${esc(t("uColPkg"))}</th><th>${esc(t("uColT"))}</th><th>${esc(t("uColBA"))}</th><th>${esc(t("uColTr"))}</th><th>${esc(t("uColFc"))}</th><th>${esc(t("uColSeen"))}</th><th></th></tr></thead><tbody>${list.map(u => `<tr class="${u.blocked ? "blk" : ""}">
+    <td><button type="button" class="uwho" data-uopen="${esc(u.username)}">${avHtml(u)}<span><span class="unm">${esc(u.full_name)}</span><span class="uun">@${esc(u.username)}${u.email ? ` · ${esc(u.email)} ${u.email_verified ? '<b class="uver">✓</b>' : '<b class="unv" title="' + esc(t("evNo")) + '">!</b>'}` : ""}</span></span></button></td>
+    <td>${pkgHtml(u)}</td><td><b>${u.attempts || 0}</b></td>
+    <td>${u.best === null || u.best === undefined ? "–" : `<b>${esc(Math.round(u.best))}%</b> <span class="mute">/ ${u.avg === null || u.avg === undefined ? "–" : esc(u.avg) + "%"}</span>`}</td>
+    <td>${sparkHtml(u.spark)}</td><td>${ringHtml(u)}</td>
+    <td class="useen"><span class="udot ${isOnline(u) ? "on" : "off"}"></span> ${esc(agoTxt(u.last_seen || u.last))}</td>
+    <td><button type="button" class="umore" data-uopen="${esc(u.username)}" title="${esc(t("uOpen"))}" aria-label="${esc(t("uOpen"))}">⋯</button></td></tr>`).join("")}</tbody></table>` : `<p class="mute" style="padding:10px">${esc(t("nothing"))}</p>`;
 }
+$("uChips").onclick = e => { const b = e.target.closest("[data-uch]"); if (!b) return; UCH = b.dataset.uch; renderUsers(); };
+$("usrSort").onchange = renderUsers;
+$("usrCsv").onclick = () => {
+  const rows = [["Անուն", "Մուտքանուն", "Էլ. հասցե", "Հաստատված", "Նորություններ", "Գրանցում", "Վերջին մուտք", "Թեստեր", "Լավագույն %", "Միջին %", "AI %", "Փաթեթ մինչև", "Արգելափակված"]];
+  US.filter(u => !u.is_admin).forEach(u => rows.push([u.full_name, u.username, u.email || "", u.email_verified ? "այո" : "ոչ", u.news_ok ? "այո" : "ոչ", fmtDate(u.created_at), u.last_seen ? fmtDate(u.last_seen) : "", u.attempts || 0, u.best ?? "", u.avg ?? "", fcPctU(u) >= 0 ? fcPctU(u) : "", u.sub_until ? fmtDay(u.sub_until) : "", u.blocked ? "այո" : ""]));
+  const csv = "\ufeff" + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"})); a.download = "gnumner-participants.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("usrList").addEventListener("click", e => { const o = e.target.closest("[data-uopen]"); if (o) openUser(o.dataset.uopen); });
+const modeName = m => t({exam:"mExam", practice:"mPractice", review:"mReview", daily:"mDaily"}[m] || "mExam");
+async function openUser(name) {
+  const u = US.find(x => x.username === name); if (!u) return;
+  UP = {u, d:null}; UP_TAB = "sum"; paintUser(); $("upM").classList.remove("hidden");
+  try { UP.d = await rpc("admin_user_detail", {p_token:T(), p_username:name}); if (UP && UP.u === u) paintUser(); } catch(x) { toast(x.message); }
+}
+function closeUser() { $("upM").classList.add("hidden"); UP = null; }
+function paintUser() {
+  if (!UP) return; const u = UP.u, d = UP.d;
+  const fcr = fcCalc(UFC[u.username]);
+  $("upHead").innerHTML = `<button type="button" class="upx" id="upX" aria-label="✕">✕</button><div class="uphh">${avHtml(u, "big")}<div class="upinfo"><h2>${esc(u.full_name)}</h2><div class="upsub">@${esc(u.username)}${u.email ? ` · ${esc(u.email)} ${u.email_verified ? "✓" : "(" + esc(t("evNo")) + ")"}` : ""} · ${esc(t("upReg", {d:fmtDay(u.created_at)}))}</div><div class="uppills">${pkgHtml(u)} <span class="upill ghost">${isOnline(u) ? esc(t("upOnline")) : esc(t("upLast", {d:agoTxt(u.last_seen || u.last)}))}</span></div></div>${ringHtml(u, 64)}</div>`;
+  const nT = d ? d.attempts.length : (u.attempts || 0), nP = d ? d.payments.length : "", nM = d ? d.feedback.length + d.sent.length : "";
+  const tabs = [["sum", "upSum", ""], ["tests", "upTests", nT], ["pay", "upPay", nP], ["msg", "upMsg", nM], ["log", "upLog", ""]];
+  $("upTabs").innerHTML = tabs.map(x => `<button type="button" class="${UP_TAB === x[0] ? "on" : ""}" data-uptab="${x[0]}">${esc(t(x[1]))}${x[2] !== "" ? ` <i>${x[2]}</i>` : ""}</button>`).join("");
+  const B = $("upBody");
+  if (!d) { B.innerHTML = `<div class="uploading"><span class="spin"></span></div>`; }
+  else if (UP_TAB === "sum") {
+    const ex = d.attempts.filter(a => a.finished_at && a.mode === "exam").slice(0, 12).reverse();
+    const kv = (k, v) => `<span>${esc(t(k))}</span><b>${v}</b>`;
+    const weak = d.weak.length ? d.weak.slice(0, 6).map(w => `<div class="upweak"><span>№ ${esc(w.no)} · ${esc(w.text)}</span><i><s style="width:${Math.min(100, w.wrong / Math.max(1, w.wrong + w.correct) * 100)}%"></s></i><em>${esc(t("upWrong", {n:w.wrong}))}</em></div>`).join("") : `<p class="mute small">${esc(t("upNoWeak"))}</p>`;
+    B.innerHTML = `<div class="upgrid">
+      <div class="card upbx"><div class="uplbl">${esc(t("upRes"))}</div>
+        <div class="upk4"><div><b>${d.attempts.filter(a => a.finished_at).length}</b><span>${esc(t("upTot"))}</span></div><div><b>${u.best === null || u.best === undefined ? "–" : Math.round(u.best) + "%"}</b><span>${esc(t("upBest"))}</span></div><div><b>${u.avg === null || u.avg === undefined ? "–" : u.avg + "%"}</b><span>${esc(t("upAvg"))}</span></div><div><b class="${fcr ? (fcr.pct >= 70 ? "hi" : fcr.pct >= 40 ? "mid" : "lo") : ""}">${fcr ? fcr.pct + "%" : "–"}</b><span>${esc(t("upFc"))}</span></div></div>
+        <div class="uplbl" style="margin-top:14px">${esc(t("upTrend"))}</div>
+        <div class="upbars">${ex.length ? `<span class="upth" style="bottom:${Number(ME.pass_percent) * .9}px"></span>` + ex.map(a => `<i style="height:${Math.max(4, Number(a.percent) * .9)}px" class="${Number(a.percent) >= Number(ME.pass_percent) ? "ok" : ""}" title="${esc(fmtDate(a.finished_at))} · ${esc(a.percent)}%"></i>`).join("") : `<span class="mute small">${esc(t("upNoT"))}</span>`}</div>
+      </div>
+      <div class="card upbx"><div class="uplbl">${esc(t("upData"))}</div><div class="upkv">
+        ${kv("upName", esc(u.full_name))}${kv("upUser", "@" + esc(u.username))}${kv("upEmail", u.email ? esc(u.email) + (u.email_verified ? ' <b class="uver">✓</b>' : "") : "–")}
+        ${kv("upNews", esc(t(u.news_ok ? "yes" : "no")))}${kv("upPkg", isPaid(u) ? esc(t("until", {d:fmtDay(u.sub_until)})) : "–")}${kv("upFreeT", `${u.used || 0} / ${ME.free_limit}`)}${kv("upRev", esc(String(d.review || 0)))}
+      </div></div>
+      <div class="card upbx"><div class="uplbl">${esc(t("upWeak"))}</div>${weak}</div>
+      <div class="card upbx"><div class="uplbl">${esc(t("upRecent"))}</div>${logHtml(d, 6)}</div>
+    </div>`;
+  } else if (UP_TAB === "tests") {
+    B.innerHTML = d.attempts.length ? `<div class="card upbx"><table class="uptab"><thead><tr><th>${esc(t("upDate"))}</th><th>${esc(t("upMode"))}</th><th>${esc(t("upRes"))}</th><th>${esc(t("upDur"))}</th><th></th></tr></thead><tbody>${d.attempts.map(a => {
+      const ok = a.finished_at && (a.mode !== "exam" || Number(a.percent) >= Number(ME.pass_percent)), mins = a.finished_at ? Math.max(1, Math.round((new Date(a.finished_at) - new Date(a.started_at)) / 60000)) : null;
+      return `<tr><td>${esc(fmtDate(a.started_at))}</td><td>${esc(modeName(a.mode))}</td><td class="${a.finished_at ? (ok ? "ok" : "no") : "mute"}"><b>${a.finished_at ? (a.mode === "exam" ? esc(a.percent) + "%" : `${a.correct}/${a.total}`) : esc(t("upUnf"))}</b></td><td class="mute">${mins ? esc(t("rMin", {m:mins})) : "–"}</td><td>${a.finished_at ? `<button type="button" class="btn ghost sm" data-upres="${esc(a.id)}">${esc(t("upOpenR"))}</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>` : `<p class="mute">${esc(t("upNoT"))}</p>`;
+  } else if (UP_TAB === "pay") {
+    const st = s => s === "pending" ? `<span class="pill pend">${esc(t("pending"))}</span>` : s === "approved" ? `<span class="pill pass">${esc(t("approvedS"))}</span>` : `<span class="pill fail">${esc(t("rejectedS"))}</span>`;
+    B.innerHTML = d.payments.length ? `<div class="card upbx"><table class="uptab"><tbody>${d.payments.map(p => `<tr><td>${esc(fmtDate(p.created_at))}</td><td><b>${esc(fmtAmd(p.amount))}</b> · ${esc(t("planDays", {d:p.days}))}</td><td>${st(p.status)}</td><td>${p.has_image ? `<button type="button" class="btn ghost sm" data-pimg="${esc(p.id)}">${esc(t("viewImg"))}</button>` : ""}</td></tr>${p.message ? `<tr class="sub"><td colspan="4"><div class="msgq">${esc(p.message)}</div></td></tr>` : ""}`).join("")}</tbody></table></div>` : `<p class="mute">${esc(t("upNoP"))}</p>`;
+  } else if (UP_TAB === "msg") {
+    const all = [...d.feedback.map(f => ({...f, from:"u"})), ...d.sent.map(n => ({message:n.body, created_at:n.created_at, read_at:n.read_at, from:"a"}))].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+    B.innerHTML = all.length ? `<div class="upchat">${all.map(m => `<div class="upmsg ${m.from}"><div class="upmh">${esc(t(m.from === "u" ? "upFromU" : "upToU"))} · ${esc(fmtDate(m.created_at))}${m.from === "a" ? ` · ${esc(t(m.read_at ? "upRead" : "upUnread"))}` : ""}</div><div>${esc(m.message || "")}</div></div>`).join("")}</div>` : `<p class="mute">${esc(t("upNoM"))}</p>`;
+  } else {
+    B.innerHTML = `<div class="card upbx">${logHtml(d, 200)}</div>`;
+  }
+  const plans = ME.plans || [];
+  $("upAct").innerHTML = u.is_admin ? "" : `<button type="button" class="btn sm" data-unt="${esc(u.username)}" data-n="${esc(u.full_name)}">🔔 ${esc(t("notify"))}</button>` +
+    plans.map((p, i) => `<button type="button" class="btn ghost sm" data-ugr="${esc(u.username)}" data-p="${i}">${esc(t("grant", {d:p.days}))}</button>`).join("") +
+    (u.sub_until ? `<button type="button" class="btn ghost sm" data-urev="${esc(u.username)}">${esc(t("revoke"))}</button>` : "") +
+    (!u.sub_until && u.used > 0 ? `<button type="button" class="btn ghost sm" data-ufree="${esc(u.username)}">${esc(t("resetFree"))}</button>` : "") +
+    `<span class="upsp"></span><button type="button" class="btn ghost sm" data-ublk="${esc(u.username)}" data-v="${u.blocked ? 0 : 1}">${esc(t(u.blocked ? "unblock" : "block"))}</button><button type="button" class="btn danger sm" data-udel="${esc(u.username)}">${esc(t("delUser"))}</button>`;
+}
+function logHtml(d, max) {
+  const ev = [{at:d.created_at, t:t("evReg")}];
+  d.attempts.forEach(a => ev.push({at:a.finished_at || a.started_at, t:a.finished_at ? t("evTest", {m:modeName(a.mode), r:a.mode === "exam" ? a.percent + "%" : `${a.correct}/${a.total}`}) : t("evTestU", {m:modeName(a.mode)})}));
+  d.payments.forEach(p => ev.push({at:p.created_at, t:t("evPay", {a:fmtAmd(p.amount), d:p.days, s:t(p.status === "pending" ? "pending" : p.status === "approved" ? "approvedS" : "rejectedS")})}));
+  d.feedback.forEach(f => ev.push({at:f.created_at, t:t("evFb")}));
+  d.sent.forEach(n => ev.push({at:n.created_at, t:t("evNt")}));
+  ev.sort((a, b) => new Date(b.at) - new Date(a.at));
+  return `<div class="uplog">${ev.slice(0, max).map(e => `<div><b>${esc(fmtDate(e.at))}</b><span>${esc(e.t)}</span></div>`).join("")}</div>`;
+}
+$("upTabs").onclick = e => { const b = e.target.closest("[data-uptab]"); if (!b) return; UP_TAB = b.dataset.uptab; paintUser(); };
+$("upM").addEventListener("mousedown", e => { if (e.target === $("upM")) closeUser(); });
+$("upHead").addEventListener("click", e => { if (e.target.closest("#upX")) closeUser(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && UP) closeUser(); });
+$("upBody").addEventListener("click", async e => {
+  const r = e.target.closest("[data-upres]"), im = e.target.closest("[data-pimg]");
+  if (r) { try { closeUser(); await openResult(r.dataset.upres); } catch(x) { toast(x.message); } }
+  else if (im) { try { const d = await rpc("admin_payment_image", {p_token:T(), p_id:im.dataset.pimg}); if (d && /^data:image\/(jpeg|png|webp);base64,/.test(d)) { $("imgBig").src = d; $("imgM").classList.remove("hidden"); } } catch(x) { toast(x.message); } }
+});
 let SL = [], PY = [], FB = [];
 function renderReceipts() {
   if (!ME) return;
@@ -2707,14 +2876,16 @@ function fcSummary() {
   const s2 = $("usrFcSort2"); if (s2) s2.onchange = () => { $("usrFcSort").checked = s2.checked; renderUsers(); };
 }
 async function loadUfc() { try { UFC = await rpc("admin_forecasts", {p_token:T()}) || {}; renderUsers(); } catch(e) {} }
-$("usrList").addEventListener("click", e => {
+function openFc(e) {
   const b = e.target.closest("[data-ufc]"); if (!b) return;
   const u = US.find(x => x.username === b.dataset.ufc), f = UFC[b.dataset.ufc]; if (!u || !f) return;
   const st = (k, v) => `<div><span class="mute small">${esc(t(k))}</span><b>${esc(String(v))}</b></div>`;
   $("fcMBody").innerHTML = `<h3 style="margin:0 0 12px;font-family:'Noto Serif Armenian',serif">${esc(t("fcForUser", {n:u.full_name}))} <span class="mute small">(${esc(u.username)})</span></h3>` + fcHtml(f) +
     `<div class="fcstats">${st("fcAns", f.answered)}${st("fcSeen", `${f.seen}/${f.bank}`)}${st("fcMast", f.mastered)}${st("fcRev", f.review)}${st("fcLast", f.last_at ? fmtDate(f.last_at) : "–")}</div>`;
   $("fcM").classList.remove("hidden");
-});
+}
+$("usrList").addEventListener("click", openFc);
+$("upHead").addEventListener("click", openFc);
 $("fcMX").onclick = () => $("fcM").classList.add("hidden");
 $("fcM").addEventListener("mousedown", e => { if (e.target === $("fcM")) $("fcM").classList.add("hidden"); });
 $("usrFilt").onchange = renderUsers;
@@ -2752,6 +2923,15 @@ $("usrList").onclick = async e => {
     US = await rpc("admin_users", {p_token:T()}); renderUsers(); renderStats();
   } catch(x) { toast(x.message); }
 };
+$("upAct").addEventListener("click", async e => {
+  if (!e.target.closest("button")) return;
+  const name = UP && UP.u.username, del = !!e.target.closest("[data-udel]");
+  await $("usrList").onclick(e);
+  if (!UP) return;
+  const nu = US.find(x => x.username === name);
+  if (!nu || del) { closeUser(); return; }
+  UP.u = nu; try { UP.d = await rpc("admin_user_detail", {p_token:T(), p_username:name}); } catch(x) {} paintUser();
+});
 $("usrCopy").onclick = () => {
   const list = US.filter(u => u.news_ok && u.email).map(u => u.email);
   if (!list.length) { toast(t("noEmails")); return; }
@@ -2968,7 +3148,7 @@ window.addEventListener("popstate", async e => {
   window.scrollTo(0, 0);
 });
 let MT = {maintenance:false, msg:"", tg:""}, MT_PEEK = false;
-async function loadMaint() { try { MT = await rpc("site_status", {}); } catch(e) { MT = {maintenance:false, msg:""}; } paintMaint(); }
+async function loadMaint() { try { MT = (await rpc("site_status", {})) || {maintenance:false, msg:""}; } catch(e) { MT = {maintenance:false, msg:""}; } paintMaint(); }
 function paintMaint() {
   const admin = !!(ME && ME.is_admin);
   const block = !!MT.maintenance && !admin && !MT_PEEK;
@@ -3344,6 +3524,138 @@ html.lm .mtprev{background:var(--ltile),radial-gradient(500px 300px at 85% -10%,
 .mtprev .mtmsg:empty::before{content:attr(data-ph);color:#8a948f;font-weight:500}
 .mtprev .mtmsg:empty{background:transparent;border-style:dashed}
 @media(max-width:900px){.mtgrid{grid-template-columns:1fr!important}}
+
+.ukp{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.ukp .card{padding:12px 14px;margin:0}
+.ukp b{font-family:"Noto Serif Armenian",serif;font-size:24px;display:block;line-height:1.2}
+.ukp span{font-size:12.5px;color:var(--mute)}
+.utools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.usearch{flex:1 1 320px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--mute)}
+.usearch input{border:0!important;background:transparent!important;box-shadow:none!important;padding:11px 0!important;margin:0!important;flex:1;min-width:0;outline:none}
+.usort{width:auto!important;margin:0!important;font-weight:600}
+.uchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.uchip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.uchip i{font-style:normal;background:#8882;border-radius:99px;padding:0 7px;font-size:11.5px}
+.uchip.on{background:linear-gradient(135deg,#f3d995,#c9a45c);color:#1f1a10;border-color:transparent}
+html.lm .uchip.on{background:var(--lbtn);color:var(--lbtntx)}
+.uchip.on i{background:#ffffff55}
+.ucard{padding:8px 6px!important}
+.utab{width:100%;border-collapse:collapse}
+.utab th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);text-align:start;padding:10px 12px;border-bottom:1.5px solid var(--line);font-weight:800;white-space:nowrap}
+.utab td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.utab tr:hover td{background:#c9a45c0d}
+.utab tr.blk td{background:var(--red2)}
+.uwho{display:flex;gap:12px;align-items:center;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.uwho:hover .unm{border-bottom-color:var(--gold)}
+.unm{display:inline;font-weight:700;font-size:14.5px;border-bottom:1.5px dashed #c9a45c88;line-height:1.5}
+.uun{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.uver{color:var(--acc)}.unv{color:#c27a00}
+.uav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:16px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #c9a45c88;background:linear-gradient(135deg,#0e3b2f,#1a6b52)}
+.uav.h1{background:linear-gradient(135deg,#7a1a24,#b2384a)}.uav.h2{background:linear-gradient(135deg,#1d3a6b,#3a64a8)}.uav.h3{background:linear-gradient(135deg,#b5542a,#e0894e)}
+.uav.img{background-size:cover;background-position:center}
+.uav.big{width:84px;height:84px;font-size:34px;box-shadow:0 0 0 3px #fff,0 0 0 5px #e8c77a}
+.upill{display:inline-flex;align-items:center;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.upill.paid{background:#0f8a5a22;color:#0f8a5a}.upill.free{background:#a8822f22;color:var(--gold2)}.upill.blk{background:#c6282826;color:#e05555}.upill.adm{background:#2457c522;color:#7aa2ff}
+html.lm .upill.paid{color:#0b6b45}html.lm .upill.free{color:#7a5a12}html.lm .upill.blk{color:#a61b1b}html.lm .upill.adm{color:#2457c5}
+.uspark{display:inline-flex;align-items:flex-end;gap:2px;height:24px}.uspark i{width:5px;border-radius:2px;background:#c9a45c88}.uspark i.l{background:var(--gold)}
+.uring{width:var(--s);height:var(--s);border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;background:conic-gradient(var(--c) var(--p),#c9a45c2e 0);flex:none}
+.uring span{width:calc(var(--s) - 10px);height:calc(var(--s) - 10px);border-radius:50%;display:grid;place-items:center;background:var(--bg,#0b1210);color:var(--c);font-weight:800;font-size:calc(var(--s) * .26)}
+html.lm .uring span{background:#fffdf8}
+.uring.none{background:#c9a45c22}.uring.none span{color:var(--mute)}
+.useen{white-space:nowrap;color:var(--mute);font-size:13px}
+.udot{width:8px;height:8px;border-radius:50%;display:inline-block;vertical-align:middle}.udot.on{background:#16a46c;box-shadow:0 0 0 3px #16a46c33}.udot.off{background:#8a8a7a88}
+.umore{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px;line-height:1}
+/* profile window: centered */
+#upM{align-items:center;justify-content:center;padding:28px}
+.upw{width:min(980px,100%);max-height:calc(100vh - 56px);display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#141c19,#0f1613);border:1px solid #e8c77a44;box-shadow:0 30px 90px #000b;animation:uppop .22s ease}
+html.lm .upw{background:linear-gradient(160deg,#fffdf8,#fbf6ea);border-color:#c9a45c66;box-shadow:0 30px 90px #3a2a1040}
+@keyframes uppop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.uph{position:relative;padding:22px 26px 26px;color:#fff;background:var(--tileg),linear-gradient(135deg,var(--acA,#0e3b2f),var(--acB,#5c1520))}
+.uph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--band) repeat-x center/24px 12px;opacity:.7}
+.upx{position:absolute;top:14px;inset-inline-end:16px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:16px;cursor:pointer}
+.upx:hover{background:#ffffff38}
+.uphh{display:flex;gap:18px;align-items:center;padding-inline-end:40px}
+.upinfo{flex:1;min-width:0}
+.upinfo h2{font-family:"Noto Serif Armenian",serif;font-size:26px;margin:0;color:#fff!important}
+.upsub{color:#e8dcc0;font-size:13px;margin:2px 0 8px;overflow-wrap:anywhere}
+.uppills{display:flex;gap:6px;flex-wrap:wrap}
+.uph .upill{background:#ffffffe6!important}
+.uph .upill.ghost{background:#ffffff22!important;color:#fff}
+.uph .uring span{background:#0b1210cc}
+.uptabs{display:flex;gap:2px;padding:0 18px;border-bottom:1.5px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none}
+.uptabs button{background:none;border:0;border-bottom:3px solid transparent;padding:13px 14px;font:inherit;font-weight:700;font-size:13.5px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.uptabs button.on{color:var(--gold2);border-bottom-color:var(--gold)}
+html.lm .uptabs button.on{color:var(--lon)}
+.uptabs i{font-style:normal;background:#c9a45c26;border-radius:99px;padding:1px 7px;font-size:11px;margin-inline-start:4px}
+.upbody{padding:18px 22px;overflow:auto;flex:1;min-height:240px}
+.upgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.upbx{padding:16px!important;margin:0!important}
+.uplbl{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:8px}
+.upk4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.upk4 div{background:#c9a45c14;border-radius:12px;padding:10px}
+.upk4 b{font-family:"Noto Serif Armenian",serif;font-size:21px;display:block}
+.upk4 b.hi{color:#16a46c}.upk4 b.mid{color:#d8930c}.upk4 b.lo{color:#e05555}
+.upk4 span{font-size:11.5px;color:var(--mute)}
+.upbars{position:relative;display:flex;align-items:flex-end;gap:6px;height:92px;border-bottom:1.5px solid var(--line);padding-top:4px}
+.upbars i{flex:1;max-width:46px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#e08a8a,#c62828aa)}
+.upbars i.ok{background:linear-gradient(180deg,#e8c77a,#a8822f)}
+.upth{position:absolute;left:0;right:0;border-top:1.5px dashed #c62828aa}
+.upkv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13.5px}
+.upkv span{color:var(--mute)}.upkv b{overflow-wrap:anywhere}
+.upweak{display:grid;grid-template-columns:1fr 90px auto;gap:10px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.upweak span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upweak i{display:block;height:6px;border-radius:9px;background:#c628281f;overflow:hidden}.upweak i s{display:block;height:100%;background:#c62828}
+.upweak em{font-style:normal;font-size:11.5px;color:var(--mute);white-space:nowrap}
+.uplog div{display:flex;gap:12px;padding:7px 0;font-size:13px;border-bottom:1px dashed var(--line)}
+.uplog b{min-width:118px;color:var(--mute);font-weight:600;flex:none}
+.uptab{width:100%;border-collapse:collapse;font-size:13.5px}
+.uptab td,.uptab th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start}
+.uptab th{font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.uptab td.ok{color:#16a46c}.uptab td.no{color:#e05555}
+html.lm .uptab td.ok{color:#0b6b45}html.lm .uptab td.no{color:#a61b1b}
+.uptab tr.sub td{border-top:0;padding-top:0}
+.upchat{display:flex;flex-direction:column;gap:10px}
+.upmsg{max-width:78%;padding:10px 14px;border-radius:14px;background:#c9a45c1a;border:1px solid var(--line);font-size:14px;white-space:pre-wrap}
+.upmsg.a{align-self:flex-end;background:#16a46c1a}
+.upmh{font-size:11.5px;color:var(--mute);margin-bottom:4px;font-weight:700}
+.upact{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 22px 16px;border-top:1.5px solid var(--line);flex:none}
+.upact .btn{margin:0}
+.upsp{flex:1}
+.uploading{display:grid;place-items:center;height:200px}
+.uploading .spin{width:34px;height:34px;border-radius:50%;border:3px solid #c9a45c33;border-top-color:var(--gold);animation:mtspin 1s linear infinite}
+@media(max-width:1180px){.utab th:nth-child(5),.utab td:nth-child(5){display:none}}
+@media(max-width:900px){
+ .ukp{grid-template-columns:repeat(3,1fr)}.ukp .card:nth-child(n+4){display:none}
+ .utab thead{display:none}
+ .utab,.utab tbody,.utab tr,.utab td{display:block;width:100%}
+ .utab tr{display:grid!important;grid-template-columns:1fr auto;gap:6px 10px;padding:12px 8px;border-bottom:1px solid var(--line)}
+ .utab td{padding:0;border:0}
+ .utab td:nth-child(1){grid-column:1}.utab td:nth-child(6){grid-column:2;grid-row:1 / span 2;align-self:center}
+ .utab td:nth-child(2){grid-column:1}.utab td:nth-child(3),.utab td:nth-child(4),.utab td:nth-child(5),.utab td:nth-child(8){display:none}
+ .utab td:nth-child(7){grid-column:1}
+ .uun{max-width:56vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #upM{padding:0;align-items:flex-end}
+ .upw{width:100%;max-height:92vh;border-radius:24px 24px 0 0;animation:upsheet .25s ease}
+ @keyframes upsheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+ .uph{padding:16px 16px 22px}
+ .uphh{flex-wrap:wrap;gap:12px}
+ .uav.big{width:64px;height:64px;font-size:26px}
+ .upinfo h2{font-size:21px}
+ .upgrid{grid-template-columns:1fr}
+ .upbody{padding:14px}
+ .upact{padding:10px 14px 14px}
+ .upsp{display:none}
+ .upmsg{max-width:92%}
+}
+
+#upM .upinfo h2{color:#fff!important}
+.uptabs button{flex:none}
+.utab td:first-child{min-width:270px}
+.unm{white-space:nowrap}
+@media(max-width:900px){.utab td:first-child{min-width:0}.unm{white-space:normal}}
+
+#usrList{overflow-x:auto}
+@media(max-width:1300px){.utab td:nth-child(5),.utab th:nth-child(5){display:none}}
 </style>
 </body>
 </html>
