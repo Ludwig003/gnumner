@@ -666,7 +666,6 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
   <div class="stat"><div><b id="sQ">0</b><span data-i="stQ"></span></div><div><b id="sU">0</b><span data-i="stU"></span></div><div><b id="sA">0</b><span data-i="stA"></span></div><div><b id="sAvg">–</b><span data-i="stAvg"></span></div></div>
   <div class="atabs">
     <button data-t="aQ" class="on" data-i="tabQ">Հարցաշար</button>
-    <button data-t="aImp" data-i="tabImp">Զանգվածային ներմուծում</button>
     <button data-t="aRes" data-i="tabRes">Արդյունքներ</button>
     <button data-t="aUsers" data-i="tabUsers">Մասնակիցներ</button>
     <button data-t="aSales" data-i="tabSales">Վճարումներ</button>
@@ -679,69 +678,31 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
   </div>
 
   <div id="aQ" class="apane">
-    <div class="card" style="margin-bottom:16px" id="qNumCard">
-      <h3 data-i="qnH"></h3><p class="small mute" data-i="qnP" style="margin-top:0"></p>
-      <div class="qnleg"><span><i class="has"></i><span data-i="qnHas"></span></span><span><i></i><span data-i="qnNo"></span></span><b id="qnStat"></b>
-        <label class="check small" style="margin:0 0 0 auto"><input type="checkbox" id="qnOnly"><span data-i="qnOnly"></span></label></div>
-      <div class="qnums" id="qNums"></div>
+    <div class="qbtop">
+      <div><h2 class="qbh" data-i="qbH"></h2><div class="small mute" id="qbSub"></div></div>
+      <div class="qbbtns"><button type="button" class="btn ghost" id="qImpBtn" data-i="qbImp"></button><button type="button" class="btn" id="qNewBtn" data-i="qbNew"></button></div>
     </div>
-    <div class="card" style="margin-bottom:16px" id="qEdCard">
-      <button type="button" class="authx hidden" id="qEdX" aria-label="close">✕</button>
-      <h3 id="qfTitle"></h3>
-      <form id="fQ">
-        <label for="qText" data-i="qText">Հարցի տեքստ</label><textarea id="qText" rows="3" required></textarea>
-        <label for="qTopic"><span data-i="topic"></span> <span class="mute small" data-i="optional"></span></label><input id="qTopic">
-        <label><span data-i="options"></span> <span class="mute small" data-i="markCorrect"></span></label>
-        <div id="qOpts"></div>
-        <div class="tools"><button type="button" class="btn ghost sm" id="qAddOpt" data-i="addOpt">+ Տարբերակ</button></div>
-        <details id="qTr" style="margin-top:14px"><summary style="font-weight:600;cursor:pointer" data-i="trH">Թարգմանություններ</summary>
-          <p class="small mute" data-i="trHint"></p>
-          <div id="qTrBody"></div>
-        </details>
-        <label for="qExpl"><span data-i="explanation"></span> <span class="mute small" data-i="explHint"></span></label><textarea id="qExpl" rows="3"></textarea>
-        <div class="err" id="qErr"></div>
-        <div class="tools"><button class="btn" data-i="saveQ">Պահպանել հարցը</button><button type="submit" class="btn ghost hidden" id="qSaveNext" data-i="saveNext"></button><button type="button" class="btn ghost hidden" id="qCancel" data-i="cancel">Չեղարկել</button></div>
-      </form>
-    </div>
-
-    <div class="card">
-      <div class="tools">
-        <input id="qSearch" data-ip="search" data-ia="search">
-        <button class="btn danger sm" id="qDelSel" data-i="delSel">Ջնջել նշվածները</button>
-        <label class="check small" style="margin:0"><input type="checkbox" id="qAll"><span data-i="selAll"></span></label>
+    <div class="qbws">
+      <div class="card qbleft">
+        <div class="usearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="qSearch" data-ip="qbSearch" autocomplete="off"></div>
+        <div class="qbseg" id="qbSeg"></div>
+        <div class="qbnums" id="qNums"></div>
+        <div class="qblg"><span><i class="ex"></i><span data-i="qnHas"></span></span><span><i></i><span data-i="qnNo"></span></span><span><i class="prob"></i><span data-i="qbProb"></span></span></div>
       </div>
-      <div id="qList" class="mute"></div>
-    </div>
-  </div>
-
-  <div id="aImp" class="apane hidden">
-    <div class="card">
-      <h3 data-i="impH">Տեղադրել հարցաշարը տեքստով</h3>
-      <p class="small mute" data-i="impP"></p>
-<pre class="fmt"># Գնումների մասին օրենք
-1. Ո՞ր մարմինն է քննում գնումների բողոքները։
-ա) Պատվիրատուն
-բ) Գնումների բողոքարկման խորհուրդը*
-գ) Դատախազությունը
-դ) Գնումների աջակցման կենտրոնը
-Բացատրություն: Բողոքները քննում է մասնագիտացված անկախ մարմինը։
-[ru]
-Какой орган рассматривает жалобы по закупкам?
-а) Заказчик
-б) Совет по обжалованию закупок
-в) Прокуратура
-г) Центр поддержки закупок
-Объяснение: Жалобы рассматривает специализированный независимый орган.
-
-2. Հարցի տեքստը…
-ա) …
-բ) …
-Պատասխան: ա</pre>
-      <p class="small mute" data-i="sampleNote"></p>
-      <label for="impFile" data-i="impFile">Բեռնել .txt ֆայլ</label><input type="file" id="impFile" accept=".txt,text/plain">
-      <label for="impText" data-i="impText">Կամ տեղադրեք տեքստը</label><textarea id="impText" rows="12"></textarea>
-      <div class="tools" style="margin-top:10px"><button class="btn ghost" id="impParse" data-i="check">Ստուգել</button><button class="btn" id="impGo" disabled data-i="import">Ներմուծել</button></div>
-      <div id="impOut" class="small"></div>
+      <div class="card qbed" id="qEdCard">
+        <form id="fQ" autocomplete="off">
+          <div class="qbedh"><div><div class="qblbl" id="qfTitle"></div><div class="small mute" id="qfSub"></div></div>
+            <div class="qbnav"><button type="button" class="btn ghost sm" id="qPrev">‹</button><button type="button" class="btn ghost sm" id="qNext">›</button></div></div>
+          <label for="qText" data-i="qText"></label><textarea id="qText" rows="3" required></textarea>
+          <div class="qboh"><label data-i="options"></label><span class="small mute" data-i="qbMark"></span></div>
+          <div id="qOpts"></div>
+          <button type="button" class="btn ghost sm" id="qAddOpt" data-i="addOpt"></button>
+          <label for="qExpl"><span data-i="explanation"></span> <span class="mute small" data-i="qbExplHint"></span></label><textarea id="qExpl" rows="4"></textarea>
+          <input type="hidden" id="qTopic">
+          <div class="err" id="qErr"></div>
+          <div class="qbact"><button class="btn" id="qSave"><span data-i="saveQ"></span> <kbd>Ctrl+S</kbd></button><button type="submit" class="btn ghost" id="qSaveNext" data-i="saveNext"></button><span class="qbsp"></span><button type="button" class="btn danger" id="qDel" data-i="qbDel"></button></div>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1258,7 +1219,37 @@ body{min-height:100dvh;display:flex;flex-direction:column}.foot{margin-top:auto!
 @media (prefers-reduced-motion:reduce){.boxes,.bx{transition:none}}
 </style>
 <div class="modal hidden" id="authM"></div>
-<div class="modal hidden" id="qEdM"></div>
+<div class="modal hidden" id="impM"><div class="impw" role="dialog" aria-modal="true">
+  <div class="imph"><b data-i="impTitle"></b><button type="button" class="upx imx" id="impX" aria-label="✕">✕</button></div>
+  <div class="impsteps" id="impSteps"></div>
+  <div class="impgrid">
+    <div class="impl">
+      <label class="impdrop" id="impDrop" for="impFile"><span class="impic">📄</span><b data-i="impDrop"></b><span class="small mute" data-i="impOr"></span><span class="impfmts"><i>XLSX</i><i>DOCX</i><i>TXT</i><i>CSV</i></span></label>
+      <input type="file" id="impFile" accept=".txt,.csv,.xlsx,.xls,.docx,text/plain" hidden>
+      <div class="impfile hidden" id="impFileBox"></div>
+      <label for="impText" data-i="impPaste"></label><textarea id="impText" rows="6" data-ip="impPh"></textarea>
+      <label data-i="impHow"></label>
+      <div class="qbseg" id="impMode"><button type="button" class="on" data-m="add" data-i="impAdd"></button><button type="button" data-m="replace" data-i="impRepl"></button></div>
+      <button type="button" class="linkb" id="impTpl" data-i="impTpl"></button>
+      <details class="impfmt"><summary data-i="impFmtH"></summary><pre class="fmt">1. Ո՞ր մարմինն է քննում գնումների բողոքները։
+ա) Պատվիրատուն
+բ) Գնումների բողոքարկման խորհուրդը*
+գ) Դատախազությունը
+դ) Գնումների աջակցման կենտրոնը
+Բացատրություն: Օրենքի 46-րդ հոդված…
+
+2. Հարցի տեքստը…
+ա) …
+բ) …
+Պատասխան: ա</pre><p class="small mute" data-i="impFmtP"></p></details>
+    </div>
+    <div class="impr">
+      <div class="impsum" id="impSum"></div>
+      <div class="imptab" id="impOut"></div>
+      <div class="impfoot"><label class="check small" style="margin:0"><input type="checkbox" id="impOnlyBad"><span data-i="impOnlyBad"></span></label><span class="qbsp"></span><button type="button" class="btn" id="impGo" disabled></button></div>
+    </div>
+  </div>
+</div></div>
 <div class="modal hidden" id="fcM"><div class="card" style="width:100%;max-width:640px;max-height:calc(100dvh - 32px);overflow:auto;position:relative"><button type="button" class="authx" id="fcMX" aria-label="close" style="display:block">✕</button><div id="fcMBody"></div></div></div>
 <input type="checkbox" id="usrFcSort" hidden>
 <div class="modal hidden" id="otpM"><div class="otp" role="dialog" aria-modal="true" aria-labelledby="otpT">
@@ -1380,6 +1371,15 @@ upTot:"tests",upBest:"best",upAvg:"average",upFc:"AI forecast",upTrend:"Exam tes
 upDate:"Date",upMode:"Mode",upRes:"Result",upDur:"Duration",upOpenR:"Open",upNoT:"No tests yet",upNoP:"No payments yet",upNoM:"No messages",upFromU:"From participant",upToU:"From admin",upRead:"read",upUnread:"unread",
 mExam:"Exam",mPractice:"Practice",mReview:"Mistakes",mDaily:"Daily 10",upUnf:"unfinished",
 evReg:"Registered",evTest:"{m}: {r}",evTestU:"Started a test: {m}",evPay:"Payment: {a} ({d} days) · {s}",evFb:"Sent a message",evNt:"Received a notification",evSub:"Plan activated: {d} days",upWrong:"{n}× wrong"});
+Object.assign(L.hy,{qbH:"Հարցաշար",qbSub:"{n} հարց · {e}-ը բացատրությամբ",qbImp:"⤓ Ներմուծել ֆայլից",qbNew:"＋ Նոր հարց",qbSearch:"Որոնել տեքստով կամ համարով…",qbAll:"Բոլորը",qbNoEx:"Առանց բացատրության",qbProbF:"Խնդրահարույց",qbProb:"խնդիր (կրկնվող / սխալ ճիշտ պատասխան)",qbMark:"Սեղմեք տառի վրա՝ ճիշտը նշելու համար",qbExplHint:"(մասնակիցը կտեսնի «?» նշանի վրա)",qbDel:"🗑 Ջնջել",qbNum:"ՀԱՐՑ № {n}",qbNewT:"ՆՈՐ ՀԱՐՑ",qbNewSub:"Լրացրեք և պահպանեք",qbEdSub:"Խմբագրում",qbDup:"Նման հարց արդեն կա՝ № {n}",qbEmpty:"Հարցեր դեռ չկան։ Ավելացրեք նոր հարց կամ ներմուծեք ֆայլից։",qbDelT:"Ջնջե՞լ հարց № {n}-ը",qbDelB:"Հարցը կտեղափոխվի աղբաման։",qbUnsaved:"Կան չպահպանված փոփոխություններ։ Շարունակե՞լ առանց պահպանելու։",
+impTitle:"Ներմուծել հարցեր",impS1:"Ընտրել ֆայլը",impS2:"Ստուգել",impS3:"Ավելացնել",impDrop:"Քաշեք ֆայլը այստեղ",impOr:"կամ սեղմեք՝ ընտրելու համար",impPaste:"Կամ տեղադրեք տեքստը",impPh:"1. Հարցի տեքստը\nա) Տարբերակ\nբ) Ճիշտ տարբերակ*",impHow:"Ինչպես ավելացնել",impAdd:"Ավելացնել եղածներին",impRepl:"Փոխարինել բոլորը",impTpl:"⬇ Ներբեռնել Excel ձևանմուշը",impFmtH:"Տեքստի ձևաչափը",impFmtP:"Ճիշտ պատասխանը նշեք * նշանով կամ «Պատասխան: ա» տողով։ Excel-ում՝ սյունակներ. Հարց | Ա | Բ | Գ | Դ | Ճիշտ | Բացատրություն։",
+impReadyN:"պատրաստ է",impDupN:"կրկնվող (բաց կթողնվեն)",impBadN:"սխալ (չեն ավելացվի)",impColQ:"Հարց",impColC:"Ճիշտ պատասխան",impColO:"Տարբ.",impColS:"Վիճակ",impOk:"✓",impNoCorrect:"Ճիշտ պատասխանը նշված չէ",impFewOpts:"Քիչ տարբերակներ",impNoText:"Հարցի տեքստ չկա",impDupIn:"Նման հարց արդեն կա (№ {n})",impDupFile:"Կրկնվում է ֆայլում",impShown:"Ցույց է տրված {a} / {t}",impOnlyBad:"Ցույց տալ միայն խնդիրները",impGoN:"Ավելացնել {n} հարց →",impGoR:"Փոխարինել՝ {n} հարց →",impNothing:"Ընտրեք ֆայլ կամ տեղադրեք տեքստ",impReadErr:"Ֆայլը չհաջողվեց կարդալ",impLoading:"Կարդում եմ ֆայլը…",impReplT:"Փոխարինե՞լ ամբողջ հարցաշարը",impReplB:"Ներկայիս {n} հարցը կտեղափոխվի աղբաման, և կավելացվի {m} նոր հարց։",impDoneT:"Ավելացվեց {n} հարց"});
+Object.assign(L.ru,{qbH:"Вопросник",qbSub:"{n} вопросов · {e} с объяснением",qbImp:"⤓ Импорт из файла",qbNew:"＋ Новый вопрос",qbSearch:"Поиск по тексту или номеру…",qbAll:"Все",qbNoEx:"Без объяснения",qbProbF:"Проблемные",qbProb:"проблема (дубль / неверный ответ)",qbMark:"Нажмите на букву, чтобы отметить верный",qbExplHint:"(участник увидит по значку «?»)",qbDel:"🗑 Удалить",qbNum:"ВОПРОС № {n}",qbNewT:"НОВЫЙ ВОПРОС",qbNewSub:"Заполните и сохраните",qbEdSub:"Редактирование",qbDup:"Похожий вопрос уже есть: № {n}",qbEmpty:"Вопросов пока нет. Добавьте новый или импортируйте из файла.",qbDelT:"Удалить вопрос № {n}?",qbDelB:"Вопрос будет перемещён в корзину.",qbUnsaved:"Есть несохранённые изменения. Продолжить без сохранения?",
+impTitle:"Импорт вопросов",impS1:"Выбрать файл",impS2:"Проверить",impS3:"Добавить",impDrop:"Перетащите файл сюда",impOr:"или нажмите, чтобы выбрать",impPaste:"Или вставьте текст",impPh:"1. Текст вопроса\nа) Вариант\nб) Верный вариант*",impHow:"Как добавить",impAdd:"Добавить к имеющимся",impRepl:"Заменить все",impTpl:"⬇ Скачать шаблон Excel",impFmtH:"Формат текста",impFmtP:"Отметьте верный ответ знаком * или строкой «Ответ: а». В Excel — столбцы: Вопрос | А | Б | В | Г | Верный | Объяснение.",
+impReadyN:"готово",impDupN:"дубли (будут пропущены)",impBadN:"ошибки (не будут добавлены)",impColQ:"Вопрос",impColC:"Верный ответ",impColO:"Вар.",impColS:"Статус",impOk:"✓",impNoCorrect:"Не отмечен верный ответ",impFewOpts:"Мало вариантов",impNoText:"Нет текста вопроса",impDupIn:"Похожий уже есть (№ {n})",impDupFile:"Повторяется в файле",impShown:"Показано {a} / {t}",impOnlyBad:"Показать только проблемы",impGoN:"Добавить {n} вопросов →",impGoR:"Заменить: {n} вопросов →",impNothing:"Выберите файл или вставьте текст",impReadErr:"Не удалось прочитать файл",impLoading:"Читаю файл…",impReplT:"Заменить весь вопросник?",impReplB:"Текущие {n} вопросов будут перемещены в корзину, будет добавлено {m} новых.",impDoneT:"Добавлено вопросов: {n}"});
+Object.assign(L.en,{qbH:"Question bank",qbSub:"{n} questions · {e} with explanation",qbImp:"⤓ Import from file",qbNew:"＋ New question",qbSearch:"Search by text or number…",qbAll:"All",qbNoEx:"No explanation",qbProbF:"Problems",qbProb:"problem (duplicate / wrong answer)",qbMark:"Click a letter to mark the correct one",qbExplHint:"(participants see it on the “?” sign)",qbDel:"🗑 Delete",qbNum:"QUESTION № {n}",qbNewT:"NEW QUESTION",qbNewSub:"Fill in and save",qbEdSub:"Editing",qbDup:"A similar question exists: № {n}",qbEmpty:"No questions yet. Add one or import from a file.",qbDelT:"Delete question № {n}?",qbDelB:"The question will be moved to the trash.",qbUnsaved:"You have unsaved changes. Continue without saving?",
+impTitle:"Import questions",impS1:"Choose file",impS2:"Check",impS3:"Add",impDrop:"Drop the file here",impOr:"or click to choose",impPaste:"Or paste text",impPh:"1. Question text\na) Option\nb) Correct option*",impHow:"How to add",impAdd:"Add to existing",impRepl:"Replace all",impTpl:"⬇ Download Excel template",impFmtH:"Text format",impFmtP:"Mark the correct answer with * or a line “Answer: a”. In Excel — columns: Question | A | B | C | D | Correct | Explanation.",
+impReadyN:"ready",impDupN:"duplicates (skipped)",impBadN:"errors (not added)",impColQ:"Question",impColC:"Correct answer",impColO:"Opt.",impColS:"Status",impOk:"✓",impNoCorrect:"Correct answer not marked",impFewOpts:"Too few options",impNoText:"No question text",impDupIn:"Already exists (№ {n})",impDupFile:"Repeated in file",impShown:"Showing {a} / {t}",impOnlyBad:"Show only problems",impGoN:"Add {n} questions →",impGoR:"Replace: {n} questions →",impNothing:"Choose a file or paste text",impReadErr:"Could not read the file",impLoading:"Reading the file…",impReplT:"Replace the whole bank?",impReplB:"The current {n} questions go to the trash and {m} new ones are added.",impDoneT:"Added {n} questions"});
 let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || "hy"; } catch(e) {}
 if (!L[LANG]) LANG = "hy";
 const t = (k, v = {}) => (L[LANG][k] ?? L.hy[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
@@ -1399,7 +1399,7 @@ async function rpc(fn, args = {}) {
   return j;
 }
 const T = () => S && S.token;
-const loc = q => { const r = (q.tr || {})[LANG] || {}; return {text:r.text || q.text, options:r.options && r.options.length === q.options.length ? r.options : q.options, explanation:r.explanation || q.explanation || ""}; };
+const loc = q => ({text:q.text, options:q.options, explanation:q.explanation || ""});
 
 function toast(m) { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.add("hidden"), 3200); }
 function ask(title, body) {
@@ -1475,8 +1475,7 @@ function applyLang() {
   document.querySelectorAll("[data-ia]").forEach(el => el.setAttribute("aria-label", t(el.dataset.ia)));
   document.querySelectorAll("#lang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
   document.querySelectorAll(".qo").forEach(i => i.placeholder = t("optPh"));
-  $("qfTitle").textContent = editId ? t("editQ", {n:QS.findIndex(q => q.id === editId) + 1}) : t("newQ");
-  if ($("qTrBody").children.length) syncTrKeep();
+  if (typeof paintQEd === "function" && ME && ME.is_admin) { try { renderQs(); paintQEd(); } catch(e) {} }
   if (ME) afterMe();
   renderBell(); aHead();
   if (document.querySelector('[data-pwm]')) for (const id of ["rp","pwn"]) drawMeter(id);
@@ -2209,7 +2208,7 @@ function renderQ() {
   if (ck) {
     const ex = loc({text:"", options:[], explanation:ck.explanation, tr:ck.tr}).explanation, ok = ch === ck.correct;
     $("eFb").className = "feedback " + (ok ? "ok" : "no");
-    $("eFb").innerHTML = `<b>${esc(ok ? "✓ " + t("fbRight") : "✗ " + t("fbWrong") + " " + lq.options[ck.correct])}</b>${aiBtn(q.id)}`;
+    $("eFb").innerHTML = `<b>${esc(ok ? "✓ " + t("fbRight") : "✗ " + t("fbWrong") + " " + lq.options[ck.correct])}</b>${helpQ(ex)}`;
   } else $("eFb").className = "feedback hidden";
   $("lgN").classList.toggle("hidden", INSTANT()); $("lgP").classList.toggle("hidden", !INSTANT());
   $("ePrev").textContent = t("prev"); $("ePrev").disabled = cur === 0;
@@ -2286,7 +2285,7 @@ function renderReview(f) {
   document.querySelectorAll(".filt button").forEach(b => b.classList.toggle("ghost", b.dataset.f !== f));
   const items = RES.items.map((it, i) => ({...it, n:i + 1, st: it.chosen === it.correct ? "ok" : "bad"}))
     .filter(it => f === "all" || it.st === f);
-  $("rList").innerHTML = items.length ? items.map(it => ({...it, ...loc(it)})).map(it => `<div class="card rv ${it.st}"><div class="qnum">${esc(t("qOf", {i:it.n, t:RES.total}))} · ${esc(t(it.st === "ok" ? "stOk" : it.st === "bad" ? "stBad" : "stSkip"))}</div><div class="rvq"><div>${esc(it.text)}</div></div>${it.options.map((o, k) => `<div class="o ${k === it.correct ? "c" : (k === it.chosen ? "w" : "")}">${k === it.correct ? "✓ " : (k === it.chosen ? "✗ " : "")}${esc(o)}</div>`).join("")}${aiBtn(it.id)}</div>`).join("") : `<p class="mute">${esc(t("emptyGroup"))}</p>`;
+  $("rList").innerHTML = items.length ? items.map(it => ({...it, ...loc(it)})).map(it => `<div class="card rv ${it.st}"><div class="qnum">${esc(t("qOf", {i:it.n, t:RES.total}))} · ${esc(t(it.st === "ok" ? "stOk" : it.st === "bad" ? "stBad" : "stSkip"))}</div><div class="rvq"><div>${esc(it.text)}${helpQ(it.explanation)}</div></div>${it.options.map((o, k) => `<div class="o ${k === it.correct ? "c" : (k === it.chosen ? "w" : "")}">${k === it.correct ? "✓ " : (k === it.chosen ? "✗ " : "")}${esc(o)}</div>`).join("")}</div>`).join("") : `<p class="mute">${esc(t("emptyGroup"))}</p>`;
 }
 document.querySelector(".filt").onclick = e => { const b = e.target.closest("[data-f]"); if (b) renderReview(b.dataset.f); };
 $("rList").onclick = e => { const w = e.target.closest(".why"); document.querySelectorAll(".why.open").forEach(x => x !== w && x.classList.remove("open")); if (w) w.classList.toggle("open"); };
@@ -2382,7 +2381,7 @@ async function goAdmin(x) {
     if (!ME.is_admin) return goHome();
     show("admin"); tab(x || "aQ");
     $("stN").value = ME.per_exam; $("stM").value = ME.minutes; $("stP").value = ME.pass_percent;
-    if (!$("qOpts").children.length) resetQForm();
+    if (!$("qOpts").children.length) resetQForm(true);
     fillPaySet();
     rpc("admin_mail_status", {p_token:T()}).then(m => { MAIL = m; renderMail(); }).catch(() => {});
     rpc("admin_ai_status", {p_token:T()}).then(m => { AIS = m; renderAis(); }).catch(() => {});
@@ -2395,121 +2394,88 @@ function renderStats() {
   $("sQ").textContent = QS.length; $("sU").textContent = US.length; $("sA").textContent = RS.length;
   $("sAvg").textContent = RS.length ? (RS.reduce((s, r) => s + Number(r.percent), 0) / RS.length).toFixed(1) + "%" : "–";
 }
+const LETS = ["Ա","Բ","Գ","Դ","Ե","Զ","Է","Ը"];
+let QF = "all", QDIRTY = false;
+const qNorm = x => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+let QDUP = {};
+function qProblems() {
+  QDUP = {}; const seen = {};
+  QS.forEach((q, i) => { const k = qNorm(q.text); if (k in seen) QDUP[q.id] = seen[k] + 1; else seen[k] = i; });
+  return q => !!QDUP[q.id] || !(q.correct >= 0 && q.correct < (q.options || []).length) || (q.options || []).length < 2;
+}
 function renderQs() {
+  const isProb = qProblems();
+  const ex = QS.filter(x => (x.explanation || "").trim()).length;
+  $("qbSub").textContent = t("qbSub", {n:QS.length, e:ex});
+  const cnt = {all:QS.length, noex:QS.length - ex, prob:QS.filter(isProb).length};
+  $("qbSeg").innerHTML = [["all", "qbAll"], ["noex", "qbNoEx"], ["prob", "qbProbF"]].map(f => `<button type="button" class="${QF === f[0] ? "on" : ""}" data-qf="${f[0]}">${esc(t(f[1]))} <i>${cnt[f[0]]}</i></button>`).join("");
   const q = $("qSearch").value.trim().toLowerCase();
-  const list = QS.filter(x => !q || (x.text + " " + x.options.join(" ") + " " + x.topic + " " + x.explanation).toLowerCase().includes(q));
-  $("qList").innerHTML = list.length ? list.map(x => `<div class="qrow"><input type="checkbox" class="qsel" value="${x.id}" aria-label="${esc(t("select"))}" style="margin-top:3px"><div class="t"><b>${QS.indexOf(x) + 1}.</b>${x.topic ? ` <span class="pill pass">${esc(x.topic)}</span>` : ""} ${["ru","en"].filter(l => x.tr && x.tr[l]).map(l => ` <span class="pill" style="background:#e8eefc;color:var(--blue)">${l.toUpperCase()}</span>`).join("")} <span style="white-space:pre-wrap">${esc(x.text)}</span><ol>${x.options.map((o, k) => `<li class="${k === x.correct ? "c" : ""}">${esc(o)}</li>`).join("")}</ol>${x.explanation ? `<div class="ex">? ${esc(x.explanation)}</div>` : ""}</div><button class="btn ghost sm" data-e="${x.id}">${esc(t("edit"))}</button></div>`).join("") : `<p class="mute">${esc(QS.length ? t("nothing") : t("bankEmptyAdmin"))}</p>`;
-  $("qAll").checked = false;
-  renderQNums();
+  const list = QS.map((x, i) => ({x, i})).filter(o => (QF === "all" || (QF === "noex" ? !(o.x.explanation || "").trim() : isProb(o.x))) &&
+    (!q || String(o.i + 1) === q || (o.x.text + " " + o.x.options.join(" ") + " " + (o.x.explanation || "")).toLowerCase().includes(q)));
+  $("qNums").innerHTML = QS.length ? (list.length ? list.map(o => `<button type="button" data-qn="${o.x.id}" class="${(o.x.explanation || "").trim() ? "ex" : ""}${isProb(o.x) ? " prob" : ""}${o.x.id == editId ? " on" : ""}" title="${esc(o.x.text.slice(0, 140))}">${o.i + 1}</button>`).join("") : `<p class="mute small">${esc(t("nothing"))}</p>`) : `<p class="mute small">${esc(t("qbEmpty"))}</p>`;
 }
+function renderQNums() { renderQs(); }
 $("qSearch").oninput = renderQs;
-$("qAll").onchange = () => document.querySelectorAll(".qsel").forEach(c => c.checked = $("qAll").checked);
-function qEdOpen(id) {
-  const x = QS.find(q => q.id == id); if (!x) return;
-  loadQ(x);
-  const c = $("qEdCard"); $("qEdM").append(c); $("qEdM").classList.remove("hidden"); $("qEdX").classList.remove("hidden");
-  $("qSaveNext").classList.remove("hidden"); c.scrollTop = 0;
-  setTimeout(() => (x.explanation ? $("qText") : $("qExpl")).focus(), 50);
-}
-function qEdClose() {
-  if ($("qEdM").classList.contains("hidden")) return;
-  const c = $("qEdCard"); $("qNumCard").after(c);
-  $("qEdM").classList.add("hidden"); $("qEdX").classList.add("hidden"); $("qSaveNext").classList.add("hidden");
-}
-$("qEdX").onclick = () => { qEdClose(); resetQForm(); };
-$("qEdM").addEventListener("mousedown", e => { if (e.target === $("qEdM")) { qEdClose(); resetQForm(); } });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("qEdM").classList.contains("hidden")) { qEdClose(); resetQForm(); } });
-function renderQNums() {
-  const only = $("qnOnly").checked, has = QS.filter(x => (x.explanation || "").trim()).length;
-  $("qnStat").textContent = t("qnStat", {a:has, t:QS.length});
-  const list = QS.map((x, i) => ({x, i})).filter(o => !only || !(o.x.explanation || "").trim());
-  $("qNums").innerHTML = list.length ? list.map(o => `<button type="button" data-qn="${o.x.id}" class="${(o.x.explanation || "").trim() ? "has" : ""}" title="${esc(o.x.text.slice(0, 120))}">${o.i + 1}</button>`).join("") : `<p class="mute">${esc(t("qnDone"))}</p>`;
-}
-$("qnOnly").onchange = renderQNums;
+$("qbSeg").onclick = e => { const b = e.target.closest("[data-qf]"); if (!b) return; QF = b.dataset.qf; renderQs(); };
+async function qLeaveOk() { return !QDIRTY || await ask(t("qbUnsaved"), ""); }
+async function qEdOpen(id) { if (!(await qLeaveOk())) return; const x = QS.find(q => q.id == id); if (x) loadQ(x); }
+function qEdClose() {}
 $("qNums").onclick = e => { const b = e.target.closest("[data-qn]"); if (b) qEdOpen(b.dataset.qn); };
-let QNEXT = false;
-$("qSaveNext").onclick = () => { QNEXT = true; };
-$("qList").onclick = e => {
-  const n = e.target.closest(".qrow .t > b"); if (n) { const r = n.closest(".qrow").querySelector(".qsel"); if (r) qEdOpen(r.value); return; }
-  const b = e.target.closest("[data-e]"); if (!b) return;
-  qEdOpen(b.dataset.e);
-};
+function paintQEd() {
+  const i = editId ? QS.findIndex(q => q.id == editId) : -1;
+  $("qfTitle").textContent = i >= 0 ? t("qbNum", {n:i + 1}) : t("qbNewT");
+  $("qfSub").textContent = i >= 0 ? (QDUP[editId] ? "⚠ " + t("qbDup", {n:QDUP[editId]}) : t("qbEdSub")) : t("qbNewSub");
+  $("qPrev").disabled = i <= 0; $("qNext").disabled = i < 0 || i >= QS.length - 1;
+  $("qDel").classList.toggle("hidden", i < 0); $("qSaveNext").classList.toggle("hidden", i < 0);
+  [...$("qOpts").children].forEach((r, k) => { r.querySelector(".qk").textContent = LETS[k] || k + 1; });
+  document.querySelectorAll("#qNums [data-qn]").forEach(b => b.classList.toggle("on", b.dataset.qn == editId));
+}
 function loadQ(x) {
-  editId = x.id;
-  $("qfTitle").textContent = t("editQ", {n:QS.indexOf(x) + 1}); $("qText").value = x.text; $("qTopic").value = x.topic; $("qExpl").value = x.explanation || "";
-  $("qTrBody").innerHTML = ""; TRV = {ru:{text:"",options:[],explanation:""}, en:{text:"",options:[],explanation:""}};
+  editId = x.id; $("qErr").textContent = "";
+  $("qText").value = x.text; $("qTopic").value = x.topic || ""; $("qExpl").value = x.explanation || "";
   $("qOpts").innerHTML = ""; x.options.forEach((o, k) => addOpt(o, k === x.correct));
-  for (const l of ["ru","en"]) { const v = (x.tr || {})[l] || {}; TRV[l] = {text:v.text || "", options:v.options || [], explanation:v.explanation || ""}; }
-  syncTrKeep(); $("qTr").open = !!(x.tr && (x.tr.ru || x.tr.en));
-  $("qCancel").classList.remove("hidden");
+  QDIRTY = false; paintQEd();
 }
 function addOpt(v = "", on = false) {
-  const d = document.createElement("div"); d.className = "optrow";
-  d.innerHTML = `<input type="radio" name="qc" aria-label="${esc(t("markCorrect"))}"${on ? " checked" : ""}><input class="qo"><button type="button" class="btn ghost sm" aria-label="${esc(t("remove"))}">✕</button>`;
-  d.querySelector(".qo").value = v; d.querySelector(".qo").placeholder = t("optPh"); d.querySelector("button").onclick = () => { readTr(); const k = [...$("qOpts").children].indexOf(d); for (const l of ["ru","en"]) TRV[l].options.splice(k, 1); d.remove(); $("qTrBody").innerHTML = ""; syncTrKeep(); };
-  $("qOpts").append(d); if ($("qTrBody").children.length) syncTr();
+  const d = document.createElement("div"); d.className = "qbop" + (on ? " ok" : "");
+  d.innerHTML = `<button type="button" class="qk" title="${esc(t("markCorrect"))}"></button><input class="qo"><button type="button" class="qx" aria-label="${esc(t("remove"))}">✕</button>`;
+  d.querySelector(".qo").value = v; d.querySelector(".qo").placeholder = t("optPh");
+  d.querySelector(".qk").onclick = () => { $("qOpts").querySelectorAll(".qbop").forEach(r => r.classList.toggle("ok", r === d)); QDIRTY = true; };
+  d.querySelector(".qx").onclick = () => { d.remove(); QDIRTY = true; paintQEd(); };
+  $("qOpts").append(d); paintQEd();
 }
-const TRL = {ru:"Русский", en:"English"};
-let TRV = {ru:{text:"",options:[],explanation:""}, en:{text:"",options:[],explanation:""}};
-function readTr() {
-  for (const l of ["ru","en"]) {
-    const box = document.querySelector(`#qTrBody [data-tl="${l}"]`); if (!box) continue;
-    TRV[l] = {text:box.querySelector(".trt").value, options:[...box.querySelectorAll(".tro")].map(i => i.value), explanation:box.querySelector(".tre").value};
-  }
-}
-function syncTrKeep() { const keep = JSON.parse(JSON.stringify(TRV)); syncTr(); TRV = keep; syncTrFill(); }
-function syncTrFill() { for (const l of ["ru","en"]) { const box = document.querySelector(`#qTrBody [data-tl="${l}"]`); if (!box) continue; box.querySelector(".trt").value = TRV[l].text || ""; box.querySelector(".tre").value = TRV[l].explanation || ""; box.querySelectorAll(".tro").forEach((i, k) => i.value = (TRV[l].options || [])[k] || ""); } }
-function syncTr() {
-  readTr();
-  const base = [...$("qOpts").querySelectorAll(".qo")].map(i => i.value);
-  $("qTrBody").innerHTML = ["ru","en"].map(l => `<div data-tl="${l}" style="border-top:1px solid var(--line);padding-top:8px;margin-top:8px"><b>${TRL[l]}</b><label>${esc(t("trText"))}</label><textarea class="trt" rows="2"></textarea><label>${esc(t("trOpts"))}</label>${base.map((b, k) => `<input class="tro" style="margin-bottom:6px">`).join("")}<label>${esc(t("trExpl"))}</label><textarea class="tre" rows="2"></textarea></div>`).join("");
-  for (const l of ["ru","en"]) {
-    const box = document.querySelector(`#qTrBody [data-tl="${l}"]`);
-    box.querySelector(".trt").value = TRV[l].text || ""; box.querySelector(".tre").value = TRV[l].explanation || "";
-    box.querySelectorAll(".tro").forEach((i, k) => { i.value = (TRV[l].options || [])[k] || ""; i.placeholder = base[k] || t("optPh"); });
-  }
-}
-function collectTr(baseIdx) {
-  readTr(); const out = {};
-  for (const l of ["ru","en"]) {
-    const v = TRV[l], o = {};
-    if (v.text.trim()) o.text = v.text.trim();
-    if (v.explanation.trim()) o.explanation = v.explanation.trim();
-    const opts = baseIdx.map(k => (v.options[k] || "").trim());
-    if (opts.every(s => s)) o.options = opts;
-    if (Object.keys(o).length) out[l] = o;
-  }
-  return out;
-}
-$("qOpts").addEventListener("input", e => { if (e.target.classList.contains("qo")) { readTr(); document.querySelectorAll("#qTrBody [data-tl]").forEach(box => box.querySelectorAll(".tro").forEach((i, k) => i.placeholder = $("qOpts").querySelectorAll(".qo")[k]?.value || t("optPh"))); } });
-function resetQForm() { editId = null; TRV = {ru:{text:"",options:[],explanation:""}, en:{text:"",options:[],explanation:""}}; $("qfTitle").textContent = t("newQ"); $("fQ").reset(); $("qOpts").innerHTML = ""; $("qTrBody").innerHTML = ""; for (let i = 0; i < 4; i++) addOpt(); syncTr(); $("qTr").open = false; $("qCancel").classList.add("hidden"); $("qErr").textContent = ""; }
-$("qAddOpt").onclick = () => addOpt();
-$("qCancel").onclick = () => { qEdClose(); resetQForm(); };
+function resetQForm(silent) { editId = null; $("fQ").reset(); $("qErr").textContent = ""; $("qOpts").innerHTML = ""; for (let i = 0; i < 4; i++) addOpt(); QDIRTY = false; paintQEd(); if (!silent) $("qText").focus(); }
+$("fQ").addEventListener("input", () => { QDIRTY = true; });
+$("qAddOpt").onclick = () => { addOpt(); QDIRTY = true; $("qOpts").lastElementChild.querySelector(".qo").focus(); };
+$("qNewBtn").onclick = async () => { if (!(await qLeaveOk())) return; resetQForm(); };
+$("qPrev").onclick = () => { const i = QS.findIndex(q => q.id == editId); if (i > 0) qEdOpen(QS[i - 1].id); };
+$("qNext").onclick = () => { const i = QS.findIndex(q => q.id == editId); if (i >= 0 && i < QS.length - 1) qEdOpen(QS[i + 1].id); };
+let QNEXT = false;
+$("qSaveNext").onclick = () => { QNEXT = true; };
+document.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && !$("admin").classList.contains("hidden") && !$("aQ").classList.contains("hidden")) { e.preventDefault(); $("fQ").requestSubmit(); } });
 $("fQ").onsubmit = async e => {
   e.preventDefault(); $("qErr").textContent = "";
-  const all = [...$("qOpts").children].map((r, k) => ({k, v:r.querySelector(".qo").value.trim(), c:r.querySelector("[type=radio]").checked}));
-  const rows = all.filter(r => r.v);
-  const correct = rows.findIndex(r => r.c);
+  const all = [...$("qOpts").children].map(r => ({v:r.querySelector(".qo").value.trim(), c:r.classList.contains("ok")}));
+  const rows = all.filter(r => r.v), correct = rows.findIndex(r => r.c);
+  if (!$("qText").value.trim()) { $("qErr").textContent = t("impNoText"); return; }
   if (rows.length < 2) { $("qErr").textContent = t("e_bad_options"); return; }
   if (correct < 0) { $("qErr").textContent = t("e_bad_correct"); return; }
   try {
-    await rpc("admin_save_question", {p_token:T(), p_id:editId, p_text:$("qText").value, p_options:rows.map(r => r.v), p_correct:correct, p_topic:$("qTopic").value, p_explanation:$("qExpl").value, p_tr:collectTr(rows.map(r => r.k))});
-    const was = editId, next = QNEXT; QNEXT = false;
-    toast(was ? t("qUpdated") : t("qAdded")); resetQForm();
+    await rpc("admin_save_question", {p_token:T(), p_id:editId, p_text:$("qText").value.trim(), p_options:rows.map(r => r.v), p_correct:correct, p_topic:$("qTopic").value, p_explanation:$("qExpl").value.trim(), p_tr:{}});
+    const was = editId, next = QNEXT; QNEXT = false; QDIRTY = false;
+    toast(was ? t("qUpdated") : t("qAdded"));
     QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats();
-    if (next && was) {
+    if (was) {
       const i = QS.findIndex(q => q.id == was);
-      const nx = QS.slice(i + 1).find(q => !(q.explanation || "").trim()) || QS[i + 1];
-      if (nx) { qEdOpen(nx.id); return; }
-    }
-    qEdClose();
+      if (next) { const nx = QS.slice(i + 1).find(q => !(q.explanation || "").trim()) || QS[i + 1]; if (nx) { loadQ(nx); $("qExpl").focus(); return; } }
+      if (i >= 0) loadQ(QS[i]);
+    } else resetQForm();
   } catch(x) { QNEXT = false; $("qErr").textContent = x.message; }
 };
-$("qDelSel").onclick = async () => {
-  const ids = [...document.querySelectorAll(".qsel:checked")].map(c => Number(c.value));
-  if (!ids.length) { toast(t("pickFirst")); return; }
-  if (!(await ask(t("delQT"), t("delQB", {n:ids.length})))) return;
-  try { await rpc("admin_delete_questions", {p_token:T(), p_ids:ids}); QS = QS.filter(q => !ids.includes(q.id)); renderQs(); renderStats(); toast(t("deleted")); }
+$("qDel").onclick = async () => {
+  const i = QS.findIndex(q => q.id == editId); if (i < 0) return;
+  if (!(await ask(t("qbDelT", {n:i + 1}), t("qbDelB")))) return;
+  try { await rpc("admin_delete_questions", {p_token:T(), p_ids:[Number(editId)]}); QS = QS.filter(q => q.id != editId); QDIRTY = false; renderQs(); renderStats(); toast(t("deleted")); const nx = QS[i] || QS[i - 1]; nx ? loadQ(nx) : resetQForm(true); }
   catch(x) { toast(x.message); }
 };
 
@@ -2568,27 +2534,102 @@ function parseBank(txt) {
   close();
   return {out, bad, mism};
 }
-let PARSED = [];
-$("impFile").onchange = async () => { const f = $("impFile").files[0]; if (f) { $("impText").value = await f.text(); $("impParse").click(); } };
-$("impParse").onclick = () => {
-  const {out, bad, mism} = parseBank($("impText").value); PARSED = out;
-  $("impGo").disabled = !out.length;
-  $("impOut").innerHTML = `<p><b class="ok">${esc(t("impReady", {n:out.length}))}</b>` + (bad.length ? ` <b style="color:var(--red)">${esc(t("impBad", {n:bad.length}))}</b></p><ul>${bad.slice(0, 20).map(b => `<li>${esc(b.text.slice(0, 120))} <span class="mute">— ${esc(t("nOpts", {n:b.options.length}))}${b.correct < 0 ? ", " + esc(t("noCorrect")) : ""}</span></li>`).join("")}</ul>` : "</p>") + (mism ? `<p style="color:var(--org)">${esc(t("trMismatch", {n:mism}))}</p>` : "") +
-    (out.length ? `<details><summary>${esc(t("preview"))}</summary>${out.slice(0, 5).map(q => `<div class="qrow"><div class="t">${q.topic ? `<span class="pill pass">${esc(q.topic)}</span> ` : ""}${Object.keys(q.tr).map(l => `<span class="pill" style="background:#e8eefc;color:var(--blue)">${l.toUpperCase()}</span> `).join("")}${esc(q.text)}<ol>${q.options.map((o, k) => `<li class="${k === q.correct ? "c" : ""}">${esc(o)}</li>`).join("")}</ol>${q.explanation ? `<div class="ex">? ${esc(q.explanation)}</div>` : ""}</div></div>`).join("")}</details>` : "");
-};
-$("impGo").onclick = async () => {
-  if (!PARSED.length) return;
-  $("impGo").disabled = true;
+let PARSED = [], IMPROWS = [], IMPMODE = "add";
+function impSteps(n) { $("impSteps").innerHTML = ["impS1", "impS2", "impS3"].map((k, i) => `<div class="impst ${i + 1 < n ? "done" : i + 1 === n ? "on" : ""}"><i>${i + 1 < n ? "✓" : i + 1}</i>${esc(t(k))}</div>`).join(""); }
+function openImp() { $("impM").classList.remove("hidden"); impSteps($("impText").value.trim() ? 2 : 1); impCheck(); }
+$("qImpBtn").onclick = openImp;
+$("impX").onclick = () => $("impM").classList.add("hidden");
+$("impM").addEventListener("mousedown", e => { if (e.target === $("impM")) $("impM").classList.add("hidden"); });
+$("impMode").onclick = e => { const b = e.target.closest("[data-m]"); if (!b) return; IMPMODE = b.dataset.m; $("impMode").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); impCheck(); };
+$("impOnlyBad").onchange = () => impCheck(true);
+function loadScript(src) { return new Promise((res, rej) => { if (document.querySelector(`script[src="${src}"]`)) return res(); const sc = document.createElement("script"); sc.src = src; sc.onload = res; sc.onerror = () => rej(new Error(t("impReadErr"))); document.head.append(sc); }); }
+function rowsToQs(rows) {
+  const out = [];
+  for (const r of rows) {
+    const c = r.map(v => String(v ?? "").trim()); if (!c.some(Boolean)) continue;
+    const text = c[0]; if (/^(հարց|вопрос|question)$/i.test(text)) continue;
+    const opts = [], tail = c.slice(1);
+    let i = 0; while (i < tail.length && i < 8) { const v = tail[i]; if (!v) { i++; continue; } if (/^[ա-ֆԱ-Ֆa-zA-Zа-яА-Я]$|^\d$/.test(v) && opts.length >= 2) break; opts.push(v); i++; }
+    const rest = tail.slice(i).filter(Boolean);
+    let correct = -1, expl = "";
+    if (rest.length) { correct = letIdx(rest[0]); expl = rest.slice(1).join(" "); }
+    const star = opts.findIndex(o => /\*$/.test(o)); if (star >= 0) { correct = star; }
+    out.push({text, options:opts.map(o => o.replace(/\s*\*+$/, "")), correct, explanation:expl, topic:"", tr:{}});
+  }
+  return out;
+}
+$("impFile").onchange = async () => {
+  const f = $("impFile").files[0]; if (!f) return; $("impFile").value = "";
+  $("impFileBox").classList.remove("hidden"); $("impFileBox").innerHTML = `📗 <div><b>${esc(f.name)}</b><div class="small mute">${esc(t("impLoading"))}</div></div>`;
   try {
+    const ext = f.name.split(".").pop().toLowerCase(); let qs = null, txt = "";
+    if (ext === "xlsx" || ext === "xls" || ext === "csv") {
+      await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+      const wb = XLSX.read(await f.arrayBuffer(), {type:"array"});
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, raw:false, defval:""});
+      qs = rowsToQs(rows);
+      if (ext === "csv" && qs.every(q => q.options.length < 2)) { qs = null; txt = await f.text(); }
+    } else if (ext === "docx") {
+      await loadScript("https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js");
+      txt = (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value;
+    } else txt = await f.text();
+    if (qs) { PARSED = qs; $("impText").value = ""; } else { $("impText").value = txt; PARSED = null; }
+    $("impFileBox").innerHTML = `📗 <div><b>${esc(f.name)}</b><div class="small mute">${esc(Math.round(f.size / 1024))} KB</div></div>`;
+    impCheck();
+  } catch(x) { $("impFileBox").innerHTML = `⚠ <div><b>${esc(f.name)}</b><div class="small" style="color:var(--red)">${esc(x.message || t("impReadErr"))}</div></div>`; }
+};
+["dragenter", "dragover"].forEach(ev => $("impDrop").addEventListener(ev, e => { e.preventDefault(); $("impDrop").classList.add("over"); }));
+["dragleave", "drop"].forEach(ev => $("impDrop").addEventListener(ev, e => { e.preventDefault(); $("impDrop").classList.remove("over"); }));
+$("impDrop").addEventListener("drop", e => { const f = e.dataTransfer.files[0]; if (!f) return; const dt = new DataTransfer(); dt.items.add(f); $("impFile").files = dt.files; $("impFile").dispatchEvent(new Event("change")); });
+let impT; $("impText").addEventListener("input", () => { PARSED = null; clearTimeout(impT); impT = setTimeout(impCheck, 400); });
+$("impTpl").onclick = () => {
+  const rows = [["Հարց", "Ա", "Բ", "Գ", "Դ", "Ճիշտ", "Բացատրություն"], ["Ո՞ր մարմինն է քննում գնումների բողոքները։", "Պատվիրատուն", "Գնումների բողոքարկման խորհուրդը", "Դատախազությունը", "Գնումների աջակցման կենտրոնը", "Բ", "Օրենքի 46-րդ հոդված"]];
+  const csv = "\ufeff" + rows.map(r => r.map(x => `"${x.replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"})); a.download = "gnumner-harcashar-dzevanmush.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+function impCheck(keep) {
+  let qs;
+  if (PARSED) qs = PARSED;
+  else { const txt = $("impText").value; if (!txt.trim()) { IMPROWS = []; paintImp(); impSteps(1); return; } const {out, bad} = parseBank(txt); qs = [...out, ...bad].map(q => ({text:(q.text || "").trim(), options:q.options, correct:q.correct, explanation:q.explanation || "", topic:q.topic || "", tr:{}})); }
+  const have = {}; if (IMPMODE === "add") QS.forEach((q, i) => { have[qNorm(q.text)] = i + 1; });
+  const inFile = {};
+  IMPROWS = qs.map(q => {
+    const k = qNorm(q.text);
+    let st = "ok", why = "";
+    if (!q.text) { st = "bad"; why = t("impNoText"); }
+    else if (q.options.length < 2) { st = "bad"; why = t("impFewOpts"); }
+    else if (!(q.correct >= 0 && q.correct < q.options.length)) { st = "bad"; why = t("impNoCorrect"); }
+    else if (have[k]) { st = "dup"; why = t("impDupIn", {n:have[k]}); }
+    else if (inFile[k]) { st = "dup"; why = t("impDupFile"); }
+    if (q.text) inFile[k] = 1;
+    return {...q, st, why};
+  });
+  paintImp(); impSteps(IMPROWS.length ? 2 : 1);
+}
+function paintImp() {
+  const ok = IMPROWS.filter(r => r.st === "ok").length, dup = IMPROWS.filter(r => r.st === "dup").length, bad = IMPROWS.filter(r => r.st === "bad").length;
+  $("impSum").innerHTML = `<div class="g"><b>${ok}</b><span>${esc(t("impReadyN"))}</span></div><div class="y"><b>${dup}</b><span>${esc(t("impDupN"))}</span></div><div class="r"><b>${bad}</b><span>${esc(t("impBadN"))}</span></div>`;
+  const list = $("impOnlyBad").checked ? IMPROWS.filter(r => r.st !== "ok") : IMPROWS, show = list.slice(0, 300);
+  $("impOut").innerHTML = IMPROWS.length ? `<table class="uptab"><thead><tr><th>#</th><th>${esc(t("impColQ"))}</th><th>${esc(t("impColC"))}</th><th>${esc(t("impColO"))}</th><th>${esc(t("impColS"))}</th></tr></thead><tbody>${show.map(r => `<tr class="${r.st}"><td>${IMPROWS.indexOf(r) + 1}</td><td>${esc(r.text.slice(0, 160))}</td><td class="ok">${r.correct >= 0 && r.options[r.correct] ? esc(r.options[r.correct]) : "—"}</td><td>${r.options.length}</td><td><span class="impb ${r.st}">${esc(r.st === "ok" ? t("impOk") : r.why)}</span></td></tr>`).join("")}</tbody></table><p class="small mute">${esc(t("impShown", {a:show.length, t:IMPROWS.length}))}</p>` : `<div class="impempty">${esc(t("impNothing"))}</div>`;
+  $("impGo").disabled = !ok;
+  $("impGo").textContent = t(IMPMODE === "replace" ? "impGoR" : "impGoN", {n:ok});
+  $("impGo").classList.toggle("danger", IMPMODE === "replace");
+}
+$("impGo").onclick = async () => {
+  const items = IMPROWS.filter(r => r.st === "ok"); if (!items.length) return;
+  if (IMPMODE === "replace" && !(await ask(t("impReplT"), t("impReplB", {n:QS.length, m:items.length})))) return;
+  $("impGo").disabled = true; impSteps(3);
+  try {
+    if (IMPMODE === "replace" && QS.length) { const ids = QS.map(q => Number(q.id)); for (let i = 0; i < ids.length; i += 500) await rpc("admin_delete_questions", {p_token:T(), p_ids:ids.slice(i, i + 500)}); }
     let done = 0;
-    for (let i = 0; i < PARSED.length; i += 200) {
-      done += await rpc("admin_import", {p_token:T(), p_items:PARSED.slice(i, i + 200).map(q => ({text:q.text, options:q.options, correct:q.correct, topic:q.topic, explanation:q.explanation, tr:q.tr}))});
-      $("impOut").textContent = t("importing", {a:done, t:PARSED.length});
+    for (let i = 0; i < items.length; i += 200) {
+      done += await rpc("admin_import", {p_token:T(), p_items:items.slice(i, i + 200).map(q => ({text:q.text, options:q.options, correct:q.correct, topic:q.topic || "", explanation:q.explanation || "", tr:{}}))});
+      $("impGo").textContent = t("importing", {a:done, t:items.length});
     }
-    $("impOut").innerHTML = `<p class="ok"><b>${esc(t("imported", {n:done}))}</b></p>`;
-    $("impText").value = ""; PARSED = [];
-    QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats();
-  } catch(x) { $("impOut").textContent = x.message; $("impGo").disabled = false; }
+    toast(t("impDoneT", {n:done}));
+    $("impText").value = ""; PARSED = null; IMPROWS = []; $("impFileBox").classList.add("hidden"); $("impM").classList.add("hidden");
+    QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats(); paintImp();
+  } catch(x) { toast(x.message); $("impGo").disabled = false; impSteps(2); }
 };
 
 function renderRes() {
@@ -2966,6 +3007,9 @@ async function aiCall(body) {
   if (!r.ok || j.error) { const e = new Error(L[LANG]["e_" + j.error] ? t("e_" + j.error) : t("e_other", {n:j.error || r.status})); e.detail = j.detail; throw e; }
   return j;
 }
+function helpQ(ex) { ex = String(ex || "").trim(); return ex ? `<span class="qhelp" tabindex="0" role="button" aria-label="${esc(t("explanation"))}">?<span class="qtip"><b>${esc(t("explanation"))}</b>${esc(ex)}</span></span>` : ""; }
+document.addEventListener("click", e => { const h = e.target.closest(".qhelp"); document.querySelectorAll(".qhelp.open").forEach(x => { if (x !== h) x.classList.remove("open"); }); if (h && !e.target.closest(".qtip")) h.classList.toggle("open"); });
+document.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("qhelp")) { e.preventDefault(); e.target.classList.toggle("open"); } });
 function aiBtn(qid) { return AIF.explain ? `<div><button type="button" class="aibtn" data-ai="${qid}"><span class="sp">✨</span>${esc(t("aiExplain"))}</button><div class="aiout hidden" data-aiout="${qid}"></div></div>` : ""; }
 function aiFmt(s) { return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/^#+\s*/gm, ""); }
 function aiShow(box, text) {
@@ -3656,6 +3700,95 @@ html.lm .uptab td.ok{color:#0b6b45}html.lm .uptab td.no{color:#a61b1b}
 
 #usrList{overflow-x:auto}
 @media(max-width:1300px){.utab td:nth-child(5),.utab th:nth-child(5){display:none}}
+
+.qbtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.qbh{font-family:"Noto Serif Armenian",serif;font-size:26px;margin:0}
+.qbbtns{display:flex;gap:8px;flex-wrap:wrap}.qbbtns .btn{margin:0}
+.qbws{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+.qbleft{padding:16px!important;margin:0!important;position:sticky;top:calc(var(--hh,64px) + 12px)}
+.qbleft .usearch{margin-bottom:10px}
+.qbseg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;background:#c9a45c1a;border-radius:12px;padding:4px;margin-bottom:12px;flex-wrap:wrap}
+.qbseg button{min-width:0;border:0;background:transparent;color:var(--mute);font:inherit;font-weight:700;font-size:12px;line-height:1.25;padding:7px 6px;border-radius:9px;cursor:pointer;white-space:normal}
+.qbseg button i{font-style:normal;opacity:.75;margin-inline-start:3px}
+.qbseg button.on{background:var(--card);color:var(--gold2);box-shadow:0 2px 8px #0002}
+html.lm .qbseg button.on{background:#fff;color:var(--lon)}
+.qbnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-height:calc(100vh - 330px);overflow:auto;padding:2px}
+.qbnums button{position:relative;height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:0}
+.qbnums button:hover{border-color:var(--gold)}
+.qbnums button.ex{background:#16a46c1f;border-color:#16a46c66;color:#3ddc84}
+html.lm .qbnums button.ex{color:#0b6b45;background:#0f8a5a14;border-color:#0f8a5a55}
+.qbnums button.prob::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:7px;height:7px;border-radius:50%;background:#e5484d}
+.qbnums button.on{background:linear-gradient(135deg,#f3d995,#c9a45c)!important;border-color:transparent!important;color:#1f1a10!important;box-shadow:0 4px 12px #a8822f55}
+.qblg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:12px}
+.qblg i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1.5px solid var(--line);vertical-align:-2px;margin-inline-end:5px}
+.qblg i.ex{background:#16a46c33;border-color:#16a46c88}.qblg i.prob{width:8px;height:8px;border-radius:50%;background:#e5484d;border:0;vertical-align:0}
+.qbed{padding:20px 22px!important;margin:0!important}
+.qbedh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+.qblbl{font-size:12px;letter-spacing:1.4px;color:var(--gold);font-weight:800}
+.qbnav{display:flex;gap:6px}.qbnav .btn{margin:0;min-width:40px;font-size:18px}
+.qboh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.qbop{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.qbop .qk{width:36px;height:36px;border-radius:50%;flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font-family:"Noto Serif Armenian",serif;font-weight:800;font-size:15px;cursor:pointer;padding:0}
+.qbop .qk:hover{border-color:#16a46c}
+.qbop.ok .qk{background:#0f8a5a;border-color:#0f8a5a;color:#fff}
+.qbop .qo{flex:1;margin:0!important}
+.qbop.ok .qo{border-color:#0f8a5a!important;background:#0f8a5a12!important}
+.qbop .qx{width:32px;height:32px;border-radius:8px;border:0;background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
+.qbop .qx:hover{background:#c628281a;color:#e05555}
+#qAddOpt{margin:2px 0 6px}
+.qbact{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:14px;margin-top:12px;border-top:1.5px solid var(--line)}
+.qbact .btn{margin:0}
+.qbact kbd{font:inherit;font-size:10.5px;border:1px solid currentColor;border-radius:5px;padding:0 5px;opacity:.6;margin-inline-start:4px}
+.qbsp{flex:1}
+/* import modal */
+#impM{align-items:center;justify-content:center;padding:24px}
+.impw{width:min(1080px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:22px;padding:20px 24px;background:linear-gradient(160deg,#141c19,#0f1613);border:1px solid #e8c77a44;border-top:4px solid var(--gold);box-shadow:0 30px 90px #000b;animation:uppop .22s ease}
+html.lm .impw{background:#fffdf8;border-color:#c9a45c66;box-shadow:0 30px 90px #3a2a1040}
+.imph{display:flex;justify-content:space-between;align-items:center}
+.imph b{font-family:"Noto Serif Armenian",serif;font-size:22px}
+.imx{position:static;background:#8882;color:var(--ink)}
+.impsteps{display:flex;gap:10px;margin:14px 0 16px}
+.impst{flex:1;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#c9a45c14;font-weight:700;font-size:13px;color:var(--mute)}
+.impst i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;border:1.5px solid var(--line);background:var(--card);flex:none}
+.impst.done i{background:#0f8a5a;color:#fff;border-color:#0f8a5a}
+.impst.on{background:#c9a45c2e;color:var(--gold2)}html.lm .impst.on{color:var(--lon)}
+.impst.on i{background:var(--gold);border-color:var(--gold);color:#fff}
+.impgrid{display:grid;grid-template-columns:320px 1fr;gap:18px}
+.impdrop{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed #c9a45c99;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;background:#c9a45c0a;transition:background .2s,border-color .2s;margin:0}
+.impdrop:hover,.impdrop.over{background:#c9a45c1f;border-color:var(--gold)}
+.impic{font-size:28px}.impdrop b{font-size:15px}
+.impfmts{display:flex;gap:6px;margin-top:6px}.impfmts i{font-style:normal;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;background:#c9a45c26;color:var(--gold2)}
+.impfile{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#0f8a5a14;border:1px solid #0f8a5a55;margin-top:10px}
+.impl textarea{font-size:13px}
+.linkb{background:none;border:0;padding:0;margin-top:10px;color:var(--gold2);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+html.lm .linkb{color:var(--lon)}
+.impfmt{margin-top:10px;font-size:13px}.impfmt summary{cursor:pointer;color:var(--mute);font-weight:700}
+.impsum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.impsum div{border-radius:12px;padding:10px;text-align:center}.impsum b{display:block;font-size:22px}.impsum span{font-size:12px;color:var(--mute)}
+.impsum .g{background:#0f8a5a1a}.impsum .g b{color:#16a46c}.impsum .y{background:#c27a001a}.impsum .y b{color:#d8930c}.impsum .r{background:#c628281a}.impsum .r b{color:#e05555}
+.imptab{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 8px}
+.imptab tr.dup td{background:#c27a000d}.imptab tr.bad td{background:#c628280d}
+.impb{font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.impb.ok{background:#0f8a5a1f;color:#16a46c}.impb.dup{background:#c27a001f;color:#d8930c}.impb.bad{background:#c628281a;color:#e05555}
+.impempty{padding:40px 10px;text-align:center;color:var(--mute)}
+.impfoot{display:flex;gap:10px;align-items:center;margin-top:12px}.impfoot .btn{margin:0}
+/* participant "?" */
+.qhelp{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;margin-inline-start:8px;vertical-align:middle;background:#2457c5;color:#fff;font-weight:800;font-size:14px;cursor:pointer;user-select:none;flex:none}
+.qtip{display:none;position:absolute;z-index:60;top:calc(100% + 8px);inset-inline-start:-10px;width:min(360px,80vw);padding:12px 14px;border-radius:12px;background:#141c19;color:#eef2f0;border:1px solid #e8c77a55;box-shadow:0 14px 40px #000a;font-size:13.5px;font-weight:400;line-height:1.55;text-align:start;white-space:pre-wrap;cursor:auto}
+.qtip b{display:block;color:var(--gold2);font-size:11.5px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+html.lm .qtip{background:#fffdf8;color:var(--ink);border-color:#c9a45c88;box-shadow:0 14px 40px #3a2a1033}
+.qhelp.open .qtip{display:block}
+@media(hover:hover){.qhelp:hover .qtip,.qhelp:focus-visible .qtip{display:block}}
+@media(max-width:1000px){
+ .qbws{grid-template-columns:1fr}
+ .qbleft{position:static}
+ .qbnums{max-height:260px}
+ .impgrid{grid-template-columns:1fr}
+ .impsteps{gap:6px}.impst{font-size:11.5px;padding:8px}
+ .qtip{position:fixed;left:12px;right:12px;bottom:auto;top:30%;transform:none;width:auto}
+}
+
+.card:has(.qhelp.open),.card:has(.qhelp:hover),.feedback:has(.qhelp.open),.feedback:has(.qhelp:hover){position:relative;z-index:6}
 </style>
 </body>
 </html>
