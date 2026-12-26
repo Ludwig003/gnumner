@@ -129,6 +129,24 @@ header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-bl
 .lang button{background:transparent;color:#cfd8d5;border:0;padding:6px 10px;min-height:36px;cursor:pointer;font-weight:600;font-size:13px}
 .lang button.on{background:#fff;color:#0b1210}
 </style>
+<div id="mtM" class="mtm hidden" role="dialog" aria-modal="true" aria-labelledby="mtH">
+  <div class="mtbox">
+    <div class="mtlang" id="mtLang"><button data-l="hy">ՀԱՅ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
+    <div class="mtabc">Ա Բ Գ Դ Ե Զ Է</div>
+    <div class="mtlogo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAMAAABDlVWGAAABIFBMVEWgWSNUKRnQYCTfjTDHakhQWWclNnOlk2JEV4epISgdUqGlZk/Skk4ODiUjHR47UndzRxwBWMGSLEXWIB1fPWH84ZsRFhoFCxTLqGgAAACriE24lVfXtnTmyYfRJynuewMNVq6Sd0vDm1gqKCNQRjM4NCn3ggQMSJVnVzp3ZkS3mmPlwnybg1WifUUZHCAnIhxDOyzJoV3hvHbt0o+Fa0kPFhfewoIQFRnkJiXCnmERFRgQFRldUThsW0UQFRnZeBMHTKe8oWcxSYuROVbMHCN3Yj23KC8QFhopGxyNIicEOojjbQLdwHvkIx4eIB4zSHNkORJsZ22sMkZyNVc0WIvPNC/avoEPFRhsHSICJydNHCFUOWhOWXKZdTyydjGQajrLnOkbAAAAYHRSTlP/////////////////Cf///////////v//AP///////////////////////////////////xL/qv//U87//3X//////////yv///////////////////+P/wf///////9f3pqfAAAX2ElEQVR4XtWdC5cTx5XHxQAmfsXeZNO3qKqW6NdI3Wo9R4gIZoBxADvAYjsOeLMx9vf/Fnv+t/pR/dKjydqbe3KOM8OM5tf3XbdKpcHdDrl//+HjHx89cn41efTox8cP79/v4hm0/sP9rx8/+NUIK/Lg8dftrG2g9x/+RpRGHjxsQ22C3n/8K9q7XR49bqI2QB/+5piQRw/rLlkD/fo3NbotD76uolZBH/42EdQuVaXaoP/48cM4ichxgiCKoigIHPPlh8iP/7CUaoHe/yCzEznRpScToVnEtfQmkeN8EOsDK6ZK0H/05pw7RIvQS7TrXly4Lv534eK/+tq7DBxy5n31apEWoB+gT3KiTQK+ply4wgs/QK0laQHaW5+OE6a6HZOV6+rksj/qg9xNc9DHfa1DUaqhSVh7OtVCpZ7neam61lP+7oV7cTFVYW9ffZyRZqB98xI5MWNCtPLC6BsnD/cgjBV77QW06i36omZZyoB+3VOfFCnoDZRJHNUSEpETXEmwuq47Fb2VajI/QD/vG/AUCsOpZUfEkLP08DMXrqvjntp4wOmUNdrX8PF6PyaEKPKMVqfpm37mZ+MD9H7PPsRjdU7FZH9Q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" alt="gnumner.online"><span class="mtring"></span></div>
+    <h2 id="mtH"></h2>
+    <p class="mtp" id="mtP"></p>
+    <p class="mtmsg hidden" id="mtMsg"></p>
+    <div class="mtbar"><i></i></div>
+    <p class="mtp2" id="mtThanks"></p>
+    <div class="mtact">
+      <button type="button" class="btn" id="mtReload" data-i="mtReload"></button>
+      <a class="btn ghost" id="mtTg" target="_blank" rel="noopener" href="https://t.me/lutdavtian"><span data-i="mtTg"></span></a>
+    </div>
+    <button type="button" class="mtadm" id="mtAdmin" data-i="mtAdmin"></button>
+  </div>
+</div>
+<div id="mtBan" class="mtban hidden"><span data-i="mtBan"></span> <button type="button" id="mtBanGo" data-i="mtBanGo"></button></div>
 <header><div class="wrap">
   <div class="flag"><i></i><i></i><i></i></div>
   <div class="brand" id="brandHome" role="link" tabindex="0" style="cursor:pointer"><span data-i="title">Գնումների մասնագետի քննական թեստ</span><small data-i="subtitle">Նախապատրաստական համակարգ</small></div>
@@ -650,6 +668,7 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
     <button data-t="aNt" data-i="tabNotify">Ծանուցումներ</button>
     <button data-t="aMail" data-i="tabMail">Նամակներ</button>
     <button data-t="aExam" data-i="tabExam">Քննության օրացույց</button>
+    <button data-t="aMt" data-i="tabMt">Տեխ. աշխատանքներ</button>
     <button data-t="aSet" data-i="tabSet">Կարգավորումներ</button>
   </div>
 
@@ -819,6 +838,48 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
         <div class="err" id="exErr"></div>
         <button class="btn" data-i="save"></button>
       </form>
+    </div>
+  </div>
+
+  <div id="aMt" class="apane hidden">
+    <div class="card mtsw">
+      <div class="mtswrow">
+        <div><h3 data-i="mtSetH" style="margin:0 0 4px"></h3><p class="small mute" data-i="mtSetP" style="margin:0"></p></div>
+        <button type="button" class="mttog" id="mtTog" role="switch" aria-checked="false"><span class="mtknob"></span></button>
+      </div>
+      <p id="mtState" class="mtst"></p>
+    </div>
+    <div class="twocol mtgrid" style="align-items:start">
+      <div class="card">
+        <h3 data-i="mtEdH" style="margin-top:0"></h3><p class="small mute" data-i="mtEdP"></p>
+        <div class="mtprev">
+          <div class="mtbox">
+            <div class="mtabc">Ա Բ Գ Դ Ե Զ Է</div>
+            <h2 id="mtEdTitle" contenteditable="true" spellcheck="true"></h2>
+            <p class="mtp" id="mtEdText" contenteditable="true" spellcheck="true"></p>
+            <p class="mtmsg" id="mtEdMsg" contenteditable="true" data-ph=""></p>
+            <div class="mtbar"><i></i></div>
+            <p class="mtp2" id="mtEdNote" contenteditable="true" spellcheck="true"></p>
+          </div>
+        </div>
+        <div class="err" id="mtErr"></div>
+        <div class="tools" style="margin-top:12px"><button type="button" class="btn" id="mtSave" data-i="mtSaveTxt"></button><button type="button" class="btn ghost" id="mtReset" data-i="mtResetTxt"></button></div>
+      </div>
+      <div class="card">
+        <h3 data-i="mtNtH" style="margin-top:0"></h3><p class="small mute" data-i="mtNtP"></p>
+        <form id="fMtNt">
+          <div class="mailto">
+            <label class="check"><input type="radio" name="mtw" value="all" checked><span data-i="mailAll"></span></label>
+            <label class="check"><input type="radio" name="mtw" value="news"><span data-i="mailNews"></span></label>
+            <label class="check"><input type="radio" name="mtw" value="self"><span data-i="mailSelf"></span></label>
+          </div>
+          <label for="mtNtSubj" data-i="mailSubj"></label><input id="mtNtSubj" maxlength="150" required>
+          <label for="mtNtBody" data-i="mailBody"></label><textarea id="mtNtBody" rows="8" maxlength="8000" required></textarea>
+          <p class="small mute" data-i="mailLimit"></p>
+          <div class="err" id="mtNtErr"></div>
+          <button class="btn" id="mtNtGo" data-i="mtNtSend"></button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1276,6 +1337,12 @@ tabMail:"Emails",mailH:"Email participants",mailP:"The email is sent from the si
 Object.assign(L.hy,{thTitle:"ԳՈՒՆԱՅԻՆ ԹԵՄԱ",thMode:"ՌԵԺԻՄ",thLight:"Բաց",thDark:"Մութ",thAuto:"Ավտո",th_ararat:"Արարատ",th_navy:"Կապույտ և ոսկի",th_nur:"Նուռ",th_emerald:"Զմրուխտ",th_apricot:"Ծիրան",th_graphite:"Գրաֆիտ և ոսկի"});
 Object.assign(L.ru,{thTitle:"ЦВЕТОВАЯ ТЕМА",thMode:"РЕЖИМ",thLight:"Светлый",thDark:"Тёмный",thAuto:"Авто",th_ararat:"Арарат",th_navy:"Синий и золото",th_nur:"Гранат",th_emerald:"Изумруд",th_apricot:"Абрикос",th_graphite:"Графит и золото"});
 Object.assign(L.en,{thTitle:"COLOR THEME",thMode:"MODE",thLight:"Light",thDark:"Dark",thAuto:"Auto",th_ararat:"Ararat",th_navy:"Navy & gold",th_nur:"Pomegranate",th_emerald:"Emerald",th_apricot:"Apricot",th_graphite:"Graphite & gold"});
+Object.assign(L.hy,{mtH:"Կայքը ժամանակավորապես չի սպասարկվում",mtP:"Աշխատում ենք նոր թեստերի ավելացման վրա, որպեսզի քննությանը պատրաստվելը դառնա էլ ավելի արդյունավետ։ Խնդրում ենք փորձել մուտք գործել մի փոքր ուշ։",mtThanks:"Շնորհակալություն համբերության համար։ Շուտով կվերադառնանք՝ նոր հարցերով։",mtReload:"Թարմացնել էջը",mtTg:"Կապ Telegram-ով",mtAdmin:"Ադմինի մուտք",mtBan:"🔧 Տեխնիկական աշխատանքների ռեժիմը միացված է. մասնակիցները կայքը չեն տեսնում։",mtBanGo:"Անջատել",mtSetH:"Տեխնիկական աշխատանքներ",mtSetP:"Երբ միացված է, բոլոր այցելուները և մասնակիցները տեսնում են «Կայքը ժամանակավորապես չի սպասարկվում» պատուհանը։ Ադմինը կայքը տեսնում է սովորականի պես։",mtOn:"Միացնել տեխնիկական աշխատանքների ռեժիմը",mtMsgL:"Լրացուցիչ հաղորդագրություն (ոչ պարտադիր)",mtMsgPh:"Օրինակ՝ կվերադառնանք դեկտեմբերի 28-ին",mtSaved:"Պահպանված է",mtStOn:"Ռեժիմը միացված է՝ մասնակիցների համար կայքը փակ է։",mtStOff:"Ռեժիմն անջատված է՝ կայքը բաց է բոլորի համար։"});
+Object.assign(L.ru,{mtH:"Сайт временно недоступен",mtP:"Мы добавляем новые тесты, чтобы подготовка к экзамену стала ещё эффективнее. Пожалуйста, попробуйте зайти немного позже.",mtThanks:"Спасибо за терпение. Скоро вернёмся — с новыми вопросами.",mtReload:"Обновить страницу",mtTg:"Связаться в Telegram",mtAdmin:"Вход для администратора",mtBan:"🔧 Включён режим технических работ: участники не видят сайт.",mtBanGo:"Выключить",mtSetH:"Технические работы",mtSetP:"Когда включено, все посетители и участники видят окно «Сайт временно недоступен». Администратор видит сайт как обычно.",mtOn:"Включить режим технических работ",mtMsgL:"Дополнительное сообщение (необязательно)",mtMsgPh:"Например: вернёмся 28 декабря",mtSaved:"Сохранено",mtStOn:"Режим включён: сайт закрыт для участников.",mtStOff:"Режим выключен: сайт открыт для всех."});
+Object.assign(L.en,{mtH:"The site is temporarily unavailable",mtP:"We're adding new tests to make exam preparation even more effective. Please try again a little later.",mtThanks:"Thank you for your patience. We'll be back soon — with new questions.",mtReload:"Reload page",mtTg:"Contact on Telegram",mtAdmin:"Admin sign-in",mtBan:"🔧 Maintenance mode is on: participants can't see the site.",mtBanGo:"Turn off",mtSetH:"Maintenance",mtSetP:"When on, all visitors and participants see the \"temporarily unavailable\" window. The admin sees the site as usual.",mtOn:"Turn on maintenance mode",mtMsgL:"Extra message (optional)",mtMsgPh:"E.g. we'll be back on December 28",mtSaved:"Saved",mtStOn:"Mode is on: the site is closed to participants.",mtStOff:"Mode is off: the site is open to everyone."});
+Object.assign(L.hy,{tabMt:"🔧 Տեխ. աշխատանքներ",mtEdH:"Պատուհանի տեքստը",mtEdP:"Սեղմեք տեքստի վրա և խմբագրեք հենց այստեղ։ Այսպես էլ կտեսնեն մասնակիցները։ Դատարկ թողնված տողերի փոխարեն կերևա սկզբնական տեքստը։",mtSaveTxt:"Պահպանել տեքստը",mtResetTxt:"Վերադարձնել սկզբնականը",mtMsgPhE:"✎ Լրացուցիչ տող (ոչ պարտադիր), օրինակ՝ կվերադառնանք դեկտեմբերի 28-ին",mtTogOn:"Միացված է",mtTogOff:"Անջատված է",mtNtH:"Ծանուցել մասնակիցներին",mtNtP:"Աշխատանքներն ավարտելուց հետո ուղարկեք նամակ բոլոր մասնակիցների էլ. հասցեներին, որ կայքը կրկին աշխատում է։",mtNtSend:"Ուղարկել նամակը",mtNtSubjD:"gnumner.online-ը կրկին աշխատում է",mtNtBodyD:"Ուրախ ենք տեղեկացնել, որ տեխնիկական աշխատանքներն ավարտվել են, և կայքը կրկին աշխատում է։\n\nԱվելացվել են նոր թեստեր՝ քննությանը պատրաստվելն էլ ավելի արդյունավետ դարձնելու համար։ Մուտք գործեք և շարունակեք պատրաստվել։\n\nՇնորհակալություն համբերության համար։\nՀարգանքով՝ gnumner.online",mtAskOffT:"Անջատե՞լ տեխնիկական աշխատանքների ռեժիմը",mtAskOffB:"Կայքը կբացվի բոլոր մասնակիցների համար։",mtAskOnT:"Միացնե՞լ տեխնիկական աշխատանքների ռեժիմը",mtAskOnB:"Մասնակիցները կտեսնեն «Կայքը ժամանակավորապես չի սպասարկվում» պատուհանը։"});
+Object.assign(L.ru,{tabMt:"🔧 Тех. работы",mtEdH:"Текст окна",mtEdP:"Нажмите на текст и редактируйте прямо здесь. Так его увидят участники. Вместо пустых строк будет показан стандартный текст.",mtSaveTxt:"Сохранить текст",mtResetTxt:"Вернуть стандартный",mtMsgPhE:"✎ Дополнительная строка (необязательно), например: вернёмся 28 декабря",mtTogOn:"Включено",mtTogOff:"Выключено",mtNtH:"Уведомить участников",mtNtP:"После завершения работ отправьте письмо всем участникам о том, что сайт снова работает.",mtNtSend:"Отправить письмо",mtNtSubjD:"gnumner.online снова работает",mtNtBodyD:"Рады сообщить, что технические работы завершены и сайт снова работает.\n\nДобавлены новые тесты, чтобы подготовка к экзамену стала ещё эффективнее. Заходите и продолжайте готовиться.\n\nСпасибо за терпение.\nС уважением, gnumner.online",mtAskOffT:"Выключить режим технических работ?",mtAskOffB:"Сайт откроется для всех участников.",mtAskOnT:"Включить режим технических работ?",mtAskOnB:"Участники увидят окно «Сайт временно недоступен»."});
+Object.assign(L.en,{tabMt:"🔧 Maintenance",mtEdH:"Window text",mtEdP:"Click the text and edit it right here — this is what participants will see. Empty lines show the default text.",mtSaveTxt:"Save text",mtResetTxt:"Restore default",mtMsgPhE:"✎ Extra line (optional), e.g. we'll be back on December 28",mtTogOn:"On",mtTogOff:"Off",mtNtH:"Notify participants",mtNtP:"When the work is done, email all participants that the site is working again.",mtNtSend:"Send email",mtNtSubjD:"gnumner.online is back",mtNtBodyD:"We're glad to let you know that maintenance is finished and the site is working again.\n\nNew tests have been added to make your exam preparation even more effective. Sign in and keep preparing.\n\nThank you for your patience.\nBest regards, gnumner.online",mtAskOffT:"Turn off maintenance mode?",mtAskOffB:"The site will open for all participants.",mtAskOnT:"Turn on maintenance mode?",mtAskOnB:"Participants will see the \"temporarily unavailable\" window."});
 let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || "hy"; } catch(e) {}
 if (!L[LANG]) LANG = "hy";
 const t = (k, v = {}) => (L[LANG][k] ?? L.hy[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
@@ -1608,7 +1675,7 @@ $("fReg").onsubmit = async e => {
   btn.disabled = false; btn.textContent = old;
 };
 $("lForgot").onclick = () => pwOpen();
-$("navOut").onclick = async () => { try { await rpc("logout", {p_token:T()}); } catch(e) {} S = null; ME = null; saveS(); clearInterval(ntTimer); ntTimer = null; NT = {unread:0, items:[]}; renderBell(); $("cw").classList.remove("hidden"); show("auth"); };
+$("navOut").onclick = async () => { try { await rpc("logout", {p_token:T()}); } catch(e) {} S = null; ME = null; saveS(); MT_PEEK = false; setTimeout(paintMaint, 0); clearInterval(ntTimer); ntTimer = null; NT = {unread:0, items:[]}; renderBell(); $("cw").classList.remove("hidden"); show("auth"); };
 $("navHome").onclick = () => { $("userMenu").classList.add("hidden"); goHome(); };
 $("subnav").onclick = e => { const b = e.target.closest("[data-v]"); if (b) go(b.dataset.v); };
 $("snTog").onclick = e => { e.stopPropagation(); const o = $("subnav").classList.toggle("open"); $("snTog").setAttribute("aria-expanded", String(o)); };
@@ -1923,7 +1990,7 @@ function setWho() {
   $("userName").textContent = ME.full_name; paintAv($("userAv"), ME);
   $("navAdmin").classList.toggle("hidden", !ME.is_admin);
 }
-function afterMe() { setTimeout(evCheck, 0); setWho(); const rn = Number(ME.review) || 0; $("nvRvN").textContent = rn; $("nvRvN").classList.toggle("hidden", !rn); $("cw").classList.toggle("hidden", !!ME.is_admin); document.querySelector(".bellw").classList.remove("hidden"); if (!ntTimer) startPoll(); setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
+function afterMe() { MT_PEEK = false; setTimeout(paintMaint, 0); setTimeout(evCheck, 0); setWho(); const rn = Number(ME.review) || 0; $("nvRvN").textContent = rn; $("nvRvN").classList.toggle("hidden", !rn); $("cw").classList.toggle("hidden", !!ME.is_admin); document.querySelector(".bellw").classList.remove("hidden"); if (!ntTimer) startPoll(); setTg(ME.tg); $("navAdmin").textContent = t("navAdmin") + (ME.admin_badge > 0 ? ` (${ME.admin_badge})` : ""); }
 async function goHome() {
   ME = await rpc("me", {p_token:T()}); afterMe();
   const after = AFTER_AUTH; AFTER_AUTH = null; closeAuth();
@@ -2245,6 +2312,7 @@ function tab(x) {
   document.querySelectorAll(".atabs button").forEach(b => b.classList.toggle("on", b.dataset.t === x));
   document.querySelectorAll(".apane").forEach(p => p.classList.toggle("hidden", p.id !== x));
   if (x === "aMail") loadMailLog();
+  if (x === "aMt") fillMaintForm();
 }
 async function loadMailLog() {
   try {
@@ -2899,7 +2967,65 @@ window.addEventListener("popstate", async e => {
   if (VIEW !== v) { try { history.replaceState({v:VIEW}, "", "#" + VIEW); } catch(x) {} }
   window.scrollTo(0, 0);
 });
+let MT = {maintenance:false, msg:"", tg:""}, MT_PEEK = false;
+async function loadMaint() { try { MT = await rpc("site_status", {}); } catch(e) { MT = {maintenance:false, msg:""}; } paintMaint(); }
+function paintMaint() {
+  const admin = !!(ME && ME.is_admin);
+  const block = !!MT.maintenance && !admin && !MT_PEEK;
+  $("mtM").classList.toggle("hidden", !block);
+  document.documentElement.classList.toggle("mtlock", block);
+  $("mtH").textContent = MT.title || t("mtH"); $("mtP").textContent = MT.text || t("mtP"); $("mtThanks").textContent = MT.note || t("mtThanks");
+  $("mtMsg").textContent = MT.msg || ""; $("mtMsg").classList.toggle("hidden", !MT.msg);
+  $("mtAdmin").classList.toggle("hidden", !!T());
+  if (TG) $("mtTg").href = "https://t.me/" + encodeURIComponent(TG);
+  document.querySelectorAll("#mtLang button").forEach(b => b.classList.toggle("on", b.dataset.l === LANG));
+  $("mtBan").classList.toggle("hidden", !(MT.maintenance && admin));
+  $("mtState").textContent = t(MT.maintenance ? "mtStOn" : "mtStOff"); $("mtState").classList.toggle("on", !!MT.maintenance);
+  $("mtTog").classList.toggle("on", !!MT.maintenance); $("mtTog").setAttribute("aria-checked", String(!!MT.maintenance)); $("mtTog").title = t(MT.maintenance ? "mtTogOn" : "mtTogOff");
+}
+const edTxt = id => $(id).innerText.replace(/\u00a0/g, " ").trim();
+function fillMaintForm() {
+  $("mtEdTitle").textContent = MT.title || t("mtH"); $("mtEdText").textContent = MT.text || t("mtP");
+  $("mtEdNote").textContent = MT.note || t("mtThanks"); $("mtEdMsg").textContent = MT.msg || ""; $("mtEdMsg").dataset.ph = t("mtMsgPhE");
+  if (!$("mtNtSubj").value) $("mtNtSubj").value = t("mtNtSubjD");
+  if (!$("mtNtBody").value) $("mtNtBody").value = t("mtNtBodyD");
+  $("mtErr").textContent = ""; paintMaint();
+}
+function maintPayload(on) {
+  const keep = (id, def) => { const v = edTxt(id); return v === t(def) ? "" : v; };
+  return {p_token:T(), p_on:on, p_title:keep("mtEdTitle", "mtH"), p_text:keep("mtEdText", "mtP"), p_note:keep("mtEdNote", "mtThanks"), p_msg:edTxt("mtEdMsg")};
+}
+async function setMaint(on) { MT = await rpc("admin_set_maintenance_full", {p_token:T(), p_on:on, p_title:MT.title || "", p_text:MT.text || "", p_note:MT.note || "", p_msg:MT.msg || ""}); paintMaint(); }
+$("mtReload").onclick = () => location.reload();
+$("mtAdmin").onclick = () => { MT_PEEK = true; paintMaint(); show("auth"); };
+$("mtLang").onclick = e => { const b = e.target.closest("[data-l]"); if (!b) return; LANG = b.dataset.l; try { localStorage.setItem("gnum_lang", LANG); } catch(x) {} applyLang(); paintMaint(); };
+$("mtBanGo").onclick = async () => { if (!(await ask(t("mtAskOffT"), t("mtAskOffB")))) return; try { await setMaint(false); toast(t("mtSaved")); } catch(x) { toast(x.message); } };
+$("mtTog").onclick = async () => {
+  const on = !MT.maintenance;
+  if (!(await ask(t(on ? "mtAskOnT" : "mtAskOffT"), t(on ? "mtAskOnB" : "mtAskOffB")))) return;
+  try { await setMaint(on); toast(t("mtSaved")); } catch(x) { $("mtErr").textContent = x.message; }
+};
+$("mtSave").onclick = async () => { $("mtErr").textContent = ""; try { MT = await rpc("admin_set_maintenance_full", maintPayload(!!MT.maintenance)); paintMaint(); toast(t("mtSaved")); } catch(x) { $("mtErr").textContent = x.message; } };
+$("mtReset").onclick = () => { MT = {...MT, title:"", text:"", note:"", msg:""}; $("mtEdTitle").textContent = t("mtH"); $("mtEdText").textContent = t("mtP"); $("mtEdNote").textContent = t("mtThanks"); $("mtEdMsg").textContent = ""; };
+["mtEdTitle","mtEdText","mtEdMsg","mtEdNote"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter" && id === "mtEdTitle") e.preventDefault(); }));
+$("fMtNt").onsubmit = async e => {
+  e.preventDefault(); $("mtNtErr").textContent = "";
+  const mode = document.querySelector('input[name=mtw]:checked').value;
+  const body = {action:"mail", token:T(), mode, users:[], subject:$("mtNtSubj").value.trim(), body:$("mtNtBody").value.trim()};
+  if (!body.subject || !body.body) return;
+  $("mtNtGo").disabled = true;
+  try {
+    const c = await sendCode({...body, count_only:true});
+    if (!(await ask(t("mailConfT"), t("mailConfB", {n:c.count})))) return;
+    const r = await sendCode(body);
+    toast(t("mailSent", {n:r.sent}) + (r.failed ? " · " + t("mailFailed", {n:r.failed}) : ""));
+    if (r.failed) $("mtNtErr").textContent = t("mailFailed", {n:r.failed}) + (r.detail ? " — " + r.detail : "");
+  } catch(x) { $("mtNtErr").textContent = x.message; }
+  finally { $("mtNtGo").disabled = false; }
+};
+setInterval(() => { if (document.visibilityState === "visible") loadMaint(); }, 60000);
 (async () => {
+  await loadMaint();
   const want = (location.hash || "").slice(1);
   if (!T()) { show("auth"); if (want === "howto" || want === "about") go(want); return; }
   try { await goHome(); if (["practice","review","daily","progress","profile","howto","about"].includes(want)) go(want); } catch(x) { S = null; saveS(); show("auth"); }
@@ -3160,6 +3286,64 @@ html.lm #subnav .snl button.on{background:linear-gradient(180deg,#a8822f33,#a882
 html.lm #admin .atabs{background:color-mix(in srgb,var(--lbg1) 94%,transparent)!important}}
 html.lm #subnav button[data-v]::before{filter:brightness(.72) saturate(1.4)!important;opacity:.85}
 html.lm #subnav button[data-v].on::before{opacity:1;filter:brightness(.72) saturate(1.4) drop-shadow(0 0 4px #a8822f55)!important}
+</style>
+<style id="mtCss" media="screen">
+html.mtlock,html.mtlock body{overflow:hidden!important}
+.mtm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;overflow:auto;background:var(--tileg),radial-gradient(900px 600px at 85% -10%,var(--d1),transparent 62%),radial-gradient(800px 600px at -10% 110%,var(--d2),transparent 62%),linear-gradient(160deg,#101a17,#0b1210 55%,#140c0e)}
+.mtm::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--band) repeat-x center/40px 20px;opacity:.6;pointer-events:none}
+.mtbox{position:relative;width:min(560px,100%);text-align:center;padding:38px 30px 26px;border-radius:26px;background:linear-gradient(160deg,#1a2420f0,#111916f0);border:1px solid #e8c77a44;border-top:4px solid var(--gold);box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffffff12;color:#eef2f0}
+.mtlang{position:absolute;top:14px;inset-inline-end:14px;display:flex;border:1px solid #e8c77a44;border-radius:9px;overflow:hidden}
+.mtlang button{background:transparent;border:0;color:#cfd8d5;font:inherit;font-size:11.5px;font-weight:700;padding:5px 8px;cursor:pointer}
+.mtlang button.on{background:linear-gradient(135deg,#f3d995,#c9a45c);color:#1f1a10}
+.mtabc{font-family:"Noto Serif Armenian",serif;color:var(--gold);letter-spacing:9px;font-size:13px;opacity:.9;margin-bottom:18px}
+.mtlogo{position:relative;width:104px;height:104px;margin:0 auto 20px;display:grid;place-items:center}
+.mtlogo img{width:84px;height:84px;border-radius:22px;box-shadow:0 10px 30px #0008}
+.mtring{position:absolute;inset:0;border-radius:50%;border:2px dashed #e8c77a77;animation:mtspin 14s linear infinite}
+@keyframes mtspin{to{transform:rotate(360deg)}}
+.mtbox h2{font-family:"Noto Serif Armenian",serif;font-size:clamp(22px,4.4vw,30px);line-height:1.25;margin:0 0 12px;color:#fff}
+.mtp{font-size:15.5px;line-height:1.65;color:#d6dedb;margin:0 auto 10px;max-width:440px}
+.mtmsg{font-weight:700;color:var(--gold2);background:#e8c77a14;border:1px solid #e8c77a33;border-radius:12px;padding:10px 12px;margin:8px auto 4px;max-width:440px}
+.mtbar{height:6px;border-radius:9px;background:#ffffff12;overflow:hidden;margin:18px auto 14px;max-width:300px}
+.mtbar i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,transparent,#e8c77a,transparent);animation:mtslide 1.8s ease-in-out infinite}
+@keyframes mtslide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.mtp2{font-size:13.5px;color:#aebbb6;margin:0 0 18px}
+.mtact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mtact .btn{min-width:170px}
+.mtbox .btn:not(.ghost){background:linear-gradient(135deg,#f3d995,#c9a45c)!important;color:#1f1a10!important}
+.mtbox .btn.ghost{color:#eef2f0!important;border-color:#e8c77a55!important;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.mtadm{margin-top:18px;background:none;border:0;color:#7f8c87;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.mtadm:hover{color:var(--gold2)}
+.mtban{position:sticky;top:0;z-index:35;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 14px;background:linear-gradient(90deg,#7a1a24,#5c1520);color:#fff;font-size:13.5px;font-weight:600;text-align:center}
+.mtban button{background:#fff;color:#7a1a24;border:0;border-radius:8px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+html.lm .mtm{background:var(--ltile),radial-gradient(900px 600px at 85% -10%,var(--l1),transparent 62%),radial-gradient(800px 600px at -10% 110%,var(--l2),transparent 62%),linear-gradient(160deg,var(--lbg1),var(--lbg2) 55%,var(--lbg3))}
+html.lm .mtbox{background:linear-gradient(160deg,#fffdf8f5,#fffaf0f0);border-color:#c9a45c66;box-shadow:0 30px 80px #5a3a1022,inset 0 1px 0 #fff;color:var(--ink)}
+html.lm .mtbox h2{color:var(--ink)}
+html.lm .mtp{color:#3a4a42}html.lm .mtp2{color:var(--mute)}
+html.lm .mtbar{background:#c9a45c22}
+html.lm .mtabc,html.lm .mtmsg{color:#8a6a1f}
+html.lm .mtlang button{color:var(--ink)}
+html.lm .mtbox .btn.ghost{color:var(--ink)!important;border-color:#c9a45c66!important}
+html.lm .mtring{border-color:#a8822f77}
+@media(max-width:560px){.mtbox{padding:46px 18px 22px;border-radius:22px}.mtact .btn{flex:1 1 100%}}
+
+.mtsw{margin-bottom:16px}
+.mtswrow{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.mttog{flex:none;width:74px;height:40px;border-radius:99px;border:1.5px solid #e8c77a55;background:#ffffff14;position:relative;cursor:pointer;transition:background .25s}
+.mtknob{position:absolute;top:4px;inset-inline-start:4px;width:30px;height:30px;border-radius:50%;background:#cfd8d5;box-shadow:0 2px 8px #0005;transition:transform .25s,background .25s}
+.mttog.on{background:linear-gradient(135deg,#c62828,#7a1a24);border-color:transparent}
+.mttog.on .mtknob{transform:translateX(34px);background:#fff}
+[dir=rtl] .mttog.on .mtknob{transform:translateX(-34px)}
+.mtst{font-weight:800;margin:12px 0 0;color:var(--acc)}
+.mtst.on{color:var(--red)}
+.mtprev{border-radius:20px;padding:22px 14px;background:var(--tileg),radial-gradient(500px 300px at 85% -10%,var(--d1),transparent 62%),radial-gradient(400px 300px at -10% 110%,var(--d2),transparent 62%),linear-gradient(160deg,#101a17,#0b1210)}
+html.lm .mtprev{background:var(--ltile),radial-gradient(500px 300px at 85% -10%,var(--l1),transparent 62%),linear-gradient(160deg,var(--lbg1),var(--lbg2))}
+.mtprev .mtbox{width:100%;padding:24px 18px 18px}
+.mtprev [contenteditable]{outline:1.5px dashed transparent;outline-offset:4px;border-radius:6px;cursor:text;transition:outline-color .2s}
+.mtprev [contenteditable]:hover{outline-color:#e8c77a88}
+.mtprev [contenteditable]:focus{outline-color:var(--gold);background:#e8c77a0f}
+.mtprev .mtmsg:empty::before{content:attr(data-ph);color:#8a948f;font-weight:500}
+.mtprev .mtmsg:empty{background:transparent;border-style:dashed}
+@media(max-width:900px){.mtgrid{grid-template-columns:1fr!important}}
 </style>
 </body>
 </html>
