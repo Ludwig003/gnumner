@@ -680,12 +680,15 @@ pre.fmt{background:var(--bg);padding:12px;border-radius:10px;font-size:14px;whit
   <div id="aQ" class="apane">
     <div class="qbtop">
       <div><h2 class="qbh" data-i="qbH"></h2><div class="small mute" id="qbSub"></div></div>
-      <div class="qbbtns"><button type="button" class="btn ghost" id="qImpBtn" data-i="qbImp"></button><button type="button" class="btn" id="qNewBtn" data-i="qbNew"></button></div>
+      <div class="qbbtns"><button type="button" class="btn ghost" id="qTrBtn"><span data-i="trBtn"></span> <i class="trn" id="trN"></i></button><button type="button" class="btn ghost" id="qImpBtn" data-i="qbImp"></button><button type="button" class="btn" id="qNewBtn" data-i="qbNew"></button></div>
     </div>
     <div class="qbws">
       <div class="card qbleft">
         <div class="usearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="qSearch" data-ip="qbSearch" autocomplete="off"></div>
         <div class="qbseg" id="qbSeg"></div>
+        <div class="qsbar" id="qSelBar"><button type="button" class="btn ghost sm" id="qSelOn" data-i="qsMark"></button></div>
+        <div class="qsbar on hidden" id="qSelBar2"><label class="trall"><input type="checkbox" id="qSelAll"> <span data-i="qsAll"></span></label><span class="mute small" id="qSelN"></span><span class="trsp"></span>
+          <button type="button" class="btn sm danger" id="qSelDel" disabled></button><button type="button" class="btn ghost sm" id="qSelOff" data-i="cancel"></button></div>
         <div class="qbnums" id="qNums"></div>
         <div class="qblg"><span><i class="ex"></i><span data-i="qnHas"></span></span><span><i></i><span data-i="qnNo"></span></span><span><i class="prob"></i><span data-i="qbProb"></span></span></div>
       </div>
@@ -1219,6 +1222,13 @@ body{min-height:100dvh;display:flex;flex-direction:column}.foot{margin-top:auto!
 @media (prefers-reduced-motion:reduce){.boxes,.bx{transition:none}}
 </style>
 <div class="modal hidden" id="authM"></div>
+<div class="modal hidden" id="trM"><div class="impw trw" role="dialog" aria-modal="true">
+  <div class="imph"><b data-i="trTitle"></b><button type="button" class="upx imx" id="trX" aria-label="✕">✕</button></div>
+  <p class="mute small" data-i="trLead"></p>
+  <div class="trbar"><label class="trall"><input type="checkbox" id="trAll"> <span data-i="trSelAll"></span></label><span class="mute small" id="trSel"></span>
+    <span class="trsp"></span><button type="button" class="btn sm" id="trRest" data-i="trRestSel" disabled></button><button type="button" class="btn ghost sm danger" id="trPurge" data-i="trPurgeSel" disabled></button></div>
+  <div id="trList"></div>
+</div></div>
 <div class="modal hidden" id="impM"><div class="impw" role="dialog" aria-modal="true">
   <div class="imph"><b data-i="impTitle"></b><button type="button" class="upx imx" id="impX" aria-label="✕">✕</button></div>
   <div class="impsteps" id="impSteps"></div>
@@ -1373,13 +1383,13 @@ mExam:"Exam",mPractice:"Practice",mReview:"Mistakes",mDaily:"Daily 10",upUnf:"un
 evReg:"Registered",evTest:"{m}: {r}",evTestU:"Started a test: {m}",evPay:"Payment: {a} ({d} days) · {s}",evFb:"Sent a message",evNt:"Received a notification",evSub:"Plan activated: {d} days",upWrong:"{n}× wrong"});
 Object.assign(L.hy,{qbH:"Հարցաշար",qbSub:"{n} հարց · {e}-ը բացատրությամբ",qbImp:"⤓ Ներմուծել ֆայլից",qbNew:"＋ Նոր հարց",qbSearch:"Որոնել տեքստով կամ համարով…",qbAll:"Բոլորը",qbNoEx:"Առանց բացատրության",qbProbF:"Խնդրահարույց",qbProb:"խնդիր (կրկնվող / սխալ ճիշտ պատասխան)",qbMark:"Սեղմեք տառի վրա՝ ճիշտը նշելու համար",qbExplHint:"(մասնակիցը կտեսնի «?» նշանի վրա)",qbDel:"🗑 Ջնջել",qbNum:"ՀԱՐՑ № {n}",qbNewT:"ՆՈՐ ՀԱՐՑ",qbNewSub:"Լրացրեք և պահպանեք",qbEdSub:"Խմբագրում",qbDup:"Նման հարց արդեն կա՝ № {n}",qbEmpty:"Հարցեր դեռ չկան։ Ավելացրեք նոր հարց կամ ներմուծեք ֆայլից։",qbDelT:"Ջնջե՞լ հարց № {n}-ը",qbDelB:"Հարցը կտեղափոխվի աղբաման։",qbUnsaved:"Կան չպահպանված փոփոխություններ։ Շարունակե՞լ առանց պահպանելու։",
 impTitle:"Ներմուծել հարցեր",impS1:"Ընտրել ֆայլը",impS2:"Ստուգել",impS3:"Ավելացնել",impDrop:"Քաշեք ֆայլը այստեղ",impOr:"կամ սեղմեք՝ ընտրելու համար",impPaste:"Կամ տեղադրեք տեքստը",impPh:"1. Հարցի տեքստը\nա) Տարբերակ\nբ) Ճիշտ տարբերակ*",impHow:"Ինչպես ավելացնել",impAdd:"Ավելացնել եղածներին",impRepl:"Փոխարինել բոլորը",impTpl:"⬇ Ներբեռնել Excel ձևանմուշը",impFmtH:"Տեքստի ձևաչափը",impFmtP:"Ճիշտ պատասխանը նշեք * նշանով կամ «Պատասխան: ա» տողով։ Excel-ում՝ սյունակներ. Հարց | Ա | Բ | Գ | Դ | Ճիշտ | Բացատրություն։",
-impReadyN:"պատրաստ է",impDupN:"կրկնվող (բաց կթողնվեն)",impBadN:"սխալ (չեն ավելացվի)",impColQ:"Հարց",impColC:"Ճիշտ պատասխան",impColO:"Տարբ.",impColS:"Վիճակ",impOk:"✓",impNoCorrect:"Ճիշտ պատասխանը նշված չէ",impFewOpts:"Քիչ տարբերակներ",impNoText:"Հարցի տեքստ չկա",impDupIn:"Նման հարց արդեն կա (№ {n})",impDupFile:"Կրկնվում է ֆայլում",impShown:"Ցույց է տրված {a} / {t}",impOnlyBad:"Ցույց տալ միայն խնդիրները",impGoN:"Ավելացնել {n} հարց →",impGoR:"Փոխարինել՝ {n} հարց →",impNothing:"Ընտրեք ֆայլ կամ տեղադրեք տեքստ",impReadErr:"Ֆայլը չհաջողվեց կարդալ",impLoading:"Կարդում եմ ֆայլը…",impReplT:"Փոխարինե՞լ ամբողջ հարցաշարը",impReplB:"Ներկայիս {n} հարցը կտեղափոխվի աղբաման, և կավելացվի {m} նոր հարց։",impDoneT:"Ավելացվեց {n} հարց",imp4:"Պետք է լինի 4 տարբերակ (կա {n})",qb4More:"Այս հարցն ունի {n} տարբերակ․ պահպանելիս կմնան առաջին 4-ը"});
+impReadyN:"պատրաստ է",impDupN:"կրկնվող (բաց կթողնվեն)",impBadN:"սխալ (չեն ավելացվի)",impColQ:"Հարց",impColC:"Ճիշտ պատասխան",impColO:"Տարբ.",impColS:"Վիճակ",impOk:"✓",impNoCorrect:"Ճիշտ պատասխանը նշված չէ",impFewOpts:"Քիչ տարբերակներ",impNoText:"Հարցի տեքստ չկա",impDupIn:"Նման հարց արդեն կա (№ {n})",impDupFile:"Կրկնվում է ֆայլում",impShown:"Ցույց է տրված {a} / {t}",impOnlyBad:"Ցույց տալ միայն խնդիրները",impGoN:"Ավելացնել {n} հարց →",impGoR:"Փոխարինել՝ {n} հարց →",impNothing:"Ընտրեք ֆայլ կամ տեղադրեք տեքստ",impReadErr:"Ֆայլը չհաջողվեց կարդալ",impLoading:"Կարդում եմ ֆայլը…",impReplT:"Փոխարինե՞լ ամբողջ հարցաշարը",impReplB:"Ներկայիս {n} հարցը կտեղափոխվի աղբաման, և կավելացվի {m} նոր հարց։",impDoneT:"Ավելացվեց {n} հարց",trBtn:"🗑 Աղբաման",qsMark:"☑ Նշել և ջնջել",qsAll:"Նշել բոլորը",qsAllF:"Նշել բոլորը ({n})",qsN:"Նշված է {n}",qsDel:"🗑 Ջնջել ({n})",qsDelT:"Ջնջե՞լ {n} հարց",qsDelB:"Նշված հարցերը կտեղափոխվեն աղբաման։ Կարող եք դրանք վերականգնել «🗑 Աղբաման»-ից։",qsDelOk:"Ջնջվեց {n} հարց (աղբամանում են)",trTitle:"Աղբաման",trLead:"Այստեղ են ջնջված հարցերը։ Կարող եք դրանք վերականգնել հարցաշարում՝ նույն համարով, կամ ջնջել ընդմիշտ։",trSelAll:"Ընտրել բոլորը",trSelN:"Ընտրված է {n}",trRestSel:"↩ Վերականգնել ընտրվածները",trPurgeSel:"Ջնջել ընդմիշտ",trRest1:"↩ Վերականգնել",trDel:"Ջնջվել է {d}",trCorrect:"Ճիշտ՝",trEmpty:"Աղբամանը դատարկ է",trRestOk:"Վերականգնվեց {n} հարց",trPurgeT:"Ջնջե՞լ ընդմիշտ",trPurgeB:"{n} հարց կջնջվի ընդմիշտ, և այլևս հնարավոր չի լինի վերականգնել։",trPurgeOk:"Ջնջվեց ընդմիշտ",imp4:"Պետք է լինի 4 տարբերակ (կա {n})",qb4More:"Այս հարցն ունի {n} տարբերակ․ պահպանելիս կմնան առաջին 4-ը"});
 Object.assign(L.ru,{qbH:"Вопросник",qbSub:"{n} вопросов · {e} с объяснением",qbImp:"⤓ Импорт из файла",qbNew:"＋ Новый вопрос",qbSearch:"Поиск по тексту или номеру…",qbAll:"Все",qbNoEx:"Без объяснения",qbProbF:"Проблемные",qbProb:"проблема (дубль / неверный ответ)",qbMark:"Нажмите на букву, чтобы отметить верный",qbExplHint:"(участник увидит по значку «?»)",qbDel:"🗑 Удалить",qbNum:"ВОПРОС № {n}",qbNewT:"НОВЫЙ ВОПРОС",qbNewSub:"Заполните и сохраните",qbEdSub:"Редактирование",qbDup:"Похожий вопрос уже есть: № {n}",qbEmpty:"Вопросов пока нет. Добавьте новый или импортируйте из файла.",qbDelT:"Удалить вопрос № {n}?",qbDelB:"Вопрос будет перемещён в корзину.",qbUnsaved:"Есть несохранённые изменения. Продолжить без сохранения?",
 impTitle:"Импорт вопросов",impS1:"Выбрать файл",impS2:"Проверить",impS3:"Добавить",impDrop:"Перетащите файл сюда",impOr:"или нажмите, чтобы выбрать",impPaste:"Или вставьте текст",impPh:"1. Текст вопроса\nа) Вариант\nб) Верный вариант*",impHow:"Как добавить",impAdd:"Добавить к имеющимся",impRepl:"Заменить все",impTpl:"⬇ Скачать шаблон Excel",impFmtH:"Формат текста",impFmtP:"Отметьте верный ответ знаком * или строкой «Ответ: а». В Excel — столбцы: Вопрос | А | Б | В | Г | Верный | Объяснение.",
-impReadyN:"готово",impDupN:"дубли (будут пропущены)",impBadN:"ошибки (не будут добавлены)",impColQ:"Вопрос",impColC:"Верный ответ",impColO:"Вар.",impColS:"Статус",impOk:"✓",impNoCorrect:"Не отмечен верный ответ",impFewOpts:"Мало вариантов",impNoText:"Нет текста вопроса",impDupIn:"Похожий уже есть (№ {n})",impDupFile:"Повторяется в файле",impShown:"Показано {a} / {t}",impOnlyBad:"Показать только проблемы",impGoN:"Добавить {n} вопросов →",impGoR:"Заменить: {n} вопросов →",impNothing:"Выберите файл или вставьте текст",impReadErr:"Не удалось прочитать файл",impLoading:"Читаю файл…",impReplT:"Заменить весь вопросник?",impReplB:"Текущие {n} вопросов будут перемещены в корзину, будет добавлено {m} новых.",impDoneT:"Добавлено вопросов: {n}",imp4:"Нужно 4 варианта (есть {n})",qb4More:"У вопроса {n} вариантов; при сохранении останутся первые 4"});
+impReadyN:"готово",impDupN:"дубли (будут пропущены)",impBadN:"ошибки (не будут добавлены)",impColQ:"Вопрос",impColC:"Верный ответ",impColO:"Вар.",impColS:"Статус",impOk:"✓",impNoCorrect:"Не отмечен верный ответ",impFewOpts:"Мало вариантов",impNoText:"Нет текста вопроса",impDupIn:"Похожий уже есть (№ {n})",impDupFile:"Повторяется в файле",impShown:"Показано {a} / {t}",impOnlyBad:"Показать только проблемы",impGoN:"Добавить {n} вопросов →",impGoR:"Заменить: {n} вопросов →",impNothing:"Выберите файл или вставьте текст",impReadErr:"Не удалось прочитать файл",impLoading:"Читаю файл…",impReplT:"Заменить весь вопросник?",impReplB:"Текущие {n} вопросов будут перемещены в корзину, будет добавлено {m} новых.",impDoneT:"Добавлено вопросов: {n}",trBtn:"🗑 Корзина",qsMark:"☑ Отметить и удалить",qsAll:"Отметить все",qsAllF:"Отметить все ({n})",qsN:"Отмечено {n}",qsDel:"🗑 Удалить ({n})",qsDelT:"Удалить {n} вопрос(ов)?",qsDelB:"Отмеченные вопросы переместятся в корзину, откуда их можно восстановить.",qsDelOk:"Удалено {n} (в корзине)",trTitle:"Корзина",trLead:"Здесь удалённые вопросы. Их можно восстановить под тем же номером или удалить навсегда.",trSelAll:"Выбрать все",trSelN:"Выбрано {n}",trRestSel:"↩ Восстановить выбранные",trPurgeSel:"Удалить навсегда",trRest1:"↩ Восстановить",trDel:"Удалён {d}",trCorrect:"Верный:",trEmpty:"Корзина пуста",trRestOk:"Восстановлено: {n}",trPurgeT:"Удалить навсегда?",trPurgeB:"{n} вопрос(ов) будут удалены без возможности восстановления.",trPurgeOk:"Удалено навсегда",imp4:"Нужно 4 варианта (есть {n})",qb4More:"У вопроса {n} вариантов; при сохранении останутся первые 4"});
 Object.assign(L.en,{qbH:"Question bank",qbSub:"{n} questions · {e} with explanation",qbImp:"⤓ Import from file",qbNew:"＋ New question",qbSearch:"Search by text or number…",qbAll:"All",qbNoEx:"No explanation",qbProbF:"Problems",qbProb:"problem (duplicate / wrong answer)",qbMark:"Click a letter to mark the correct one",qbExplHint:"(participants see it on the “?” sign)",qbDel:"🗑 Delete",qbNum:"QUESTION № {n}",qbNewT:"NEW QUESTION",qbNewSub:"Fill in and save",qbEdSub:"Editing",qbDup:"A similar question exists: № {n}",qbEmpty:"No questions yet. Add one or import from a file.",qbDelT:"Delete question № {n}?",qbDelB:"The question will be moved to the trash.",qbUnsaved:"You have unsaved changes. Continue without saving?",
 impTitle:"Import questions",impS1:"Choose file",impS2:"Check",impS3:"Add",impDrop:"Drop the file here",impOr:"or click to choose",impPaste:"Or paste text",impPh:"1. Question text\na) Option\nb) Correct option*",impHow:"How to add",impAdd:"Add to existing",impRepl:"Replace all",impTpl:"⬇ Download Excel template",impFmtH:"Text format",impFmtP:"Mark the correct answer with * or a line “Answer: a”. In Excel — columns: Question | A | B | C | D | Correct | Explanation.",
-impReadyN:"ready",impDupN:"duplicates (skipped)",impBadN:"errors (not added)",impColQ:"Question",impColC:"Correct answer",impColO:"Opt.",impColS:"Status",impOk:"✓",impNoCorrect:"Correct answer not marked",impFewOpts:"Too few options",impNoText:"No question text",impDupIn:"Already exists (№ {n})",impDupFile:"Repeated in file",impShown:"Showing {a} / {t}",impOnlyBad:"Show only problems",impGoN:"Add {n} questions →",impGoR:"Replace: {n} questions →",impNothing:"Choose a file or paste text",impReadErr:"Could not read the file",impLoading:"Reading the file…",impReplT:"Replace the whole bank?",impReplB:"The current {n} questions go to the trash and {m} new ones are added.",impDoneT:"Added {n} questions",imp4:"Needs 4 options (has {n})",qb4More:"This question has {n} options; saving keeps the first 4"});
+impReadyN:"ready",impDupN:"duplicates (skipped)",impBadN:"errors (not added)",impColQ:"Question",impColC:"Correct answer",impColO:"Opt.",impColS:"Status",impOk:"✓",impNoCorrect:"Correct answer not marked",impFewOpts:"Too few options",impNoText:"No question text",impDupIn:"Already exists (№ {n})",impDupFile:"Repeated in file",impShown:"Showing {a} / {t}",impOnlyBad:"Show only problems",impGoN:"Add {n} questions →",impGoR:"Replace: {n} questions →",impNothing:"Choose a file or paste text",impReadErr:"Could not read the file",impLoading:"Reading the file…",impReplT:"Replace the whole bank?",impReplB:"The current {n} questions go to the trash and {m} new ones are added.",impDoneT:"Added {n} questions",trBtn:"🗑 Trash",qsMark:"☑ Select and delete",qsAll:"Select all",qsAllF:"Select all ({n})",qsN:"{n} selected",qsDel:"🗑 Delete ({n})",qsDelT:"Delete {n} question(s)?",qsDelB:"Selected questions move to the trash, where you can restore them.",qsDelOk:"Deleted {n} (in the trash)",trTitle:"Trash",trLead:"Deleted questions are kept here. Restore them to the bank with the same number, or delete them forever.",trSelAll:"Select all",trSelN:"{n} selected",trRestSel:"↩ Restore selected",trPurgeSel:"Delete forever",trRest1:"↩ Restore",trDel:"Deleted {d}",trCorrect:"Correct:",trEmpty:"The trash is empty",trRestOk:"Restored {n}",trPurgeT:"Delete forever?",trPurgeB:"{n} question(s) will be deleted and can’t be restored.",trPurgeOk:"Deleted forever",imp4:"Needs 4 options (has {n})",qb4More:"This question has {n} options; saving keeps the first 4"});
 let LANG = "hy"; try { LANG = localStorage.getItem("gnum_lang") || "hy"; } catch(e) {}
 if (!L[LANG]) LANG = "hy";
 const t = (k, v = {}) => (L[LANG][k] ?? L.hy[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
@@ -2387,6 +2397,7 @@ async function goAdmin(x) {
     rpc("admin_ai_status", {p_token:T()}).then(m => { AIS = m; renderAis(); }).catch(() => {});
     [QS, RS, US, SL, PY, FB] = await Promise.all([rpc("admin_questions", {p_token:T()}), rpc("admin_results", {p_token:T()}), rpc("admin_users", {p_token:T()}), rpc("admin_sales", {p_token:T()}), rpc("admin_payments", {p_token:T()}), rpc("admin_feedback", {p_token:T()})]);
     renderQs(); renderRes(); renderUsers(); renderStats(); renderSales(); renderReceipts(); renderFb();
+    loadTrash();
     if (!QDIRTY && QS.length) { const cur = editId != null && QS.find(q => q.id == editId); loadQ(cur || QS[0]); }
     loadUfc();
   } catch(x) { toast(x.message); }
@@ -2413,15 +2424,40 @@ function renderQs() {
   const q = $("qSearch").value.trim().toLowerCase();
   const list = QS.map((x, i) => ({x, i})).filter(o => (QF === "all" || (QF === "noex" ? !(o.x.explanation || "").trim() : isProb(o.x))) &&
     (!q || String(o.i + 1) === q || (o.x.text + " " + o.x.options.join(" ") + " " + (o.x.explanation || "")).toLowerCase().includes(q)));
-  $("qNums").innerHTML = QS.length ? (list.length ? list.map(o => `<button type="button" data-qn="${o.x.id}" class="${(o.x.explanation || "").trim() ? "ex" : ""}${isProb(o.x) ? " prob" : ""}${o.x.id == editId ? " on" : ""}" title="${esc(o.x.text.slice(0, 140))}">${o.i + 1}</button>`).join("") : `<p class="mute small">${esc(t("nothing"))}</p>`) : `<p class="mute small">${esc(t("qbEmpty"))}</p>`;
+  QVIS = list.map(o => Number(o.x.id));
+  $("qNums").innerHTML = QS.length ? (list.length ? list.map(o => `<button type="button" data-qn="${o.x.id}" class="${(o.x.explanation || "").trim() ? "ex" : ""}${isProb(o.x) ? " prob" : ""}${o.x.id == editId ? " on" : ""}${QSEL.has(Number(o.x.id)) ? " sel" : ""}" title="${esc(o.x.text.slice(0, 140))}">${o.i + 1}</button>`).join("") : `<p class="mute small">${esc(t("nothing"))}</p>`) : `<p class="mute small">${esc(t("qbEmpty"))}</p>`;
+  paintSel();
 }
 function renderQNums() { renderQs(); }
+let QSELM = false, QSEL = new Set(), QVIS = [];
+function paintSel() {
+  $("qNums").classList.toggle("selm", QSELM); $("qSelBar").classList.toggle("hidden", QSELM); $("qSelBar2").classList.toggle("hidden", !QSELM);
+  [...QSEL].forEach(id => { if (!QS.some(q => q.id == id)) QSEL.delete(id); });
+  document.querySelectorAll("#qNums [data-qn]").forEach(b => b.classList.toggle("sel", QSEL.has(Number(b.dataset.qn))));
+  const n = QSEL.size; $("qSelN").textContent = n ? t("qsN", {n}) : "";
+  $("qSelDel").disabled = !n; $("qSelDel").textContent = t("qsDel", {n});
+  $("qSelAll").checked = QVIS.length > 0 && QVIS.every(id => QSEL.has(id));
+  $("qSelAll").nextElementSibling.textContent = QVIS.length === QS.length ? t("qsAll") : t("qsAllF", {n:QVIS.length});
+}
+$("qSelOn").onclick = () => { QSELM = true; QSEL.clear(); paintSel(); };
+$("qSelOff").onclick = () => { QSELM = false; QSEL.clear(); paintSel(); };
+$("qSelAll").onchange = () => { QVIS.forEach(id => $("qSelAll").checked ? QSEL.add(id) : QSEL.delete(id)); paintSel(); };
+$("qSelDel").onclick = async () => {
+  const ids = [...QSEL]; if (!ids.length || !(await ask(t("qsDelT", {n:ids.length}), t("qsDelB")))) return;
+  try {
+    let n = 0; for (let i = 0; i < ids.length; i += 500) n += Number(await rpc("admin_delete_questions", {p_token:T(), p_ids:ids.slice(i, i + 500)})) || 0;
+    toast(t("qsDelOk", {n:n || ids.length}));
+    const gone = ids.includes(Number(editId)); QSEL.clear(); QSELM = false;
+    QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats(); loadTrash();
+    if (gone) { QDIRTY = false; QS.length ? loadQ(QS[0]) : resetQForm(true); }
+  } catch(x) { toast(x.message); }
+};
 $("qSearch").oninput = renderQs;
 $("qbSeg").onclick = e => { const b = e.target.closest("[data-qf]"); if (!b) return; QF = b.dataset.qf; renderQs(); };
 async function qLeaveOk() { return !QDIRTY || await ask(t("qbUnsaved"), ""); }
 async function qEdOpen(id) { if (!(await qLeaveOk())) return; const x = QS.find(q => q.id == id); if (x) loadQ(x); }
 function qEdClose() {}
-$("qNums").onclick = e => { const b = e.target.closest("[data-qn]"); if (b) qEdOpen(b.dataset.qn); };
+$("qNums").onclick = e => { const b = e.target.closest("[data-qn]"); if (!b) return; if (QSELM) { const id = Number(b.dataset.qn); QSEL.has(id) ? QSEL.delete(id) : QSEL.add(id); paintSel(); return; } qEdOpen(b.dataset.qn); };
 function paintQEd() {
   const i = editId ? QS.findIndex(q => q.id == editId) : -1;
   $("qfTitle").textContent = i >= 0 ? t("qbNum", {n:i + 1}) : t("qbNewT");
@@ -2475,9 +2511,28 @@ $("fQ").onsubmit = async e => {
 $("qDel").onclick = async () => {
   const i = QS.findIndex(q => q.id == editId); if (i < 0) return;
   if (!(await ask(t("qbDelT", {n:i + 1}), t("qbDelB")))) return;
-  try { await rpc("admin_delete_questions", {p_token:T(), p_ids:[Number(editId)]}); QS = QS.filter(q => q.id != editId); QDIRTY = false; renderQs(); renderStats(); toast(t("deleted")); const nx = QS[i] || QS[i - 1]; nx ? loadQ(nx) : resetQForm(true); }
+  try { await rpc("admin_delete_questions", {p_token:T(), p_ids:[Number(editId)]}); QS = QS.filter(q => q.id != editId); QDIRTY = false; renderQs(); renderStats(); toast(t("deleted")); loadTrash(); const nx = QS[i] || QS[i - 1]; nx ? loadQ(nx) : resetQForm(true); }
   catch(x) { toast(x.message); }
 };
+
+/* trash */
+let TR = [];
+async function loadTrash() { try { TR = await rpc("admin_trash", {p_token:T()}) || []; } catch(x) { TR = []; } $("trN").textContent = TR.length || ""; if (!$("trM").classList.contains("hidden")) paintTrash(); }
+function trSelIds() { return [...$("trList").querySelectorAll("input[data-tid]:checked")].map(x => Number(x.dataset.tid)); }
+function trBar() { const n = trSelIds().length; $("trSel").textContent = n ? t("trSelN", {n}) : ""; $("trRest").disabled = $("trPurge").disabled = !n; $("trAll").checked = n > 0 && n === TR.length; }
+function paintTrash() {
+  $("trList").innerHTML = TR.length ? TR.map(q => `<div class="trq"><input type="checkbox" data-tid="${q.id}"><div><div class="tq">${esc(q.text)}</div><div class="tm">${esc(t("trCorrect"))} <b>${esc((q.options || [])[q.correct] || "—")}</b> · ${esc(t("trDel", {d:fmtDate(q.deleted_at)}))}${(q.explanation || "").trim() ? " · 💬" : ""}</div></div><div class="tb"><button type="button" class="btn sm ghost" data-trr="${q.id}">${esc(t("trRest1"))}</button></div></div>`).join("") : `<div class="trempty"><i>🗑</i>${esc(t("trEmpty"))}</div>`;
+  $("trAll").disabled = !TR.length; trBar();
+}
+async function trRestore(ids) { try { const n = await rpc("admin_trash_restore", {p_token:T(), p_ids:ids}); toast(t("trRestOk", {n})); QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats(); await loadTrash(); } catch(x) { toast(x.message); } }
+$("qTrBtn").onclick = async () => { $("trM").classList.remove("hidden"); paintTrash(); await loadTrash(); paintTrash(); };
+$("trX").onclick = () => $("trM").classList.add("hidden");
+$("trM").addEventListener("mousedown", e => { if (e.target === $("trM")) $("trM").classList.add("hidden"); });
+$("trList").onchange = trBar;
+$("trAll").onchange = () => { $("trList").querySelectorAll("input[data-tid]").forEach(x => x.checked = $("trAll").checked); trBar(); };
+$("trList").onclick = e => { const b = e.target.closest("[data-trr]"); if (b) trRestore([Number(b.dataset.trr)]); };
+$("trRest").onclick = () => trRestore(trSelIds());
+$("trPurge").onclick = async () => { const ids = trSelIds(); if (!ids.length || !(await ask(t("trPurgeT"), t("trPurgeB", {n:ids.length})))) return; try { await rpc("admin_trash_purge", {p_token:T(), p_ids:ids}); toast(t("trPurgeOk")); await loadTrash(); } catch(x) { toast(x.message); } };
 
 /* import parser */
 const LETMAP = {}; ["աբգդեզէըթժ","абвгдежзик","abcdefghij"].forEach(s => [...s].forEach((c, i) => { LETMAP[c] = i; LETMAP[c.toUpperCase()] = i; }));
@@ -2629,7 +2684,7 @@ $("impGo").onclick = async () => {
     }
     toast(t("impDoneT", {n:done}));
     $("impText").value = ""; PARSED = null; IMPROWS = []; $("impFileBox").classList.add("hidden"); $("impM").classList.add("hidden");
-    QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats(); paintImp();
+    QS = await rpc("admin_questions", {p_token:T()}); renderQs(); renderStats(); paintImp(); loadTrash();
   } catch(x) { toast(x.message); $("impGo").disabled = false; impSteps(2); }
 };
 
@@ -3716,6 +3771,10 @@ html.lm .qbseg button.on{background:#fff;color:var(--lon)}
 .qbnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;max-height:calc(100vh - 330px);overflow:auto;padding:2px}
 .qbnums button{position:relative;height:38px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:0}
 .qbnums button:hover{border-color:var(--gold)}
+.qsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 10px}.qsbar.on{padding:8px 10px;border-radius:12px;background:#e5484d14;border:1px solid #e5484d33}
+.qbnums.selm button.on{box-shadow:none}
+.qbnums.selm button.sel{background:#e5484d!important;border-color:#e5484d!important;color:#fff!important}
+.qbnums.selm button.sel::before{content:"✓";position:absolute;top:1px;inset-inline-start:4px;font-size:10px}
 .qbnums button.ex{background:#16a46c1f;border-color:#16a46c66;color:#3ddc84}
 html.lm .qbnums button.ex{color:#0b6b45;background:#0f8a5a14;border-color:#0f8a5a55}
 .qbnums button.prob::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:7px;height:7px;border-radius:50%;background:#e5484d}
@@ -3743,6 +3802,14 @@ html.lm .qbnums button.ex{color:#0b6b45;background:#0f8a5a14;border-color:#0f8a5
 .qbsp{flex:1}
 /* import modal */
 #impM{align-items:center;justify-content:center;padding:24px}
+#trM{align-items:center;justify-content:center;padding:24px}.trw{width:min(900px,100%)}
+.trn{font-style:normal;font-size:12px;font-weight:800;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#e5484d;color:#fff;display:inline-grid;place-items:center}.trn:empty{display:none}
+.trbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border-radius:12px;background:#c9a45c14}.trsp{flex:1}.trall{display:flex;gap:8px;align-items:center;margin:0;font-weight:700;cursor:pointer}
+.trq{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:start;padding:14px 12px;border-bottom:1px solid var(--line)}
+.trq input{margin-top:4px}.trq .tq{font-weight:700;line-height:1.45}.trq .tm{font-size:12.5px;color:var(--mute);margin-top:4px}.trq .tm b{color:#16a46c}html.lm .trq .tm b{color:#0b6b45}
+.trq .tb{display:flex;gap:6px}.trq .tb .btn{white-space:nowrap}
+.trempty{text-align:center;padding:40px 10px;color:var(--mute)}.trempty i{display:block;font-size:40px;font-style:normal;margin-bottom:6px}
+@media(max-width:640px){#trM{padding:0;align-items:flex-end}.trw{border-radius:22px 22px 0 0;max-height:92vh}.trq{grid-template-columns:22px 1fr}.trq .tb{grid-column:2}}
 .impw{width:min(1080px,100%);max-height:calc(100vh - 48px);overflow:auto;border-radius:22px;padding:20px 24px;background:linear-gradient(160deg,#141c19,#0f1613);border:1px solid #e8c77a44;border-top:4px solid var(--gold);box-shadow:0 30px 90px #000b;animation:uppop .22s ease}
 html.lm .impw{background:#fffdf8;border-color:#c9a45c66;box-shadow:0 30px 90px #3a2a1040}
 .imph{display:flex;justify-content:space-between;align-items:center}
